@@ -48,3 +48,4 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Banners **replace** each shop's generic wide back-wall sign (hidden in `createShopBanner`), giving all 10 shops consistent board framing without double signage.
 - Verified in browser on Market, Ice Cream, and Taco Truck tiers; labels legible, no physics errors. Build passes.
 - Next: item 3 (five themed landmark silhouettes per shop that grow with upgrade levels), then item 4 (Rush Hour Racers mode).
+- PICO: no port/APK/video progress this run; blockers unchanged (no installable PICO build, no emulator demo). Devpost submission not attempted.
