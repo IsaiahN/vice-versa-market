@@ -88,6 +88,20 @@
     .call-word.lifestyle.active { background:var(--salmon); color:#fff; }
     .call-word.action.active { background:var(--blue); color:#fff; }
 
+    /* ---------- RUSH HOUR race strip ---------- */
+    #racebar {
+      position:absolute; top:76px; left:50%; transform:translateX(-50%); z-index:6;
+      display:flex; align-items:center; gap:10px; padding:7px 14px;
+      background:var(--paper-lt); border:3px solid var(--ink); border-radius:2px;
+      box-shadow:4px 4px 0 rgba(0,0,0,.4); font-family:var(--type); font-size:11px; letter-spacing:1px;
+    }
+    #racebar.hidden { display:none; }
+    .race-you { color:var(--salmon); }
+    .race-bank { color:var(--purple); }
+    .race-track { position:relative; display:block; width:230px; height:12px; background:#ded1b6; border:2px solid var(--ink); overflow:visible; }
+    .race-track i { position:absolute; left:0; top:0; height:100%; width:0%; background:var(--salmon); transition:width .3s; }
+    .race-track em { position:absolute; top:-3px; left:0%; width:4px; height:16px; background:var(--purple); transition:left .3s; }
+
     /* ---------- CENTER: ribbon banner ---------- */
     #banner {
       position:absolute; top:162px; left:50%; transform:translateX(-50%); z-index:5;
@@ -278,6 +292,12 @@
       <span class="call-word action" data-type="action">WILD</span>
     </div>
 
+    <div id="racebar" class="panel hidden">
+      <span class="race-you">YOU <b id="race-you">0</b>/15</span>
+      <span class="race-track"><i id="race-fill"></i><em id="race-banker-mark"></em></span>
+      <span class="race-bank">BANKER <b id="race-bank">0</b>/15</span>
+    </div>
+
     <div id="banner">Your turn — pick a card to slap down</div>
     <div id="banker-say"></div>
     <button id="slap" class="panel">SLAM PILE! <small>(SPACE)</small></button>
@@ -298,6 +318,7 @@
       </div>
       <h3>Sound &amp; Deck</h3>
       <button class="btn" id="music-btn">Music: Off</button>
+      <button class="btn" id="mode-btn">Mode: Hand Race</button>
       <button class="btn" id="deck-btn">Deck: 118</button>
       <div id="job"></div>
     </div>

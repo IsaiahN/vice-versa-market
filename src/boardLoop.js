@@ -137,8 +137,36 @@ export function createBoardLoop(parent) {
     });
   }
 
+  // Two racer pawns for Rush Hour Racers mode (hidden in normal hand-race mode).
+  function pawn(color, accent) {
+    const p = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.20, 0.30, 12), mat(color, { roughness: 0.5 }));
+    body.position.y = 0.15; body.castShadow = true; p.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), mat(accent, { roughness: 0.5 }));
+    head.position.y = 0.40; head.castShadow = true; p.add(head);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.022, 8, 18), mat(0xf6f0e0));
+    band.rotation.x = Math.PI / 2; band.position.y = 0.08; p.add(band);
+    p.visible = false;
+    group.add(p);
+    return p;
+  }
+  const racerPawns = { player: pawn(0xd97a6c, 0xf4cd68), banker: pawn(0x8d4db3, 0xf4cd68) };
+
+  function setRaceMode(on) {
+    racerPawns.player.visible = !!on;
+    racerPawns.banker.visible = !!on;
+  }
+  function setRacePositions(p, b) {
+    const place = (mesh, step, lift) => {
+      const a = -Math.PI / 2 + step * (2 * Math.PI / 5);
+      mesh.position.set(Math.cos(a) * 3.15 + lift, 1.25, Math.sin(a) * 1.95 + 0.1 + lift * 0.5);
+    };
+    place(racerPawns.player, p, -0.22);
+    place(racerPawns.banker, b, 0.22);
+  }
+
   // initialize marker on the first tile
   marker.position.copy(tilePositions[0]); marker.position.y = 1.25;
 
-  return { group, tiles, tilePositions, setActive, update, houseFor };
+  return { group, tiles, tilePositions, setActive, update, houseFor, setRaceMode, setRacePositions };
 }

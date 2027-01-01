@@ -61,6 +61,16 @@ const ui = {
     $('stat-score').textContent = s.score + (s.shield ? ' 🛡' : '') + (s.bonusSlam ? ' ⚡' : '');
     $('stat-banker').textContent = s.bankerScore;
     $('tier-name').textContent = market.tierName;
+    const bar = $('racebar');
+    if (s.mode === 'racer') {
+      bar.classList.remove('hidden');
+      $('race-you').textContent = s.race.player;
+      $('race-bank').textContent = s.race.banker;
+      $('race-fill').style.width = Math.round(s.race.player / s.race.steps * 100) + '%';
+      $('race-banker-mark').style.left = Math.round(s.race.banker / s.race.steps * 100) + '%';
+    } else {
+      bar.classList.add('hidden');
+    }
   },
   hand(cards) {
     handEl.innerHTML = '';
@@ -276,6 +286,11 @@ async function boot() {
     const on = audio.toggle();
     e.target.textContent = `Music: ${on ? 'On' : 'Off'}`;
     if (on) audio.play(['market', 'upbeat', 'market', 'victories', 'march', 'vice', 'march', 'vendor', 'upbeat', 'victories'][game.state.tier]);
+  });
+  $('mode-btn').addEventListener('click', (e) => {
+    const next = game.state.mode === 'racer' ? 'hand' : 'racer';
+    game.setMode(next);
+    e.target.textContent = next === 'racer' ? 'Mode: Rush Hour' : 'Mode: Hand Race';
   });
   $('deck-btn').addEventListener('click', (e) => {
     const is118 = e.target.textContent.includes('118');

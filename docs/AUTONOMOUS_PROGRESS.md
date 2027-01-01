@@ -92,3 +92,11 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 
 ## Default audio — 2027-01-01
 - Music now starts **off** for testing (`src/audio.js` `musicOn = false`, button label "Music: Off"). Verified in browser; build passes.
+
+## Autonomous run — 2027-01-01 (item 4: Rush Hour Racers)
+- Added a second mode reusing the hand-race card logic: `setMode('racer')` in `src/game.js`. Winning a pile advances the winner one tile; a Wild advances two. First to 15 tiles (3 laps of the 5-station board) wins the tier via a shared `endTier()` used by both modes.
+- `src/boardLoop.js` gained two racer pawns (salmon player / purple Banker), `setRaceMode()` and `setRacePositions()`; the original call marker remains.
+- HUD: new "Mode: Hand Race / Rush Hour" button and a paper-ticket race strip showing both positions and a progress bar. Tier-end now reports the reason (RACE FINISH vs LIFE BALANCE).
+- Verified in browser: mode toggle, pawns, progress strip, and a win advancing player 0→1 with no errors. Build passes.
+- PICO: unchanged (no game APK/video; draft unsubmitted).
+- Next: item 5 (floating reward numbers), then item 6 (ceiling kit).

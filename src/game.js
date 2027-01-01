@@ -42,6 +42,8 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
   let playsSinceJob = 0;
   let tierWinner = null;
   let lastTick = 0;
+  let mode = 'hand';
+  const race = { player: 0, banker: 0, laps: 3, steps: 15 };
 
   const callCycle = decks.callCycle;
 
@@ -56,7 +58,7 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
       deck: deck.length, pile: pile.length,
       hand: hands.player.length, bankerHand: hands.banker.length,
       score: score.player, bankerScore: score.banker,
-      shield, bonusSlam, tier,
+      shield, bonusSlam, tier, mode, race: { ...race },
     });
     ui.hand(hands.player);
     ui.call(getCallWord());
@@ -91,6 +93,13 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     for (let i = 0; i < 5; i++) {
       hands.player.push(deck.pop());
       hands.banker.push(deck.pop());
+    }
+    if (mode === 'racer') {
+      race.player = 0; race.banker = 0;
+      market.boardLoop.setRaceMode(true);
+      market.boardLoop.setRacePositions(0, 0);
+    } else {
+      market.boardLoop.setRaceMode(false);
     }
     market.resetProps();
     market.setJobActive(null);
@@ -323,6 +332,17 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     vfx.shakeScreen(winner === 'player' ? 0.07 : 0.045);
     ui.pulse();
     banker.setImpatient(false);
+
+    if (mode === 'racer') {
+      const advance = gained.some(c => c.type === 'action') ? 2 : 1;
+      race[winner] = Math.min(race.steps, race[winner] + advance);
+      market.boardLoop.setRacePositions(race.player, race.banker);
+      log(`RACE: ${winner === 'player' ? 'You' : 'The Banker'} advance ${advance} — ${race.player}/${race.steps} to ${race.banker}/${race.steps}.`);
+      if (race.player >= race.steps || race.banker >= race.steps) {
+        endTier(race.player >= race.steps, 'RACE FINISH');
+        return;
+      }
+    }
     if (winner === 'player') { banker.clap(); banner(`YOU WIN THE PILE! +${sum} pts`, true); log(`You won ${gained.length} cards (${sum >= 0 ? '+' : ''}${sum} pts).`); }
     else { banker.celebrate(); banner(`BANKER WINS THE PILE! ${sum} pts`, true); log(`The Banker won ${gained.length} cards (${sum} pts).`); }
 
@@ -346,27 +366,32 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     return true;
   }
 
+  function endTier(playerWins, reason = 'LIFE BALANCE') {
+    phase = 'tierEnd';
+    const pScore = score.player, bScore = score.banker;
+    tierWinner = playerWins ? 'player' : 'banker';
+    ui.onTierComplete?.(tier);
+    banner(playerWins ? `${reason}! YOU WIN!` : `THE BANKER WINS — ${reason}`, true);
+    audio.sfx.win();
+    vfx.spawnConfetti(new THREE.Vector3(0, 2.0, 0), 56);
+    vfx.flash('rgba(244,205,104,.4)');
+    vfx.shakeScreen(0.1);
+    ui.pulse();
+    ui.tierEnd({
+      tier, winner: tierWinner, playerScore: pScore, bankerScore: bScore,
+      playerNeg: negative.player, bankerNeg: negative.banker,
+      hasNext: tier < 9, reason,
+    });
+  }
+
   function checkHandEmpty(actor) {
+    if (mode === 'racer') return; // races end on the track, not on an empty hand
     if (hands[actor].length > 0) return;
     drawCard(actor, Math.min(5, deck.length));
     if (hands[actor].length === 0) {
-      // True tier finish by Life Balance + tie-break (original rule)
-      phase = 'tierEnd';
-      const pScore = score.player, bScore = score.banker;
-      const playerWins = pScore > bScore || (pScore === bScore && negative.player <= negative.banker);
-      tierWinner = playerWins ? 'player' : 'banker';
-      ui.onTierComplete?.(tier);
-      banner(playerWins ? 'TIER CLEARED! YOU WIN!' : 'THE BANKER WINS THIS TIER', true);
-      audio.sfx.win();
-      vfx.spawnConfetti(new THREE.Vector3(0, 2.0, 0), 56);
-      vfx.flash('rgba(244,205,104,.4)');
-      vfx.shakeScreen(0.1);
-      ui.pulse();
-      ui.tierEnd({
-        tier, winner: tierWinner, playerScore: pScore, bankerScore: bScore,
-        playerNeg: negative.player, bankerNeg: negative.banker,
-        hasNext: tier < 9,
-      });
+      const playerWins = score.player > score.banker ||
+        (score.player === score.banker && negative.player <= negative.banker);
+      endTier(playerWins);
     }
   }
 
@@ -444,6 +469,12 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
 
   return {
     start, sync, playCard, slam, handlePropClick, update, setDeck, setTier, newRound, forceJob, spendPoints, reward,
-    get state() { return { phase, turn, call: getCallWord(), tier, score, negative, wins, job, slapWindow, deck: deck.length, pile: pile.length, hand: hands.player.length, bankerHand: hands.banker.length, shield, bonusSlam }; },
+    setMode(m) {
+      mode = m === 'racer' ? 'racer' : 'hand';
+      newRound(false);
+      banner(mode === 'racer' ? 'RUSH HOUR RACERS — first to 15 tiles wins!' : 'HAND RACE — empty your hand!');
+      return mode;
+    },
+    get state() { return { phase, turn, call: getCallWord(), tier, score, negative, wins, job, slapWindow, mode, race: { ...race }, deck: deck.length, pile: pile.length, hand: hands.player.length, bankerHand: hands.banker.length, shield, bonusSlam }; },
   };
 }
