@@ -1,0 +1,137 @@
+Vice Versa (Created By Isaiah Nwukor) - Daring Decisions, Surprising Turns, and Memorable Delight.
+“If Dr.Seuss and the Monopoly Guy were trapped inside of a Trader Joe’s,
+this is the game they would play together.”
+OBJECTIVE: Accumulate the most points by the end of the game, representing a successful and balanced life.
+Simple Rulebook:
+Shuffle the deck and deal 5 cards to each player.
+Place the remaining deck in the center of the table as a draw pile.
+Determine the first player by a random method.
+On a player's turn, they draw one card from the draw pile and play one card from their hand.
+Resolve the card's effect immediately, making any necessary choices indicated on the card.
+After the effect is resolved, place the card in a discard pile next to the draw pile.
+Turn moves clockwise to the next player.
+Game ends when there are no more cards left in the draw pile.
+Players count their points, with the most points winning. In case of a tie, the player with the least number of negative point cards wins.
+Quick Play Version:
+Remove half of the cards from each card type to shorten the game.
+Follow the same rules as the standard game.
+List of Cards:
+Choice Cards - Lifestyle Cards (50 cards):
+Become a Highly-Respected Doctor (+25)
+Create Cutting-Edge Software (+20)
+Become an Inspirational Teacher (+25)
+Design Architectural Masterpieces (+20)
+Join the Thriving Gig Economy (+10)
+Build a Profitable Online Business (+15)
+Create Innovative Mobile Apps (+20)
+Develop and Sell Engaging Online Courses (+20)
+Write a Best-Selling Novel or Memoir (+15)
+Launch a Popular Podcast (+15)
+Master Homebrewing and Share Your Craft (+10)
+Become a Talented Amateur Photographer (+10)
+Teach and Perform Salsa Dancing (+10)
+Create and Sell Urban Gardening Kits (+15)
+Design and Market Unique Board Games (+15)
+Learn Calligraphy and Sell Custom Artwork (+10)
+Become a Skilled Chef and Sell Recipe Books (+15)
+Travel, Blog, and Sell Travel Guides (+15)
+Restore and Sell Vintage Cars (+10)
+Teach and Sell Scuba Diving Experiences (+10)
+Own and Operate a Luxury Vineyard (+10)
+Explore the World on a Private Yacht (+10)
+Invest in and Restore Historic Properties (+20)
+Establish a High-end Art Gallery and Collection (+15)
+Host Exclusive Charity Galas and Events (+20)
+Enjoy a World Tour of Prestigious Golf Courses (+10)
+Indulge in Gourmet Culinary Tours Around the Globe (+10)
+Start a Creative Writing Circle and Share Stories (+10)
+Engage in Daily Meditation and Mindfulness Practices (+10)
+Explore Hiking Trails and Discover Nature's Beauty (+10)
+Join a Local Community Service Group and Volunteer (+15)
+Learn and Practice Origami with Recycled Paper (+10)
+Attend Exclusive Film Premieres and Red Carpet Events (+10)
+Embark on a Luxury African Safari Adventure (+10)
+Learn to Fly a Private Plane (+10)
+Enjoy Private Ski Chalet Getaways in Exclusive Resorts (+10)
+Become a Professional Meme Creator (+5)
+Open an Art Gallery for Paintings by Animals (+5)
+Start a Disco Dance Club for Robots (+5)
+Launch a Detective Agency for Lost Socks (+5)
+"Participate in Illegal Street Racing" (-15)
+"Quit Your Job to Become a Full-Time Conspiracy Theorist" (-20)
+"Start a Collection of Exotic, Venomous Pets" (-10)
+"Putting Your Entire Fortune in a Shady Cryptocurrency" (-20)
+"Attempt to Break World Records for Unhealthy Food Consumption" (-10)
+"Pursue a Career as a Professional Couch Potato" (-15)
+"Being a Self-Proclaimed Vampire Hunter" (-15)
+"Doing World Tours of Haunted Dollhouses" (-20)
+"Having a Collection of Over 10,000 Socks with Faces" (-10)
+"Training a Team of Squirrels to Become Your Personal Assistants" (-15)
+"Investing Your Life Savings in Inflatable Bouncy Castles" (-20)
+"Attempting to Set a World Record for Most Expired Food Consumed" (-10)
+"Organizing Spontaneous Karaoke Flash Mobs at Random Public Spaces" (-15)
+Choice Cards - Vices (25 cards):
+Procrastinate Like There's No Tomorrow (-20)
+Get Involved in High-stakes Gambling (-20)
+Gossip Like You're a Tabloid Reporter (-20)
+Neglect Personal Relationships Like a Hermit (-20)
+Spend Money Like It's Going Out of Style (-20)
+Work So Much You Forget Your Own Name (-10)
+Take on So Many Projects, You Need a Project Manager for Your Life (-10)
+Be So Competitive, You'd Race Your Own Shadow (-10)
+Obsess Over Social Media Like a Digital Sherlock Holmes (-10)
+Develop an Unhealthy Obsession with Garden Gnomes (-10)
+Start a Spontaneous Dance Party Everywhere You Go (-10)
+Attempt to Pet Every Squirrel You See (-10)
+Dress Like a Superhero and Fight Imaginary Villains in Public (-10)
+Become a Mime and Trap Yourself in an Invisible Box (-10)
+Pretend to Be a Time Traveler and Give Ridiculous Predictions (-10)
+Collect Bottle Caps, But Only from 1998 (-5)
+Insist on Communicating Exclusively Through Limericks (-5)
+Become a Diehard Fan of an Obscure Sport (-5)
+Sing Karaoke in the Middle of the Grocery Store (-5)
+Obsess Over Elvish Language and Insist on Speaking It Exclusively (-5)
+"Napping as a Competitive Sport" (-10)
+"Developing an Unhealthy Obsession with Cat Memes" (-5)
+"Becoming a Professional Whistler in a Quiet Library" (-15)
+"Collecting Every Edition of the Same Self-help Book" (-10)
+"Hiding Dozens of Rubber Ducks in Public Fountains" (-5)
+Fortune Cards (15 cards):
+Inherit a Fortune From a Relative (+30)
+Win the Lottery (+30)
+Find a Rare Collectible Worth a Small Fortune (+20)
+Get Promoted at Work (+10)
+Land a High-paying Job (+10)
+Invest in a Booming Business (+10)
+Receive a Generous Gift from a Friend (+10)
+Go on a Luxury Vacation Courtesy of a Sweepstakes Win (+5)
+Find a $100 Bill on the Street (+5)
+Get a Scholarship for an Educational Program (+5)
+Discover a Hidden Talent (+10)
+Receive a Lucrative Freelance Gig (+10)
+Create a Viral Social Media Post (+5)
+Win a Valuable Prize in a Contest (+5)
+Find a Long-lost Valuable Heirloom (+25)
+Bad Break Cards (5 cards):
+Your Car Was Stolen (-10)
+Unexpectedly Owe Back Taxes (-10)
+You Cracked Your Smartphone Screen (-5)
+Had Minor Fender Bender (-10)
+Lost an Important Document (-5)
+Bitten by an Exotic Spider (-10)
+Fell into a Manhole (-10)
+Accidentally Deleted Important Files (-5)
+Locked Out of Your House (-5)
+Spilled Coffee on Your Digital Device (-5)
+Got Lost in a New City (-5)
+Accidentally Dyed Hair Green (-5)
+Lost Your Wedding Ring (-10)
+Forgotten Anniversary (-5)
+Stubbed Your Toe on a Solid Oak Table (-5)
+Action Cards (10 cards):
+"Swap Lives" (2 cards): Swap entire set of cards with another player
+"Virtue Signal" (2 cards): Discard a Fortune card, others do the same or draw.
+"Fortune Hijack" (2 cards): Steal a Fortune card from any other player.
+"Pass Misfortune" (2 cards): Pass one of your vice/bad break cards to another player.
+“Bury the Past” (2 Cards): Rid yourself of one of your vices, and put it at the deck’s bottom
+This list contains 60 cards in total, providing a balanced distribution of Profession/Side Hustle, Vices, Good Fortune, Misfortune, and Action cards. The game promotes social interaction, strategy, and allows players to experience various life events, choices, and their consequences in a fun and engaging way.

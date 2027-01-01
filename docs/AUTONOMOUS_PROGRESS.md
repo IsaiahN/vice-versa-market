@@ -1,0 +1,32 @@
+# Autonomous Build Log
+
+Automation: `aut_2cf3d4cf60017BTqcIDpsfFY9F` — "Vice Versa — autonomous build loop (4h)", every 4 hours, America/Chicago, expires 2027-01-30. Target session: `ses_d339b4a64ffdRwu4SWr1groVAU`.
+
+Rules: each run picks one backlog item from the automation prompt, implements it, builds, smoke-tests, and appends a dated entry here. No user approval needed. Pause the automation only at completion.
+
+---
+
+## Kickoff — 2027-01-01
+- Automation created. No build changes this run.
+- Starting point: 10 playable shops, hand-race loop, jobs, Tycoon Files meta, economical detail pass, reward VFX, Box3D physics. `npm run build` / `node node_modules/vite/bin/vite.js build` passes.
+- Next up (priority order): perimeter tile loop → ribbon banners → themed landmark skylines → Rush Hour Racers mode → floating reward numbers → lighting pass.
+
+## PICO competition request — 2027-01-01
+- User asked to also submit to the PICO Space Program (deadline Feb 1, 2027).
+- Verified: DevPost logged in as IsaiahNwukor, registered for hackathon, 2/5 submissions already used (LUMENFALL, Momentum). 3 slots left.
+- Blocker: no installable PICO APK and no PICO-emulator demo video — both mandatory. Current build is three.js web.
+- Prepared `docs/PICO_SUBMISSION.md` (requirements, engine risk, draft description, checklist).
+- Automation prompt updated with PICO tasks 13–16 (feasibility spike → port/APK → demo video → submit only when assets are valid).
+- No submission made yet. Will not claim submitted until Devpost shows a SUBMITTED project.
+
+## UI stylization pass — 2027-01-01
+- User said the UI felt standard; researched Cashflow (supplied game.jpg), Inscryption, Slay the Spire, Balatro, Ticket to Ride, and paper-UI systems.
+- Rebuilt index.html HUD: wood tabletop frame, hanging kraft shop sign, ruled ledger stat cards, manila folder-tab call cycle, notched ribbon banner, admission-ticket SLAM button, clipboard tier panel with binder clip, receipt-tape chatter, label-sticker hand cards, stamped rulebook modal, manila-folder Tycoon panel. Fonts: Bowlby One SC / Special Elite / Patrick Hand with local fallbacks.
+- Wrote docs/UI_STYLING_RESEARCH.md and updated README. Build passes; browser smoke test clean.
+- Automation prompt updated: preserve this UI language; item 17 carries it to sibling games where the engine allows.
+
+## Trader Joe's style study + borderless signage — 2027-01-01
+- User pointed at traderjoes.com, two official videos (Fall product round-up, grand-opening time-lapse), and said the in-game wall/table banners with their borders look weird.
+- Studied: TJ sign artists paint every sign by hand; cream chalkboards, marker lettering, doodles, Victorian woodcuts, nautical/tropical motifs, tight cream/red/emerald/gold palette; Fearless Flyer uses stories and puns rather than name-price blocks.
+- Fixed `src/textures.js` `chalkSign()` (no frame — chalk smears, wandering hand lettering, wavy underline, doodles), `src/props.js` sign cards (torn paper + tape + marker text, no frame), added `src/signage.js` with borderless chalk/paper textures and a transparent hand-painted table mat; `src/market.js` now uses that mat; `src/main.js` waits for `document.fonts.ready` before canvas draws.
+- Wrote `docs/TJ_STYLE_NOTES.md`. Build passes. Browser extension went offline during the visual check — verify signs in the next run when it reconnects.

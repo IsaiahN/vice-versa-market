@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vice Versa — Wedge &amp; Whim Market</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Patrick+Hand&family=Special+Elite&display=swap');
+
+    :root {
+      --ink: #253b3a;
+      --paper: #f3e7d0;
+      --paper-lt: #fbf3e2;
+      --kraft: #d9a86c;
+      --yellow: #f4cd68;
+      --salmon: #d97a6c;
+      --purple: #8d4db3;
+      --blue: #3d9ecb;
+      --green: #7fb069;
+      --grey: #c9c2c4;
+      --wood: #7a5230;
+      --display: 'Bowlby One SC', 'Trebuchet MS', sans-serif;
+      --type: 'Special Elite', 'Courier New', monospace;
+      --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#1d2c2c; color:var(--ink); font-family:var(--type); }
+    #app { position:relative; width:100%; height:100%; }
+    canvas { display:block; width:100%; height:100%; }
+    .overlay { position:absolute; inset:0; pointer-events:none; }
+    .panel { pointer-events:auto; }
+
+    /* Wooden table edge around the play field */
+    #app::after {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:14;
+      border:14px solid transparent;
+      border-image: repeating-linear-gradient(92deg, #7a5230 0 12px, #8d6038 12px 20px, #6b4527 20px 26px) 14;
+      box-shadow: inset 0 0 60px rgba(20,12,4,.55), inset 0 0 0 3px rgba(243,231,208,.22);
+    }
+
+    /* ---------- TOP: hanging shop sign + ledger strip ---------- */
+    #topbar { position:absolute; top:18px; left:34px; right:34px; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; z-index:5; }
+    .brand {
+      position:relative; background:linear-gradient(180deg,#e3c793,#d6ae74); border:4px solid var(--ink);
+      border-radius:6px; padding:10px 22px 9px; transform:rotate(-1.4deg);
+      box-shadow:5px 7px 0 rgba(0,0,0,.42), inset 0 0 0 2px rgba(255,250,230,.5);
+      text-align:center; min-width:230px;
+    }
+    .brand::before, .brand::after {
+      content:''; position:absolute; top:-19px; width:3px; height:20px; background:#3a2a1c;
+      box-shadow:1px 0 0 rgba(255,255,255,.15);
+    }
+    .brand::before { left:26px; transform:rotate(12deg); }
+    .brand::after { right:26px; transform:rotate(-12deg); }
+    .brand h1 { margin:0; font-family:var(--display); font-size:26px; letter-spacing:1px; color:var(--ink); text-shadow:2px 2px 0 var(--yellow), 4px 4px 0 rgba(37,59,58,.35); }
+    .brand small { display:block; margin-top:3px; font-family:var(--type); font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#4b3b2d; }
+
+    #stats { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .stat {
+      min-width:86px; padding:7px 10px 8px; text-align:center; position:relative;
+      background:var(--paper-lt); border:2px solid var(--ink); border-radius:2px;
+      background-image:repeating-linear-gradient(transparent 0 21px, rgba(37,59,58,.13) 21px 22px);
+      box-shadow:3px 4px 0 rgba(0,0,0,.35);
+      clip-path:polygon(0 5px,5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px));
+      font-family:var(--type); font-size:9px; letter-spacing:1.4px; text-transform:uppercase; color:#5b4a38;
+    }
+    .stat b { display:block; font-family:var(--display); font-size:21px; letter-spacing:0; color:var(--ink); text-shadow:1px 1px 0 rgba(255,255,255,.8); }
+    .stat:last-child b { color:var(--purple); }
+    .stat.pulse { animation:statpulse .5s ease-out; }
+    @keyframes statpulse { 0%{transform:scale(1)} 35%{transform:scale(1.2) rotate(-2deg); background:var(--yellow)} 100%{transform:scale(1)} }
+
+    /* ---------- CALL CYCLE: folder tabs ---------- */
+    #callbar {
+      position:absolute; top:104px; left:50%; transform:translateX(-50%); display:flex; gap:2px; align-items:flex-end;
+      background:var(--ink); border:3px solid var(--paper); padding:8px 12px 9px; z-index:5;
+      box-shadow:4px 5px 0 rgba(0,0,0,.4); border-radius:3px;
+    }
+    #call-label { font-family:var(--type); font-size:9px; letter-spacing:2px; color:var(--yellow); margin-right:8px; text-transform:uppercase; }
+    .call-word {
+      font-family:var(--display); font-size:12px; letter-spacing:.7px; padding:7px 13px 8px;
+      color:#5b4a38; background:#d9cdb5; border:2px solid var(--ink); border-bottom:none;
+      clip-path:polygon(0 0,100% 0,100% 100%,85% 100%,80% 88%,20% 88%,15% 100%,0 100%);
+      opacity:.62; transform:translateY(3px); transition:all .16s; text-transform:uppercase;
+    }
+    .call-word.active { opacity:1; transform:translateY(-3px); color:var(--ink); background:var(--yellow); box-shadow:0 -3px 0 rgba(0,0,0,.2); }
+    .call-word.vice.active { background:var(--purple); color:#fff; }
+    .call-word.badbreak.active { background:var(--grey); }
+    .call-word.lifestyle.active { background:var(--salmon); color:#fff; }
+    .call-word.action.active { background:var(--blue); color:#fff; }
+
+    /* ---------- CENTER: ribbon banner ---------- */
+    #banner {
+      position:absolute; top:162px; left:50%; transform:translateX(-50%); z-index:5;
+      font-family:var(--display); font-size:18px; letter-spacing:.5px; color:var(--ink);
+      padding:10px 42px; background:var(--paper-lt); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
+      clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+      text-shadow:1px 1px 0 rgba(255,255,255,.7); text-align:center;
+    }
+    #banner.match { color:#fff; background:var(--purple); font-size:27px; text-shadow:2px 2px 0 rgba(0,0,0,.45); animation:pop .35s ease-out; }
+    @keyframes pop { 0%{transform:translateX(-50%) scale(.55) rotate(-4deg)} 70%{transform:translateX(-50%) scale(1.14) rotate(1deg)} 100%{transform:translateX(-50%) scale(1)} }
+
+    #banker-say {
+      position:absolute; right:22%; top:212px; max-width:270px; z-index:6; display:none;
+      background:var(--paper-lt); color:var(--ink); border:3px solid var(--ink); border-radius:2px;
+      padding:12px 16px; font-family:var(--hand); font-size:18px; line-height:1.15;
+      box-shadow:5px 6px 0 rgba(0,0,0,.4); transform:rotate(1.5deg);
+    }
+    #banker-say.on { display:block; }
+    #banker-say::after {
+      content:''; position:absolute; left:-18px; top:24px; border:9px solid transparent; border-right-color:var(--ink);
+    }
+
+    /* ---------- SLAM: a giant notched ticket ---------- */
+    #slap {
+      position:absolute; left:50%; bottom:272px; transform:translateX(-50%); z-index:6;
+      pointer-events:auto; cursor:pointer; font-family:var(--display); font-size:22px; letter-spacing:1px;
+      text-transform:uppercase; color:var(--ink); background:var(--yellow); border:none;
+      padding:16px 46px 18px; opacity:.62; transition:opacity .15s, transform .08s;
+      clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+      box-shadow:inset 0 0 0 4px var(--ink), 6px 7px 0 rgba(0,0,0,.45);
+    }
+    #slap small { display:block; font-family:var(--type); font-size:10px; letter-spacing:1.5px; margin-top:4px; opacity:.75; }
+    #slap:hover { opacity:.92; }
+    #slap:active { transform:translateX(-50%) translate(3px,3px); }
+    #slap.hot { opacity:1; background:var(--salmon); color:#fff; animation:pulse .38s infinite alternate; }
+    @keyframes pulse { from{transform:translateX(-50%) scale(1)} to{transform:translateX(-50%) scale(1.06) rotate(-1deg)} }
+
+    /* ---------- LEFT: clipboard ledger ---------- */
+    #left {
+      position:absolute; left:26px; bottom:22px; width:216px; z-index:5; padding:22px 14px 14px;
+      background:linear-gradient(180deg,#e6d3b0,#d8c19a); border:3px solid #5b4128; border-radius:3px;
+      box-shadow:5px 6px 0 rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,250,230,.45);
+      font-size:12px;
+    }
+    #left::before {
+      content:''; position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+      width:72px; height:20px; background:linear-gradient(180deg,#9aa3a5,#5e686a); border:2px solid #394244; border-radius:3px;
+      box-shadow:0 3px 0 rgba(0,0,0,.3);
+    }
+    #left h3, #right h3 {
+      margin:12px 0 8px; padding:3px 6px; font-family:var(--type); font-size:10px; letter-spacing:1.6px;
+      text-transform:uppercase; color:var(--paper-lt); background:var(--ink);
+    }
+    #left h3:first-child { margin-top:0; }
+    .btn {
+      display:inline-block; margin:2px 2px 4px 0; padding:6px 9px; cursor:pointer;
+      font-family:var(--type); font-size:10px; font-weight:bold; letter-spacing:.5px; text-transform:uppercase;
+      color:var(--ink); background:var(--paper-lt); border:2px solid var(--ink); border-radius:1px;
+      clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
+      box-shadow:2px 2px 0 rgba(0,0,0,.3);
+    }
+    .btn:hover { background:#fff9e8; }
+    .btn.active { background:var(--yellow); box-shadow:2px 2px 0 var(--ink); }
+    .meta-open { display:block; width:100%; margin-top:8px; background:var(--purple); color:#fff; }
+
+    #job { margin-top:8px; padding:8px; background:var(--paper-lt); border:2px dashed var(--ink); font-family:var(--hand); font-size:15px; line-height:1.2; display:none; }
+    #job.on { display:block; }
+    #job b { font-family:var(--type); font-size:11px; color:var(--purple); }
+
+    /* ---------- RIGHT: receipt tape ---------- */
+    #right {
+      position:absolute; right:26px; bottom:22px; width:250px; z-index:5; padding:10px 14px 14px;
+      background:repeating-linear-gradient(#fdf8ea 0 25px, #e7dcc2 25px 26px);
+      border:2px solid #b9a98a; box-shadow:5px 6px 0 rgba(0,0,0,.35); font-family:var(--type); font-size:11px;
+    }
+    #right::before { content:'MARKET CHATTER'; display:block; text-align:center; font-family:var(--display); font-size:14px; letter-spacing:1px; margin-bottom:6px; }
+    #log { max-height:130px; overflow:auto; }
+    #log div { padding:3px 0; border-bottom:1px dashed #b9a98a; font-size:10px; line-height:1.35; }
+
+    /* ---------- HAND: cards with label stickers ---------- */
+    #hand { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); display:flex; gap:9px; align-items:flex-end; pointer-events:auto; z-index:7; max-width:96vw; }
+    .hand-card {
+      border-radius:5px; border:4px solid var(--ink); background-size:cover; background-position:center;
+      cursor:pointer; box-shadow:4px 5px 0 rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.4);
+      transition:transform .14s; position:relative; overflow:visible;
+    }
+    .hand-card:hover { transform:translateY(-24px) rotate(-1deg); z-index:9; }
+    .hand-card .tag {
+      position:absolute; bottom:-11px; left:50%; transform:translateX(-50%); white-space:nowrap;
+      background:var(--ink); color:var(--paper-lt); border:2px solid var(--paper-lt);
+      padding:3px 8px; font-family:var(--type); font-size:10px; letter-spacing:.6px;
+      box-shadow:2px 2px 0 rgba(0,0,0,.4);
+    }
+    #preview {
+      position:absolute; right:290px; bottom:118px; width:248px; height:372px; z-index:9; display:none;
+      border:5px solid var(--ink); border-radius:4px; background-size:cover; background-position:center;
+      box-shadow:8px 9px 0 rgba(0,0,0,.55); pointer-events:none;
+    }
+    #preview.on { display:block; }
+    #preview .cap {
+      position:absolute; bottom:-34px; left:50%; transform:translateX(-50%); white-space:nowrap;
+      background:var(--paper-lt); color:var(--ink); border:3px solid var(--ink); padding:4px 10px;
+      font-family:var(--hand); font-size:16px; box-shadow:3px 3px 0 rgba(0,0,0,.4);
+    }
+
+    /* ---------- START / MODAL: a paper rulebook sheet ---------- */
+    #modal { position:absolute; inset:0; background:rgba(20,28,28,.82); display:flex; align-items:center; justify-content:center; pointer-events:auto; z-index:20; }
+    #modal.hidden { display:none; }
+    .card-modal {
+      width:min(620px,92vw); max-height:90vh; overflow:auto; padding:30px 34px; text-align:center;
+      background:var(--paper); color:var(--ink); border:4px solid var(--ink);
+      box-shadow:12px 13px 0 rgba(0,0,0,.5), inset 0 0 0 3px rgba(255,255,255,.45);
+      clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+      position:relative;
+    }
+    .card-modal::before { content:'OFFICIAL RULES'; position:absolute; top:16px; right:-34px; transform:rotate(38deg); background:var(--salmon); color:#fff; font-family:var(--type); font-size:10px; letter-spacing:1px; padding:3px 40px; border:2px solid var(--ink); }
+    .card-modal h2 { margin:0 0 4px; font-family:var(--display); font-size:42px; letter-spacing:1px; text-transform:uppercase; text-shadow:3px 3px 0 var(--yellow); }
+    .card-modal .sub { font-family:var(--hand); font-size:19px; margin-bottom:16px; opacity:.9; }
+    .card-modal p { font-size:13px; line-height:1.6; text-align:left; }
+    .rules { background:rgba(255,255,255,.4); border:2px solid var(--ink); border-radius:2px; padding:12px 16px; text-align:left; font-family:var(--type); font-size:12px; line-height:1.7; }
+    .rules b { color:var(--purple); }
+    #start, #next-tier {
+      margin-top:18px; background:var(--salmon); color:#fff; border:3px solid var(--ink); border-radius:2px;
+      padding:12px 30px; font-family:var(--display); font-size:17px; letter-spacing:1px; text-transform:uppercase;
+      cursor:pointer; box-shadow:5px 5px 0 var(--ink); transform:rotate(-1deg);
+    }
+    #start:hover, #next-tier:hover { background:#e88e80; }
+    .credit { font-family:var(--type); font-size:10px; opacity:.6; margin-top:14px; }
+
+    /* ---------- TYCOON FILES: manila folder ---------- */
+    .meta-panel {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-.4deg); width:min(840px,94vw); max-height:84vh; overflow:auto;
+      background:linear-gradient(180deg,#e8d5ae,#d8c19a); color:var(--ink); border:4px solid #5b4128; border-radius:3px;
+      box-shadow:12px 13px 0 rgba(0,0,0,.5); z-index:25; padding:18px 22px; font-family:var(--type);
+    }
+    .meta-panel.hidden { display:none; }
+    .meta-head { display:flex; justify-content:space-between; align-items:center; border-bottom:3px double var(--ink); padding-bottom:8px; }
+    .meta-head h2 { margin:0; font-family:var(--display); font-size:26px; letter-spacing:1px; text-shadow:2px 2px 0 var(--yellow); }
+    .meta-head button { background:var(--salmon); color:#fff; border:2px solid var(--ink); border-radius:2px; padding:5px 12px; font-family:var(--type); font-weight:bold; cursor:pointer; }
+    .meta-tabs { display:flex; gap:2px; flex-wrap:wrap; margin:12px 0; align-items:flex-end; }
+    .meta-tab { background:#cdbb99; border:2px solid #5b4128; border-bottom:none; border-radius:6px 6px 0 0; padding:8px 13px; font-family:var(--type); font-size:10px; font-weight:bold; cursor:pointer; text-transform:uppercase; transform:translateY(3px); }
+    .meta-tab.active { background:var(--paper-lt); transform:translateY(0); }
+    #meta-body { background:var(--paper-lt); border:2px solid #5b4128; padding:12px 16px; font-size:12px; }
+    .set-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px dashed #b9a98a; padding:9px 0; }
+    .set-title { width:190px; font-weight:bold; text-transform:uppercase; }
+    .set-title small { display:block; font-size:10px; font-weight:400; opacity:.7; }
+    .set-prog { font-weight:bold; color:var(--purple); }
+    .slots { display:flex; gap:4px; flex:1; }
+    .slot { width:24px; height:32px; border:2px solid var(--ink); border-radius:1px; background:#ded1b6; }
+    .slot.filled { background:var(--c); box-shadow:inset 0 0 0 2px rgba(255,255,255,.5); }
+    .buy-land { background:var(--ink); color:var(--paper-lt); border:2px solid var(--ink); border-radius:1px; padding:5px 8px; font-family:var(--type); font-size:10px; font-weight:bold; cursor:pointer; }
+    .buy-land:disabled { opacity:.45; cursor:not-allowed; }
+    .meta-note { font-family:var(--hand); font-size:16px; opacity:.85; }
+    .shop-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .shop-cell { border:2px solid #b9a98a; border-radius:1px; padding:6px; font-size:10px; opacity:.5; background:rgba(255,255,255,.2); }
+    .shop-cell.open { opacity:1; background:#fff6e0; border-color:var(--ink); cursor:pointer; }
+    .shop-cell small { display:block; font-weight:bold; font-size:9px; }
+    .wheel-box { text-align:center; }
+    .wheel-disc { font-size:74px; }
+    #spin-btn { background:var(--purple); color:#fff; border:3px solid var(--ink); border-radius:2px; padding:10px 28px; font-family:var(--display); font-size:17px; cursor:pointer; box-shadow:4px 4px 0 var(--ink); }
+    #spin-btn:disabled { opacity:.5; cursor:not-allowed; }
+    #wheel-result { margin-top:10px; font-weight:bold; color:var(--purple); }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="overlay">
+    <div id="topbar">
+      <div class="brand panel">
+        <h1>Vice Versa</h1>
+        <small id="tier-name">Tier 1 · Wedge &amp; Whim Market</small>
+      </div>
+      <div id="stats" class="panel">
+        <div class="stat">DECK<b id="stat-deck">108</b></div>
+        <div class="stat">PILE<b id="stat-pile">0</b></div>
+        <div class="stat">YOUR HAND<b id="stat-hand">5</b></div>
+        <div class="stat">BALANCE<b id="stat-score">0</b></div>
+        <div class="stat">BANKER<b id="stat-banker">0</b></div>
+      </div>
+    </div>
+
+    <div id="callbar" class="panel">
+      <span id="call-label">CALL</span>
+      <span class="call-word fortune" data-type="fortune">FORTUNE</span>
+      <span class="call-word vice" data-type="vice">VICE</span>
+      <span class="call-word badbreak" data-type="badbreak">BAD BREAK</span>
+      <span class="call-word lifestyle" data-type="lifestyle">LIFESTYLE</span>
+      <span class="call-word action" data-type="action">WILD</span>
+    </div>
+
+    <div id="banner">Your turn — pick a card to slap down</div>
+    <div id="banker-say"></div>
+    <button id="slap" class="panel">SLAM PILE! <small>(SPACE)</small></button>
+
+    <div id="left" class="panel">
+      <h3>Tier / Environment</h3>
+      <div id="tiers">
+        <button class="btn active" data-tier="0">1 · Market</button>
+        <button class="btn" data-tier="1">2 · Backroom</button>
+        <button class="btn" data-tier="2">3 · Town</button>
+        <button class="btn" data-tier="3">4 · Life</button>
+        <button class="btn" data-tier="4">5 · Ice Cream</button>
+        <button class="btn" data-tier="5">6 · Crystals</button>
+        <button class="btn" data-tier="6">7 · Cake Shop</button>
+        <button class="btn" data-tier="7">8 · Taco Truck</button>
+        <button class="btn" data-tier="8">9 · Juice Van</button>
+        <button class="btn" data-tier="9">10 · Bookstore</button>
+      </div>
+      <h3>Sound &amp; Deck</h3>
+      <button class="btn" id="music-btn">Music: On</button>
+      <button class="btn" id="deck-btn">Deck: 118</button>
+      <div id="job"></div>
+    </div>
+
+    <div id="right" class="panel">
+      <div id="log"></div>
+    </div>
+
+    <div id="preview"></div>
+    <div id="hand" class="panel"></div>
+  </div>
+
+  <div id="modal">
+    <div class="card-modal">
+      <h2>Vice Versa</h2>
+      <div class="sub">"Daring Decisions, Surprising Turns, and Memorable Delight."</div>
+      <p>Welcome to <b>Wedge &amp; Whim Market</b>. Across the cheese counter stands <b>The Cheese-Wheel Banker</b> — aged, smug, and holding a full hand of life's choices.</p>
+      <div class="rules">
+        <b>THE HAND-RACE:</b> The call cycle above rotates <b>Fortune → Vice → Bad Break → Lifestyle → Wild</b>.<br/>
+        1. Pick a card from your hand to slap onto the center pile and shout the active call word.<br/>
+        2. <b>MATCH!</b> (your card type equals the called word) → slam the pile before the Banker does (<b>Space</b> or click <b>SLAM PILE</b>) to win every card in it.<br/>
+        3. <b>WILD</b> cards trigger instant mayhem — Swap Lives, Fortune Hijack, Pass Misfortune, Bury the Past, Virtue Signal.<br/>
+        4. <b>JOB TASKS:</b> Click the glowing props in the store to stock shelves, ring up cheese, or pack samples for a <b>Shield</b> (cancels a penalty) or <b>Bonus Slam</b>.<br/>
+        5. Empty your hand first to win the tier. Finish with the best <b>Life Balance</b> score (tie → fewest negative cards).
+      </div>
+      <button id="start">Enter the Market</button>
+      <div class="credit">Web-first prototype · three.js + Box3D (Erin Catto) · CC0 music from nullrights.com · Original card art by Isaiah Nwukor</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

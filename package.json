@@ -1,0 +1,19 @@
+{
+  "name": "vice-versa-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vice Versa: a voxel hand-race card game versus The Cheese-Wheel Banker",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "box3d-wasm": "^0.2.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

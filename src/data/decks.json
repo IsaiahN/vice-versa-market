@@ -1,0 +1,1091 @@
+{
+  "master": [
+    {
+      "id": "vv_001",
+      "type": "lifestyle",
+      "text": "Become a Highly-Respected Doctor",
+      "points": 25
+    },
+    {
+      "id": "vv_002",
+      "type": "lifestyle",
+      "text": "Create Cutting-Edge Software",
+      "points": 20
+    },
+    {
+      "id": "vv_003",
+      "type": "lifestyle",
+      "text": "Become an Inspirational Teacher",
+      "points": 25
+    },
+    {
+      "id": "vv_004",
+      "type": "lifestyle",
+      "text": "Design Architectural Masterpieces",
+      "points": 20
+    },
+    {
+      "id": "vv_005",
+      "type": "lifestyle",
+      "text": "Join the Thriving Gig Economy",
+      "points": 10
+    },
+    {
+      "id": "vv_006",
+      "type": "lifestyle",
+      "text": "Build a Profitable Online Business",
+      "points": 15
+    },
+    {
+      "id": "vv_007",
+      "type": "lifestyle",
+      "text": "Create Innovative Mobile Apps",
+      "points": 20
+    },
+    {
+      "id": "vv_008",
+      "type": "lifestyle",
+      "text": "Develop and Sell Engaging Online Courses",
+      "points": 20
+    },
+    {
+      "id": "vv_009",
+      "type": "lifestyle",
+      "text": "Write a Best-Selling Novel or Memoir",
+      "points": 15
+    },
+    {
+      "id": "vv_010",
+      "type": "lifestyle",
+      "text": "Launch a Popular Podcast",
+      "points": 15
+    },
+    {
+      "id": "vv_011",
+      "type": "lifestyle",
+      "text": "Master Homebrewing and Share Your Craft",
+      "points": 10
+    },
+    {
+      "id": "vv_012",
+      "type": "lifestyle",
+      "text": "Become a Talented Amateur Photographer",
+      "points": 10
+    },
+    {
+      "id": "vv_013",
+      "type": "lifestyle",
+      "text": "Teach and Perform Salsa Dancing",
+      "points": 10
+    },
+    {
+      "id": "vv_014",
+      "type": "lifestyle",
+      "text": "Create and Sell Urban Gardening Kits",
+      "points": 15
+    },
+    {
+      "id": "vv_015",
+      "type": "lifestyle",
+      "text": "Design and Market Unique Board Games",
+      "points": 15
+    },
+    {
+      "id": "vv_016",
+      "type": "lifestyle",
+      "text": "Learn Calligraphy and Sell Custom Artwork",
+      "points": 10
+    },
+    {
+      "id": "vv_017",
+      "type": "lifestyle",
+      "text": "Become a Skilled Chef and Sell Recipe Books",
+      "points": 15
+    },
+    {
+      "id": "vv_018",
+      "type": "lifestyle",
+      "text": "Travel, Blog, and Sell Travel Guides",
+      "points": 15
+    },
+    {
+      "id": "vv_019",
+      "type": "lifestyle",
+      "text": "Restore and Sell Vintage Cars",
+      "points": 10
+    },
+    {
+      "id": "vv_020",
+      "type": "lifestyle",
+      "text": "Teach and Sell Scuba Diving Experiences",
+      "points": 10
+    },
+    {
+      "id": "vv_021",
+      "type": "lifestyle",
+      "text": "Own and Operate a Luxury Vineyard",
+      "points": 10
+    },
+    {
+      "id": "vv_022",
+      "type": "lifestyle",
+      "text": "Explore the World on a Private Yacht",
+      "points": 10
+    },
+    {
+      "id": "vv_023",
+      "type": "lifestyle",
+      "text": "Invest in and Restore Historic Properties",
+      "points": 20
+    },
+    {
+      "id": "vv_024",
+      "type": "lifestyle",
+      "text": "Establish a High-end Art Gallery and Collection",
+      "points": 15
+    },
+    {
+      "id": "vv_025",
+      "type": "lifestyle",
+      "text": "Host Exclusive Charity Galas and Events",
+      "points": 20
+    },
+    {
+      "id": "vv_026",
+      "type": "lifestyle",
+      "text": "Enjoy a World Tour of Prestigious Golf Courses",
+      "points": 10
+    },
+    {
+      "id": "vv_027",
+      "type": "lifestyle",
+      "text": "Indulge in Gourmet Culinary Tours Around the Globe",
+      "points": 10
+    },
+    {
+      "id": "vv_028",
+      "type": "lifestyle",
+      "text": "Start a Creative Writing Circle and Share Stories",
+      "points": 10
+    },
+    {
+      "id": "vv_029",
+      "type": "lifestyle",
+      "text": "Engage in Daily Meditation and Mindfulness Practices",
+      "points": 10
+    },
+    {
+      "id": "vv_030",
+      "type": "lifestyle",
+      "text": "Explore Hiking Trails and Discover Nature's Beauty",
+      "points": 10
+    },
+    {
+      "id": "vv_031",
+      "type": "lifestyle",
+      "text": "Join a Local Community Service Group and Volunteer",
+      "points": 15
+    },
+    {
+      "id": "vv_032",
+      "type": "lifestyle",
+      "text": "Learn and Practice Origami with Recycled Paper",
+      "points": 10
+    },
+    {
+      "id": "vv_033",
+      "type": "lifestyle",
+      "text": "Attend Exclusive Film Premieres and Red Carpet Events",
+      "points": 10
+    },
+    {
+      "id": "vv_034",
+      "type": "lifestyle",
+      "text": "Embark on a Luxury African Safari Adventure",
+      "points": 10
+    },
+    {
+      "id": "vv_035",
+      "type": "lifestyle",
+      "text": "Learn to Fly a Private Plane",
+      "points": 10
+    },
+    {
+      "id": "vv_036",
+      "type": "lifestyle",
+      "text": "Enjoy Private Ski Chalet Getaways in Exclusive Resorts",
+      "points": 10
+    },
+    {
+      "id": "vv_037",
+      "type": "lifestyle",
+      "text": "Become a Professional Meme Creator",
+      "points": 5
+    },
+    {
+      "id": "vv_038",
+      "type": "lifestyle",
+      "text": "Open an Art Gallery for Paintings by Animals",
+      "points": 5
+    },
+    {
+      "id": "vv_039",
+      "type": "lifestyle",
+      "text": "Start a Disco Dance Club for Robots",
+      "points": 5
+    },
+    {
+      "id": "vv_040",
+      "type": "lifestyle",
+      "text": "Launch a Detective Agency for Lost Socks",
+      "points": 5
+    },
+    {
+      "id": "vv_041",
+      "type": "lifestyle",
+      "text": "Participate in Illegal Street Racing",
+      "points": -15
+    },
+    {
+      "id": "vv_042",
+      "type": "lifestyle",
+      "text": "Quit Your Job to Become a Full-Time Conspiracy Theorist",
+      "points": -20
+    },
+    {
+      "id": "vv_043",
+      "type": "lifestyle",
+      "text": "Start a Collection of Exotic, Venomous Pets",
+      "points": -10
+    },
+    {
+      "id": "vv_044",
+      "type": "lifestyle",
+      "text": "Putting Your Entire Fortune in a Shady Cryptocurrency",
+      "points": -20
+    },
+    {
+      "id": "vv_045",
+      "type": "lifestyle",
+      "text": "Attempt to Break World Records for Unhealthy Food Consumption",
+      "points": -10
+    },
+    {
+      "id": "vv_046",
+      "type": "lifestyle",
+      "text": "Pursue a Career as a Professional Couch Potato",
+      "points": -15
+    },
+    {
+      "id": "vv_047",
+      "type": "lifestyle",
+      "text": "Being a Self-Proclaimed Vampire Hunter",
+      "points": -15
+    },
+    {
+      "id": "vv_048",
+      "type": "lifestyle",
+      "text": "Doing World Tours of Haunted Dollhouses",
+      "points": -20
+    },
+    {
+      "id": "vv_049",
+      "type": "lifestyle",
+      "text": "Having a Collection of Over 10,000 Socks with Faces",
+      "points": -10
+    },
+    {
+      "id": "vv_050",
+      "type": "lifestyle",
+      "text": "Training a Team of Squirrels to Become Your Personal Assistants",
+      "points": -15
+    },
+    {
+      "id": "vv_051",
+      "type": "lifestyle",
+      "text": "Investing Your Life Savings in Inflatable Bouncy Castles",
+      "points": -20
+    },
+    {
+      "id": "vv_052",
+      "type": "lifestyle",
+      "text": "Attempting to Set a World Record for Most Expired Food Consumed",
+      "points": -10
+    },
+    {
+      "id": "vv_053",
+      "type": "lifestyle",
+      "text": "Organizing Spontaneous Karaoke Flash Mobs at Random Public Spaces",
+      "points": -15
+    },
+    {
+      "id": "vv_054",
+      "type": "vice",
+      "text": "Procrastinate Like There's No Tomorrow",
+      "points": -20
+    },
+    {
+      "id": "vv_055",
+      "type": "vice",
+      "text": "Get Involved in High-stakes Gambling",
+      "points": -20
+    },
+    {
+      "id": "vv_056",
+      "type": "vice",
+      "text": "Gossip Like You're a Tabloid Reporter",
+      "points": -20
+    },
+    {
+      "id": "vv_057",
+      "type": "vice",
+      "text": "Neglect Personal Relationships Like a Hermit",
+      "points": -20
+    },
+    {
+      "id": "vv_058",
+      "type": "vice",
+      "text": "Spend Money Like It's Going Out of Style",
+      "points": -20
+    },
+    {
+      "id": "vv_059",
+      "type": "vice",
+      "text": "Work So Much You Forget Your Own Name",
+      "points": -10
+    },
+    {
+      "id": "vv_060",
+      "type": "vice",
+      "text": "Take on So Many Projects, You Need a Project Manager for Your Life",
+      "points": -10
+    },
+    {
+      "id": "vv_061",
+      "type": "vice",
+      "text": "Be So Competitive, You'd Race Your Own Shadow",
+      "points": -10
+    },
+    {
+      "id": "vv_062",
+      "type": "vice",
+      "text": "Obsess Over Social Media Like a Digital Sherlock Holmes",
+      "points": -10
+    },
+    {
+      "id": "vv_063",
+      "type": "vice",
+      "text": "Develop an Unhealthy Obsession with Garden Gnomes",
+      "points": -10
+    },
+    {
+      "id": "vv_064",
+      "type": "vice",
+      "text": "Start a Spontaneous Dance Party Everywhere You Go",
+      "points": -10
+    },
+    {
+      "id": "vv_065",
+      "type": "vice",
+      "text": "Attempt to Pet Every Squirrel You See",
+      "points": -10
+    },
+    {
+      "id": "vv_066",
+      "type": "vice",
+      "text": "Dress Like a Superhero and Fight Imaginary Villains in Public",
+      "points": -10
+    },
+    {
+      "id": "vv_067",
+      "type": "vice",
+      "text": "Become a Mime and Trap Yourself in an Invisible Box",
+      "points": -10
+    },
+    {
+      "id": "vv_068",
+      "type": "vice",
+      "text": "Pretend to Be a Time Traveler and Give Ridiculous Predictions",
+      "points": -10
+    },
+    {
+      "id": "vv_069",
+      "type": "vice",
+      "text": "Collect Bottle Caps, But Only from 1998",
+      "points": -5
+    },
+    {
+      "id": "vv_070",
+      "type": "vice",
+      "text": "Insist on Communicating Exclusively Through Limericks",
+      "points": -5
+    },
+    {
+      "id": "vv_071",
+      "type": "vice",
+      "text": "Become a Diehard Fan of an Obscure Sport",
+      "points": -5
+    },
+    {
+      "id": "vv_072",
+      "type": "vice",
+      "text": "Sing Karaoke in the Middle of the Grocery Store",
+      "points": -5
+    },
+    {
+      "id": "vv_073",
+      "type": "vice",
+      "text": "Obsess Over Elvish Language and Insist on Speaking It Exclusively",
+      "points": -5
+    },
+    {
+      "id": "vv_074",
+      "type": "vice",
+      "text": "Napping as a Competitive Sport",
+      "points": -10
+    },
+    {
+      "id": "vv_075",
+      "type": "vice",
+      "text": "Developing an Unhealthy Obsession with Cat Memes",
+      "points": -5
+    },
+    {
+      "id": "vv_076",
+      "type": "vice",
+      "text": "Becoming a Professional Whistler in a Quiet Library",
+      "points": -15
+    },
+    {
+      "id": "vv_077",
+      "type": "vice",
+      "text": "Collecting Every Edition of the Same Self-help Book",
+      "points": -10
+    },
+    {
+      "id": "vv_078",
+      "type": "vice",
+      "text": "Hiding Dozens of Rubber Ducks in Public Fountains",
+      "points": -5
+    },
+    {
+      "id": "vv_079",
+      "type": "fortune",
+      "text": "Inherit a Fortune From a Relative",
+      "points": 30
+    },
+    {
+      "id": "vv_080",
+      "type": "fortune",
+      "text": "Win the Lottery",
+      "points": 30
+    },
+    {
+      "id": "vv_081",
+      "type": "fortune",
+      "text": "Find a Rare Collectible Worth a Small Fortune",
+      "points": 20
+    },
+    {
+      "id": "vv_082",
+      "type": "fortune",
+      "text": "Get Promoted at Work",
+      "points": 10
+    },
+    {
+      "id": "vv_083",
+      "type": "fortune",
+      "text": "Land a High-paying Job",
+      "points": 10
+    },
+    {
+      "id": "vv_084",
+      "type": "fortune",
+      "text": "Invest in a Booming Business",
+      "points": 10
+    },
+    {
+      "id": "vv_085",
+      "type": "fortune",
+      "text": "Receive a Generous Gift from a Friend",
+      "points": 10
+    },
+    {
+      "id": "vv_086",
+      "type": "fortune",
+      "text": "Go on a Luxury Vacation Courtesy of a Sweepstakes Win",
+      "points": 5
+    },
+    {
+      "id": "vv_087",
+      "type": "fortune",
+      "text": "Find a $100 Bill on the Street",
+      "points": 5
+    },
+    {
+      "id": "vv_088",
+      "type": "fortune",
+      "text": "Get a Scholarship for an Educational Program",
+      "points": 5
+    },
+    {
+      "id": "vv_089",
+      "type": "fortune",
+      "text": "Discover a Hidden Talent",
+      "points": 10
+    },
+    {
+      "id": "vv_090",
+      "type": "fortune",
+      "text": "Receive a Lucrative Freelance Gig",
+      "points": 10
+    },
+    {
+      "id": "vv_091",
+      "type": "fortune",
+      "text": "Create a Viral Social Media Post",
+      "points": 5
+    },
+    {
+      "id": "vv_092",
+      "type": "fortune",
+      "text": "Win a Valuable Prize in a Contest",
+      "points": 5
+    },
+    {
+      "id": "vv_093",
+      "type": "fortune",
+      "text": "Find a Long-lost Valuable Heirloom",
+      "points": 25
+    },
+    {
+      "id": "vv_094",
+      "type": "badbreak",
+      "text": "Your Car Was Stolen",
+      "points": -10
+    },
+    {
+      "id": "vv_095",
+      "type": "badbreak",
+      "text": "Unexpectedly Owe Back Taxes",
+      "points": -10
+    },
+    {
+      "id": "vv_096",
+      "type": "badbreak",
+      "text": "You Cracked Your Smartphone Screen",
+      "points": -5
+    },
+    {
+      "id": "vv_097",
+      "type": "badbreak",
+      "text": "Had Minor Fender Bender",
+      "points": -10
+    },
+    {
+      "id": "vv_098",
+      "type": "badbreak",
+      "text": "Lost an Important Document",
+      "points": -5
+    },
+    {
+      "id": "vv_099",
+      "type": "badbreak",
+      "text": "Bitten by an Exotic Spider",
+      "points": -10
+    },
+    {
+      "id": "vv_100",
+      "type": "badbreak",
+      "text": "Fell into a Manhole",
+      "points": -10
+    },
+    {
+      "id": "vv_101",
+      "type": "badbreak",
+      "text": "Accidentally Deleted Important Files",
+      "points": -5
+    },
+    {
+      "id": "vv_102",
+      "type": "badbreak",
+      "text": "Locked Out of Your House",
+      "points": -5
+    },
+    {
+      "id": "vv_103",
+      "type": "badbreak",
+      "text": "Spilled Coffee on Your Digital Device",
+      "points": -5
+    },
+    {
+      "id": "vv_104",
+      "type": "badbreak",
+      "text": "Got Lost in a New City",
+      "points": -5
+    },
+    {
+      "id": "vv_105",
+      "type": "badbreak",
+      "text": "Accidentally Dyed Hair Green",
+      "points": -5
+    },
+    {
+      "id": "vv_106",
+      "type": "badbreak",
+      "text": "Lost Your Wedding Ring",
+      "points": -10
+    },
+    {
+      "id": "vv_107",
+      "type": "badbreak",
+      "text": "Forgotten Anniversary",
+      "points": -5
+    },
+    {
+      "id": "vv_108",
+      "type": "badbreak",
+      "text": "Stubbed Your Toe on a Solid Oak Table",
+      "points": -5
+    },
+    {
+      "id": "vv_109",
+      "type": "action",
+      "text": "Swap Lives",
+      "description": "Swap entire set of cards with another player",
+      "points": 0
+    },
+    {
+      "id": "vv_110",
+      "type": "action",
+      "text": "Swap Lives",
+      "description": "Swap entire set of cards with another player",
+      "points": 0
+    },
+    {
+      "id": "vv_111",
+      "type": "action",
+      "text": "Virtue Signal",
+      "description": "Discard a Fortune card, others do the same or draw.",
+      "points": 0
+    },
+    {
+      "id": "vv_112",
+      "type": "action",
+      "text": "Virtue Signal",
+      "description": "Discard a Fortune card, others do the same or draw.",
+      "points": 0
+    },
+    {
+      "id": "vv_113",
+      "type": "action",
+      "text": "Fortune Hijack",
+      "description": "Steal a Fortune card from any other player.",
+      "points": 0
+    },
+    {
+      "id": "vv_114",
+      "type": "action",
+      "text": "Fortune Hijack",
+      "description": "Steal a Fortune card from any other player.",
+      "points": 0
+    },
+    {
+      "id": "vv_115",
+      "type": "action",
+      "text": "Pass Misfortune",
+      "description": "Pass one of your vice/bad break cards to another player.",
+      "points": 0
+    },
+    {
+      "id": "vv_116",
+      "type": "action",
+      "text": "Pass Misfortune",
+      "description": "Pass one of your vice/bad break cards to another player.",
+      "points": 0
+    },
+    {
+      "id": "vv_117",
+      "type": "action",
+      "text": "Bury the Past",
+      "description": "Rid yourself of one of your vices, and put it at the deck’s bottom",
+      "points": 0
+    },
+    {
+      "id": "vv_118",
+      "type": "action",
+      "text": "Bury the Past",
+      "description": "Rid yourself of one of your vices, and put it at the deck’s bottom",
+      "points": 0
+    }
+  ],
+  "deck1": [
+    {
+      "id": "d1_001",
+      "type": "vice",
+      "text": "Procrastinate Like There's No Tomorrow",
+      "points": -20
+    },
+    {
+      "id": "d1_002",
+      "type": "vice",
+      "text": "Spend Money Like It's Going Out of Style",
+      "points": -20
+    },
+    {
+      "id": "d1_003",
+      "type": "vice",
+      "text": "Work So Much That You Sleep Under Your Desk",
+      "points": -20
+    },
+    {
+      "id": "d1_004",
+      "type": "vice",
+      "text": "Be So Competitive, You'd Race Your Own Shadow",
+      "points": -10
+    },
+    {
+      "id": "d1_005",
+      "type": "vice",
+      "text": "Game So Much That You Treat Real People Like NPCs (Game Characters)",
+      "points": -10
+    },
+    {
+      "id": "d1_006",
+      "type": "vice",
+      "text": "You Howl Obscure Karaoke Songs Every Ten Minutes",
+      "points": -10
+    },
+    {
+      "id": "d1_007",
+      "type": "vice",
+      "text": "You Attempt to Pet Every Squirrel That You See",
+      "points": -10
+    },
+    {
+      "id": "d1_008",
+      "type": "vice",
+      "text": "Dress Like a Superhero and Fight Imaginary Villains in Public",
+      "points": -10
+    },
+    {
+      "id": "d1_009",
+      "type": "vice",
+      "text": "Pretend to Be a Time Traveler and Give Ridiculous Predictions",
+      "points": -10
+    },
+    {
+      "id": "d1_010",
+      "type": "vice",
+      "text": "You Wish That Napping Was A Competitive Sport",
+      "points": -10
+    },
+    {
+      "id": "d1_011",
+      "type": "badbreak",
+      "text": "Your Car Was Stolen",
+      "points": -10
+    },
+    {
+      "id": "d1_012",
+      "type": "badbreak",
+      "text": "Unexpectedly Owe Back Taxes",
+      "points": -10
+    },
+    {
+      "id": "d1_013",
+      "type": "badbreak",
+      "text": "You Cracked Your Smartphone Screen",
+      "points": -5
+    },
+    {
+      "id": "d1_014",
+      "type": "badbreak",
+      "text": "Had Minor Fender Bender",
+      "points": -10
+    },
+    {
+      "id": "d1_015",
+      "type": "badbreak",
+      "text": "Lost An Important Document",
+      "points": -5
+    },
+    {
+      "id": "d1_016",
+      "type": "badbreak",
+      "text": "You Lost Your Keys",
+      "points": -5
+    },
+    {
+      "id": "d1_017",
+      "type": "badbreak",
+      "text": "Spilled Coffee On Your Digital Device",
+      "points": -5
+    },
+    {
+      "id": "d1_018",
+      "type": "badbreak",
+      "text": "Stubbed Your Toe",
+      "points": -5
+    },
+    {
+      "id": "d1_019",
+      "type": "fortune",
+      "text": "Receive An Inheritance From A Distant Relative",
+      "points": 25
+    },
+    {
+      "id": "d1_020",
+      "type": "fortune",
+      "text": "Win The Lottery",
+      "points": 25
+    },
+    {
+      "id": "d1_021",
+      "type": "fortune",
+      "text": "Go on a Luxury Vacation Courtesy of a Sweepstakes Win",
+      "points": 15
+    },
+    {
+      "id": "d1_022",
+      "type": "fortune",
+      "text": "You Become A Local Celebrity",
+      "points": 15
+    },
+    {
+      "id": "d1_023",
+      "type": "fortune",
+      "text": "Receive Multiple Scholarships For An Educational Program",
+      "points": 15
+    },
+    {
+      "id": "d1_024",
+      "type": "fortune",
+      "text": "Land A High-Paying Job",
+      "points": 15
+    },
+    {
+      "id": "d1_025",
+      "type": "fortune",
+      "text": "Invest In A Booming Business",
+      "points": 15
+    },
+    {
+      "id": "d1_026",
+      "type": "fortune",
+      "text": "Receive A Generous Gift From Your Best Friend",
+      "points": 5
+    },
+    {
+      "id": "d1_027",
+      "type": "fortune",
+      "text": "Discover A Hidden Talent",
+      "points": 5
+    },
+    {
+      "id": "d1_028",
+      "type": "fortune",
+      "text": "Start A Lucrative Side Hustle",
+      "points": 5
+    },
+    {
+      "id": "d1_029",
+      "type": "lifestyle",
+      "text": "You Host Charity Galas For Non-Profit Organizations",
+      "points": 25
+    },
+    {
+      "id": "d1_030",
+      "type": "lifestyle",
+      "text": "Become A World Renown Artist",
+      "points": 25
+    },
+    {
+      "id": "d1_031",
+      "type": "lifestyle",
+      "text": "Become A Highly-Respected Doctor",
+      "points": 25
+    },
+    {
+      "id": "d1_032",
+      "type": "lifestyle",
+      "text": "Create Cutting-Edge Software",
+      "points": 20
+    },
+    {
+      "id": "d1_033",
+      "type": "lifestyle",
+      "text": "Design Architectural Masterpieces",
+      "points": 20
+    },
+    {
+      "id": "d1_034",
+      "type": "lifestyle",
+      "text": "Become A Popular Content Creator",
+      "points": 20
+    },
+    {
+      "id": "d1_035",
+      "type": "lifestyle",
+      "text": "Write A Best-Selling Novel Or Memoir",
+      "points": 15
+    },
+    {
+      "id": "d1_036",
+      "type": "lifestyle",
+      "text": "Launch A Popular Podcast",
+      "points": 15
+    },
+    {
+      "id": "d1_037",
+      "type": "lifestyle",
+      "text": "Travel The World And Share Your Experiences",
+      "points": 10
+    },
+    {
+      "id": "d1_038",
+      "type": "lifestyle",
+      "text": "Create And Sell Urban Gardening Kits",
+      "points": 15
+    },
+    {
+      "id": "d1_039",
+      "type": "lifestyle",
+      "text": "Design And Market Unique Board Games",
+      "points": 15
+    },
+    {
+      "id": "d1_040",
+      "type": "lifestyle",
+      "text": "Explore The Seven Seas On A Private Yacht",
+      "points": 10
+    },
+    {
+      "id": "d1_041",
+      "type": "lifestyle",
+      "text": "Master Homebrewing And Share Your Craft",
+      "points": 10
+    },
+    {
+      "id": "d1_042",
+      "type": "lifestyle",
+      "text": "Restore And Sell Vintage Cars",
+      "points": 10
+    },
+    {
+      "id": "d1_043",
+      "type": "lifestyle",
+      "text": "Teach And Sell Scuba Diving Experiences",
+      "points": 10
+    },
+    {
+      "id": "d1_044",
+      "type": "lifestyle",
+      "text": "Learn Calligraphy And Sell Custom Artwork",
+      "points": 10
+    },
+    {
+      "id": "d1_045",
+      "type": "lifestyle",
+      "text": "Become A Talented Amateur Photographer",
+      "points": 10
+    },
+    {
+      "id": "d1_046",
+      "type": "lifestyle",
+      "text": "Indulge In Gourmet Culinary Tours Around The Globe",
+      "points": 10
+    },
+    {
+      "id": "d1_047",
+      "type": "lifestyle",
+      "text": "Quit Your Job To Become A Full-Time Conspiracy Theorist",
+      "points": -20
+    },
+    {
+      "id": "d1_048",
+      "type": "lifestyle",
+      "text": "Launch a Detective Agency for Lost Socks",
+      "points": 10
+    },
+    {
+      "id": "d1_049",
+      "type": "lifestyle",
+      "text": "Doing World Tours Of Haunted Dollhouses",
+      "points": -20
+    },
+    {
+      "id": "d1_050",
+      "type": "lifestyle",
+      "text": "Participate In Illegal Street Racing",
+      "points": -15
+    },
+    {
+      "id": "d1_051",
+      "type": "lifestyle",
+      "text": "Pursue A Career As A Professional Couch Potato",
+      "points": -15
+    },
+    {
+      "id": "d1_052",
+      "type": "lifestyle",
+      "text": "Start A Collection Of Bizzare And Venomous Pets",
+      "points": -10
+    },
+    {
+      "id": "d1_053",
+      "type": "lifestyle",
+      "text": "Set a World Record for Most Expired Food Consumed",
+      "points": -15
+    },
+    {
+      "id": "d1_054",
+      "type": "action",
+      "text": "Wild Card",
+      "description": "Invoke immediately or hold for the right moment.",
+      "points": 0
+    },
+    {
+      "id": "d1_055",
+      "type": "action",
+      "text": "Wild Card",
+      "description": "Invoke immediately or hold for the right moment.",
+      "points": 0
+    },
+    {
+      "id": "d1_056",
+      "type": "action",
+      "text": "Wild Card",
+      "description": "Invoke immediately or hold for the right moment.",
+      "points": 0
+    },
+    {
+      "id": "d1_057",
+      "type": "action",
+      "text": "Wild Card",
+      "description": "Invoke immediately or hold for the right moment.",
+      "points": 0
+    },
+    {
+      "id": "d1_058",
+      "type": "action",
+      "text": "Wild Card",
+      "description": "Invoke immediately or hold for the right moment.",
+      "points": 0
+    }
+  ],
+  "callCycle": [
+    "fortune",
+    "vice",
+    "badbreak",
+    "lifestyle",
+    "action"
+  ],
+  "typeLabels": {
+    "fortune": "FORTUNE",
+    "vice": "VICE",
+    "badbreak": "BAD BREAK",
+    "lifestyle": "LIFESTYLE",
+    "action": "WILD"
+  }
+}
