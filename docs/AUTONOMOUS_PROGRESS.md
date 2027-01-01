@@ -57,3 +57,8 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Verified in browser: store wood walls, stadium carts, new brows/hands, persona dialogue. Build passes.
 - Backlog item 3 (themed landmark silhouettes) deferred to next run due to this direct feedback.
 - PICO: no change this run; no APK/video.
+
+## Screenshots + DevPost draft — 2027-01-01
+- Captured five gameplay screenshots from the running build into `docs/screenshots/` (market, ice cream, crystals, stadium taco truck, bookstore). Added the market shot as the README hero image plus a four-shot gallery table; committed `8238256` and pushed to GitHub.
+- Created a DevPost **draft** project for Vice Versa (id 1374310) in the PICO Space Program with the description, tags, demo + repo links, track/award selections and all five screenshots in its image gallery. Did **not** press Submit: no installable APK and no PICO-emulator demo video exist, which the rules require. Existing LUMENFALL and Momentum submissions were left untouched.
+- Status of PICO items 13–16 unchanged: no port, APK or video; submission not claimed.

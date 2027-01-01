@@ -45,6 +45,12 @@ Deadline: **Feb 1, 2027 @ 12:00 pm PT / 2:00 pm CST** (~32 days from 2027-01-01)
 
 **Testing instructions (template):** Open the PICO emulator, install the attached APK from <APK LINK>, launch "Vice Versa". Mouse/controller input: select a card, then slam the pile when a MATCH appears; click glowing props to complete jobs. Full controls in the in-game "Enter the Market" screen and README.md.
 
+## DevPost draft created 2027-01-01
+- A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at
+  `https://devpost.com/submit-to/31886-build-with-ai-pico-space-program/manage/submissions/1374310-vice-versa-wedge-whim-market`.
+- Description, tags, demo/GitHub links, track/categories and 5 gameplay screenshots (market, ice cream, crystals, stadium taco truck, bookstore) are attached.
+- **Status: DRAFT — NOT SUBMITTED.** The installable APK and public PICO-emulator demo video are still missing, so the final Submit step was deliberately not taken.
+
 ## Submission checklist before pressing Submit
 - [ ] PICO developer account active
 - [ ] Discord joined
