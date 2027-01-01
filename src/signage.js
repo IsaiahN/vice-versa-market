@@ -155,6 +155,47 @@ export function paperCardTexture(text, opts = {}) {
   });
 }
 
+/** Pink ribbon banner with notched ends, hand lettering, transparent surround. */
+export function ribbonTexture(text, opts = {}) {
+  const { bg = '#d97a6c', ink = '#fffdf0', accent = '#f4cd68', w = 1024, h = 256 } = opts;
+  return makeTex(`ribbon_${text}_${bg}`, w, h, (ctx) => {
+    ctx.clearRect(0, 0, w, h);
+    const notch = 34;
+    // main ribbon body with swallowtail notches on both ends
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.moveTo(notch, 20);
+    ctx.lineTo(w - notch, 20);
+    ctx.lineTo(w - notch, h - 20);
+    ctx.lineTo(notch, h - 20);
+    ctx.closePath();
+    ctx.fill();
+    // folded tails behind the body
+    ctx.fillStyle = '#a84f56';
+    ctx.beginPath();
+    ctx.moveTo(notch, 20); ctx.lineTo(4, 52); ctx.lineTo(38, 80); ctx.lineTo(notch, 70); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(w - notch, 20); ctx.lineTo(w - 4, 52); ctx.lineTo(w - 38, 80); ctx.lineTo(w - notch, 70); ctx.closePath(); ctx.fill();
+    // stitched highlight, not a hard frame
+    ctx.strokeStyle = 'rgba(255,253,240,.5)'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
+    ctx.strokeRect(notch + 12, 32, w - (notch + 12) * 2, h - 64);
+    ctx.setLineDash([]);
+    // hand lettering
+    handText(ctx, text, w / 2, h / 2 + 4, w - 140, Math.min(74, h * 0.42), ink, text.length + 5);
+    // little stars in the corners
+    ctx.strokeStyle = accent; ctx.lineWidth = 4;
+    for (const x of [70, w - 70]) {
+      ctx.beginPath();
+      for (let p = 0; p < 8; p++) {
+        const a = p * Math.PI / 4, r = p % 2 ? 4 : 11;
+        p ? ctx.lineTo(x + Math.cos(a) * r, h / 2 + Math.sin(a) * r)
+          : ctx.moveTo(x + Math.cos(a) * r, h / 2 + Math.sin(a) * r);
+      }
+      ctx.closePath(); ctx.stroke();
+    }
+  });
+}
+
 /** Hand-painted table mat: transparent ground, dashed hand ring + lettering. */
 export function tableMatTexture(text = 'SLAP HERE · MATCH WINS THE PILE') {
   return makeTex('tablemat_' + text, 1024, 512, (ctx, w, h) => {

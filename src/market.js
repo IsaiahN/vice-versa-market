@@ -4,6 +4,7 @@ import { buildEnvironment } from './environments.js';
 import { decorateShop } from './props.js';
 import { tableMatTexture } from './signage.js';
 import { createBoardLoop } from './boardLoop.js';
+import { createShopBanner } from './shopBanner.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -544,7 +545,10 @@ export function createMarket(scene) {
   newKeys.forEach((key, i) => buildEnvironment(key, tierGroups[4 + i]));
 
   // Economical detail pass: ~18 well-chosen objects + big readable signs per shop.
-  tierGroups.forEach((g, i) => decorateShop(g, i, i + 1));
+  tierGroups.forEach((g, i) => {
+    decorateShop(g, i, i + 1);
+    createShopBanner(g, i); // consistent board framing over every shop
+  });
 
   // Shared central gameplay island (customizable trim per tier)
   const island = new THREE.Group();

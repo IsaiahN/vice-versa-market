@@ -42,3 +42,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Wired in `market.js` (board persists across tiers), `main.js` (`ui.call` sets active station; animation loop updates marker), and `meta.js` (landmark houses now land on board tiles instead of floating on the table).
 - Smoke-tested in browser: 5 tiles present, no Box3D errors, marker and labels visible. Build passes.
 - Next: item 2 (pink ribbon shop banner), then item 3 (themed landmark silhouettes).
+
+## Autonomous run — 2027-01-01 (item 2: shop ribbon banners)
+- Added `src/shopBanner.js` + `ribbonTexture()` in `src/signage.js`: a swallowtail pink/gold ribbon with hanging cords and a shop number/name (`SHOP 01 · WEDGE & WHIM MARKET`, etc.) over every environment.
+- Banners **replace** each shop's generic wide back-wall sign (hidden in `createShopBanner`), giving all 10 shops consistent board framing without double signage.
+- Verified in browser on Market, Ice Cream, and Taco Truck tiers; labels legible, no physics errors. Build passes.
+- Next: item 3 (five themed landmark silhouettes per shop that grow with upgrade levels), then item 4 (Rush Hour Racers mode).
