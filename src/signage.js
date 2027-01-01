@@ -20,7 +20,12 @@ function makeTex(key, w, h, draw) {
   draw(c.getContext('2d'), w, h);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  // Mipmaps are required for anisotropic filtering to work at oblique angles.
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = 16;
+  tex.needsUpdate = true;
   cache.set(key, tex);
   return tex;
 }

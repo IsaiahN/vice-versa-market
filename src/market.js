@@ -42,7 +42,7 @@ function cyl(rt, rb, h, material, x = 0, y = 0, z = 0, seg = 14) {
 }
 function signPlane(text, w, h, bg, fg, x, y, z, rot = 0) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: chalkSign(text, bg, fg), side: THREE.DoubleSide }));
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: chalkSign(text, bg, fg), side: THREE.DoubleSide }));
   m.position.set(x, y, z); m.rotation.y = rot;
   return m;
 }
@@ -78,29 +78,62 @@ function makeShelf(x, z, levels, length, frameMat, plankMat) {
   return g;
 }
 
+function syForEndcap(k, h) { return 0.47 + Math.floor(k / 2) * 0.9 + h / 2; }
+
 function stockCerealShelves(parent, cerealMats) {
   const plank = mat(woodTexture('#c69a62'));
   const frame = mat(C.ink);
+  // Merchandising: brand blocks of four, size ladder small→family in the
+  // direction of traffic, two facings per SKU, extra depth on bottom shelves.
+  const sizes = [
+    { w: 0.23, h: 0.58 }, { w: 0.28, h: 0.70 },
+    { w: 0.33, h: 0.82 }, { w: 0.39, h: 0.96 },
+  ];
+  const blockOrder = [0, 3, 1, 4, 2, 5]; // alternating warm/cool color breaks
   for (const sx of [-5.6, -7.9]) {
     const shelf = makeShelf(sx, -1.2, 3, 13.5, frame, plank);
     parent.add(shelf);
     for (let lv = 0; lv < 3; lv++) {
       const sy = 0.47 + lv * 0.98;
-      for (let zi = 0; zi < 17; zi++) {
-        const z = -7.2 + zi * 0.78;
-        const ci = (zi + lv * 2 + (sx < -7 ? 3 : 0)) % CEREALS.length;
-        // varied cereal box sizes: tall family size, standard, slim
-        const variant = (zi * 3 + lv) % 5;
-        const w = variant === 0 ? 0.34 : variant === 3 ? 0.22 : 0.28;
-        const h = variant === 0 ? 0.82 : variant === 3 ? 0.62 : 0.72;
-        const d = 0.16;
+      for (let zi = 0; zi < 16; zi++) {
+        const z = -7.2 + zi * 0.92;
+        const brand = blockOrder[Math.floor(zi / 4) % blockOrder.length];
+        const sizeIndex = lv === 0 ? 3 - (zi % 2) : zi % 4; // heavy/family low, light high
+        const sz = sizes[sizeIndex];
         for (const side of [-1, 1]) {
-          const b = box(w, h, d, cerealMats[ci], sx + side * 0.28, sy + h / 2, z);
-          b.rotation.y = (zi % 4 === 0 ? 0.05 : 0) * side;
-          parent.add(b);
+          for (let facing = 0; facing < 2; facing++) {
+            const b = box(sz.w, sz.h, 0.16, cerealMats[brand],
+              sx + side * 0.28, sy + sz.h / 2, z + (facing - 0.5) * 0.22);
+            b.rotation.y = (facing ? -0.04 : 0.04) * side;
+            parent.add(b);
+          }
+          // second row behind the facings = visible stock depth
+          if (lv === 0 && zi % 3 === 0) {
+            parent.add(box(sz.w * 0.9, sz.h * 0.9, 0.14, cerealMats[brand],
+              sx + side * 0.28, sy + sz.h / 2 + 0.02, z - 0.26));
+          }
+        }
+        // shelf talker with a handwritten price every block
+        if (zi % 4 === 2) {
+          for (const side of [-1, 1]) {
+            const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.18),
+              new THREE.MeshBasicMaterial({ toneMapped: false, map: labelTexture(['$3.49', '$4.29', '$2.99', '$5.99'][brand % 4], '#f4cd68', '#253b3a'), side: THREE.DoubleSide }));
+            tag.position.set(sx + side * 0.64, sy + 0.06, z);
+            tag.rotation.y = side * Math.PI / 2;
+            parent.add(tag);
+          }
         }
       }
     }
+    // endcap: stacked promotional block with a SALE sign
+    const ez = 5.7;
+    for (let k = 0; k < 6; k++) {
+      const brand = blockOrder[(k % 3) + 1];
+      const sz = sizes[k < 2 ? 3 : 1];
+      parent.add(box(sz.w, sz.h, 0.3, cerealMats[brand],
+        sx - 0.34 + (k % 2) * 0.6, syForEndcap(k, sz.h), ez));
+    }
+    parent.add(signPlane('SALE!', 1.2, 0.4, C.salmon, '#fff', sx, 3.4, ez + 0.2, 0));
   }
   // Overhead aisle signs
   parent.add(signPlane('AISLE 1 · BREAKFAST & CEREAL', 3.2, 0.56, C.ink, C.yellow, -6.7, 4.25, -1.2, Math.PI / 2));
@@ -118,33 +151,45 @@ function stockPantryShelves(parent) {
 
   for (const sx of [5.6, 7.9]) {
     parent.add(makeShelf(sx, -1.2, 3, 13.5, frame, plank));
+    // Planogram: bulky jugs & oils on the bottom, cans/jars at hand level,
+    // light bread and snacks up top. Three facings per block, with back stock.
+    const plan = [
+      [2, 4, 2, 4, 2, 4], // bottom: milk and oil alternate in long blocks
+      [0, 0, 0, 1, 1, 1], // hand level: cans then jars, color-blocked
+      [3, 3, 3, 3, 3, 3], // top: light bread
+    ];
     for (let lv = 0; lv < 3; lv++) {
       const sy = 0.47 + lv * 0.98;
-      for (let zi = 0; zi < 15; zi++) {
-        const z = -7.2 + zi * 0.9;
-        const kind = (zi + lv + (sx > 7 ? 2 : 0)) % 5;
+      for (let zi = 0; zi < 18; zi++) {
+        const z = -7.2 + zi * 0.86;
+        const kind = plan[lv][Math.floor(zi / 3) % 6];
         for (const side of [-1, 1]) {
           const px = sx + side * 0.28;
-          if (kind === 0) {
-            // Tall can
-            parent.add(cyl(0.14, 0.14, 0.44, canMats[(zi + lv) % 4], px, sy + 0.22, z));
-          } else if (kind === 1) {
-            // Stubby jar with lid
-            parent.add(cyl(0.13, 0.13, 0.30, jarMats[(zi + lv) % 3], px, sy + 0.15, z));
-            parent.add(cyl(0.14, 0.14, 0.05, mat(C.ink), px, sy + 0.32, z));
-          } else if (kind === 2) {
-            // Milk carton (gabled top)
-            parent.add(box(0.22, 0.52, 0.22, milkMat, px, sy + 0.26, z));
-            const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.14, 4), milkMat);
-            roof.position.set(px, sy + 0.59, z); roof.rotation.y = Math.PI / 4; parent.add(roof);
-          } else if (kind === 3) {
-            // Bread loaf in bag
-            parent.add(box(0.30, 0.24, 0.42, breadMat, px, sy + 0.12, z));
-            parent.add(box(0.32, 0.05, 0.44, mat(0x7fb069), px, sy + 0.25, z));
-          } else {
-            // Tall olive oil / vinegar bottle
-            parent.add(cyl(0.08, 0.10, 0.56, mat(0x3b6b4a, { roughness: 0.25, metalness: 0.1 }), px, sy + 0.28, z));
-            parent.add(cyl(0.04, 0.04, 0.14, mat(C.ink), px, sy + 0.62, z));
+          for (let f = 0; f < 3; f++) {
+            const pz = z + (f - 1) * 0.19;
+            if (kind === 0) {
+              parent.add(cyl(0.14, 0.14, 0.44, canMats[Math.floor(zi / 3) % 4], px, sy + 0.22, pz));
+            } else if (kind === 1) {
+              parent.add(cyl(0.13, 0.13, 0.30, jarMats[Math.floor(zi / 3) % 3], px, sy + 0.15, pz));
+              parent.add(cyl(0.14, 0.14, 0.05, mat(C.ink), px, sy + 0.32, pz));
+            } else if (kind === 2) {
+              parent.add(box(0.22, 0.52, 0.22, milkMat, px, sy + 0.26, pz));
+              const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.14, 4), milkMat);
+              roof.position.set(px, sy + 0.59, pz); roof.rotation.y = Math.PI / 4; parent.add(roof);
+            } else if (kind === 3) {
+              parent.add(box(0.30, 0.24, 0.42, breadMat, px, sy + 0.12, pz));
+              parent.add(box(0.32, 0.05, 0.44, mat(0x7fb069), px, sy + 0.25, pz));
+            } else {
+              parent.add(cyl(0.08, 0.10, 0.56, mat(0x3b6b4a, { roughness: 0.25, metalness: 0.1 }), px, sy + 0.28, pz));
+              parent.add(cyl(0.04, 0.04, 0.14, mat(C.ink), px, sy + 0.62, pz));
+            }
+          }
+          if (zi % 6 === 0) {
+            const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.2),
+              new THREE.MeshBasicMaterial({ toneMapped: false, map: labelTexture(['$2.49', '$3.99', '$1.99', '$4.49'][zi % 4], '#f4cd68', '#253b3a'), side: THREE.DoubleSide }));
+            tag.position.set(sx + side * 0.64, sy + 0.05, z);
+            tag.rotation.y = side * Math.PI / 2;
+            parent.add(tag);
           }
         }
       }
@@ -567,7 +612,7 @@ export function createMarket(scene) {
   island.add(box(5.0, 0.14, 2.9, mat(C.cream), 0, 0.97, 0));
   // Hand-painted table mat: transparent ground, dashed chalk ring, no rectangular border
   const matSign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.55),
-    new THREE.MeshBasicMaterial({ map: tableMatTexture('SLAP HERE · MATCH WINS THE PILE'), transparent: true, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: tableMatTexture('SLAP HERE · MATCH WINS THE PILE'), transparent: true, depthWrite: false }));
   matSign.rotation.x = -Math.PI / 2; matSign.position.set(0, 1.046, 0.1); island.add(matSign);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.48, 0.58, 36),
     new THREE.MeshBasicMaterial({ color: C.yellow, side: THREE.DoubleSide }));

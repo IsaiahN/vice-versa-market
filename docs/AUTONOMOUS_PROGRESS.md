@@ -76,3 +76,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Verified in browser with saved levels [6,4,2,0,6]: distinct sizes/colors visible; build passes; no Box3D errors.
 - PICO: unchanged — no APK of the game, no emulator, no video, draft unsubmitted.
 - Next: item 4 (Rush Hour Racers mode), then item 5 (floating reward numbers).
+
+## Text clarity + shelf stock research — 2027-01-01
+- Research in `docs/PRODUCT_AND_TEXT_RESEARCH.md`. Applied high-res canvas + mipmaps + anisotropy 16 + `needsUpdate` + `toneMapped:false` to all in-world text textures; enlarged sign canvases.
+- Rebuilt grocery shelves with brand blocks, size ladders, 2–3 facings, back-stock depth, shelf-talker prices, heavy-low/light-high pantry planogram and a stacked SALE endcap.
+- Verified in browser: package labels and card text legible, shelves read as stocked, no Box3D errors. Build passes.
+- PICO: unchanged (no game APK/video; draft unsubmitted).

@@ -13,7 +13,7 @@ function rng(seed) {
 }
 const INK = '#253b3a';
 
-function labelTexture(text, bg, fg, w = 640, h = 180) {
+function labelTexture(text, bg, fg, w = 1024, h = 288) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d');
@@ -31,7 +31,7 @@ function labelTexture(text, bg, fg, w = 640, h = 180) {
   ctx.fillStyle = 'rgba(244,237,214,.7)'; ctx.fillRect(-28, -7, 56, 14); ctx.restore();
   ctx.save(); ctx.translate(w - 52, h - 8); ctx.rotate(0.3);
   ctx.fillStyle = 'rgba(244,237,214,.65)'; ctx.fillRect(-28, -7, 56, 14); ctx.restore();
-  let size = 62;
+  let size = 92;
   ctx.font = `${size}px "Patrick Hand", "Comic Sans MS", cursive`;
   while (ctx.measureText(text).width > w - 54 && size > 22) {
     size -= 3; ctx.font = `${size}px "Patrick Hand", "Comic Sans MS", cursive`;
@@ -57,7 +57,7 @@ function labelTexture(text, bg, fg, w = 640, h = 180) {
 
 function sign(group, text, bg, fg, x, y, z, w, h, ry = 0) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: labelTexture(text, bg, fg), side: THREE.DoubleSide }));
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: labelTexture(text, bg, fg), side: THREE.DoubleSide }));
   m.position.set(x, y, z); m.rotation.y = ry;
   group.add(m);
   return m;

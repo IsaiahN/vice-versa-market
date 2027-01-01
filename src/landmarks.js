@@ -91,7 +91,7 @@ function buildStage(group, kind, level, color, label) {
 
   // small name plate at the base, facing the camera
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.28),
-    new THREE.MeshBasicMaterial({ map: paperCardTexture(label, { bg: '#f6f0e0', ink: '#253b3a', accent: '#d97a6c' }), side: THREE.DoubleSide, transparent: true }));
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: paperCardTexture(label, { bg: '#f6f0e0', ink: '#253b3a', accent: '#d97a6c' }), side: THREE.DoubleSide, transparent: true }));
   plate.position.set(0, 0.26, w * 0.62);
   group.add(plate);
 }

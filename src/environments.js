@@ -16,7 +16,7 @@ function cyl(rt, rb, h, material, x = 0, y = 0, z = 0, seg = 16) {
 }
 function sign(text, w, h, bg, fg, x, y, z, font = 70) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: chalkSign(text, bg, fg, 1024, 192, font), side: THREE.DoubleSide }));
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: chalkSign(text, bg, fg, 1024, 192, font), side: THREE.DoubleSide }));
   m.position.set(x, y, z);
   return m;
 }

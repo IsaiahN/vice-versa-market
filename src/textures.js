@@ -8,7 +8,12 @@ function makeCanvas(w, h, draw) {
   draw(c.getContext('2d'), w, h);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  // High-resolution canvas + mipmaps + max anisotropy: sharp at every distance.
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = 16;
+  tex.needsUpdate = true;
   return tex;
 }
 
@@ -35,7 +40,7 @@ export function tileTexture(base = '#f0e2c6', alt = '#d8c8a6', grout = '#c4b392'
 
 const toCss = (c) => typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c;
 
-export function chalkSign(text, bg = '#253b3a', fg = '#f3e7d0', w = 1024, h = 192, fontPx = 72) {
+export function chalkSign(text, bg = '#253b3a', fg = '#f3e7d0', w = 2048, h = 384, fontPx = 108) {
   const B = toCss(bg), F = toCss(fg);
   return get('chalk_' + text + B + F, w, h, (ctx, W, H) => {
     ctx.fillStyle = B; ctx.fillRect(0, 0, W, H);

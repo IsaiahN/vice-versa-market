@@ -53,7 +53,7 @@ export function createBoardLoop(parent) {
     tile.add(top);
     // Paper label lives on the loop group (not the rotated tile) so it always faces the camera.
     const label = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.36),
-      new THREE.MeshBasicMaterial({ map: paperCardTexture(def.label, { bg: '#f6f0e0', ink: def.ink, accent: def.accent, w: 640, h: 180 }), side: THREE.DoubleSide, transparent: true }));
+      new THREE.MeshBasicMaterial({ toneMapped: false, map: paperCardTexture(def.label, { bg: '#f6f0e0', ink: def.ink, accent: def.accent, w: 640, h: 180 }), side: THREE.DoubleSide, transparent: true }));
     label.position.set(x, 1.52, z - 0.06);
     label.rotation.x = -0.22;
     group.add(label);

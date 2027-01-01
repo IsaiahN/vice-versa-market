@@ -204,7 +204,11 @@ export function getCardTexture(card) {
     tex.needsUpdate = true;
   }
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  // Card text is read at a glance — sharp filtering with anisotropy.
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 16;
+  tex.needsUpdate = true;
   textureCache.set(card.id, tex);
   return tex;
 }
