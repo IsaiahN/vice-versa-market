@@ -30,3 +30,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Studied: TJ sign artists paint every sign by hand; cream chalkboards, marker lettering, doodles, Victorian woodcuts, nautical/tropical motifs, tight cream/red/emerald/gold palette; Fearless Flyer uses stories and puns rather than name-price blocks.
 - Fixed `src/textures.js` `chalkSign()` (no frame — chalk smears, wandering hand lettering, wavy underline, doodles), `src/props.js` sign cards (torn paper + tape + marker text, no frame), added `src/signage.js` with borderless chalk/paper textures and a transparent hand-painted table mat; `src/market.js` now uses that mat; `src/main.js` waits for `document.fonts.ready` before canvas draws.
 - Wrote `docs/TJ_STYLE_NOTES.md`. Build passes. Browser extension went offline during the visual check — verify signs in the next run when it reconnects.
+
+## Publication — 2027-01-01
+- Initialized git, committed all source/docs/build (118 files). Third-party game screenshots in `docs/reference-screenshots/` excluded from the public repo via .gitignore.
+- Created public repo https://github.com/IsaiahN/vice-versa-market ; pushed `main` and built site to `gh-pages` via `git subtree push --prefix dist`.
+- Enabled GitHub Pages (already enabled on creation, source gh-pages /). Live playable link: https://isaiahn.github.io/vice-versa-market/ (HTTP 200, JS/WASM/audio/templates verified loading).
+- Vite `base: './'` and Box3D WASM `locateFile` switched to relative paths so the build works on the Pages subpath.

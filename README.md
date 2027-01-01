@@ -1,6 +1,6 @@
 # Vice Versa — Wedge & Whim Market (Web Prototype)
 
-**Play the current build:** https://isaian.github.io/vice-versa-market/
+**Play the current build:** https://isaiahn.github.io/vice-versa-market/
 **Source:** https://github.com/IsaiahN/vice-versa-market
 
 A web-first voxel hand-race card game based on Isaiah Nwukor's *Vice Versa*, set in an original quirky neighborhood market and played against **The Cheese-Wheel Banker**.
