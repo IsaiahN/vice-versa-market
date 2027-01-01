@@ -3,6 +3,13 @@
 **Play the current build:** https://isaiahn.github.io/vice-versa-market/
 **Source:** https://github.com/IsaiahN/vice-versa-market
 
+![Vice Versa — gameplay in the Wedge & Whim Market](docs/screenshots/market.png)
+
+### More gameplay
+| Ice Cream Shop | Crystal & Reiki Shop | Taco Truck (stadium) | Bookstore |
+|---|---|---|---|
+| ![Ice Cream Shop](docs/screenshots/icecream.png) | ![Crystal Shop](docs/screenshots/crystals.png) | ![Taco Truck at the ballpark](docs/screenshots/stadium-taco.png) | ![Bookstore](docs/screenshots/bookstore.png) |
+
 A web-first voxel hand-race card game based on Isaiah Nwukor's *Vice Versa*, set in an original quirky neighborhood market and played against **The Cheese-Wheel Banker**.
 
 ## Run
