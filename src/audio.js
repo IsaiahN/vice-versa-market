@@ -13,7 +13,7 @@ const TRACKS = {
 
 export function createAudio() {
   let ctx = null;
-  let musicOn = true;
+  let musicOn = false; // muted by default for testing
   let current = null;
   const els = {};
   for (const [k, url] of Object.entries(TRACKS)) {

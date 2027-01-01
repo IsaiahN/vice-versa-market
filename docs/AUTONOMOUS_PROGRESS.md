@@ -89,3 +89,6 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Dialed max landmark height back so level-6 towers don't dominate the store.
 - Verified in browser: points render cleanly on all card families, single moustache, no Box3D errors. Build passes.
 - PICO: unchanged (no game APK/video; draft unsubmitted).
+
+## Default audio — 2027-01-01
+- Music now starts **off** for testing (`src/audio.js` `musicOn = false`, button label "Music: Off"). Verified in browser; build passes.
