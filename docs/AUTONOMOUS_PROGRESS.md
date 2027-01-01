@@ -82,3 +82,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Rebuilt grocery shelves with brand blocks, size ladders, 2–3 facings, back-stock depth, shelf-talker prices, heavy-low/light-high pantry planogram and a stacked SALE endcap.
 - Verified in browser: package labels and card text legible, shelves read as stocked, no Box3D errors. Build passes.
 - PICO: unchanged (no game APK/video; draft unsubmitted).
+
+## Card point cleanup + Banker moustache — 2027-01-01
+- Pre-cleaned nine XCF-derived card templates with PIL (`*_clean.png`): erased baked-in point values and the Fortune example text using sampled ribbon/paper colors with feathered edges. `src/cardTextures.js` now loads the clean templates and only superimposes the correct point value and card text, so no ghost value shows through.
+- `src/banker.js`: removed the thin stray "hair" tubes and the five overlapping central knots; the moustache is now one clean central knot plus one thick curl per side.
+- Dialed max landmark height back so level-6 towers don't dominate the store.
+- Verified in browser: points render cleanly on all card families, single moustache, no Box3D errors. Build passes.
+- PICO: unchanged (no game APK/video; draft unsubmitted).

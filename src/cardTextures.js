@@ -5,15 +5,17 @@ const images = {};
 const textureCache = new Map();
 
 const TPL_URLS = {
-  fortune: '/assets/templates/fortune_blank.png',
-  vice: '/assets/templates/vice_blank.png',
-  vice_n10: '/assets/templates/vice_n10.png',
-  badbreak: '/assets/templates/badbreak_blank.png',
-  life_p25: '/assets/templates/lifestyle_p25.png',
-  life_p20: '/assets/templates/lifestyle_p20.png',
-  life_p10: '/assets/templates/lifestyle_p10.png',
-  life_n10: '/assets/templates/lifestyle_n10.png',
-  life_n15: '/assets/templates/lifestyle_n15.png',
+  // Pre-cleaned templates: baked-in point text and example copy are removed,
+  // so the point value can be superimposed without ghosting.
+  fortune: '/assets/templates/fortune_blank_clean.png',
+  vice: '/assets/templates/vice_blank_clean.png',
+  vice_n10: '/assets/templates/vice_n10_clean.png',
+  badbreak: '/assets/templates/badbreak_blank_clean.png',
+  life_p25: '/assets/templates/lifestyle_p25_clean.png',
+  life_p20: '/assets/templates/lifestyle_p20_clean.png',
+  life_p10: '/assets/templates/lifestyle_p10_clean.png',
+  life_n10: '/assets/templates/lifestyle_n10_clean.png',
+  life_n15: '/assets/templates/lifestyle_n15_clean.png',
   wild_trade: '/assets/templates/wild_trade.png',
   wild_hijack: '/assets/templates/wild_hijack.png',
   wild_pass: '/assets/templates/wild_pass.png',
@@ -142,50 +144,26 @@ function renderCardCanvas(card) {
   const ctx = canvas.getContext('2d');
   ctx.drawImage(src, 0, 0);
 
-  // Point-banner placement differs per card family
-  let bannerBox, paperSample, textBox, paperBox, ink;
-  if (card.type === 'fortune') {
+  // Clean templates already have empty ribbons and blank text areas — no repaint needed.
+  let bannerBox, textBox, ink;
+  if (card.type === 'fortune' || card.type === 'badbreak') {
     bannerBox = [w * 0.04, h * 0.05, w * 0.40, h * 0.13];
-    paperBox = [w * 0.14, h * 0.54, w * 0.72, h * 0.21];
-    paperSample = [w * 0.5, h * 0.52];
     textBox = [h * 0.60, h * 0.052];
     ink = '#1b2222';
   } else if (card.type === 'lifestyle') {
     bannerBox = [w * 0.26, h * 0.85, w * 0.48, h * 0.105];
-    paperBox = [w * 0.14, h * 0.55, w * 0.72, h * 0.22];
-    paperSample = [w * 0.5, h * 0.52];
-    textBox = [h * 0.60, h * 0.054];
-    ink = '#1b2222';
-  } else if (card.type === 'badbreak') {
-    // Bad Break template has a grey ribbon in the top-left corner
-    bannerBox = [w * 0.04, h * 0.05, w * 0.40, h * 0.13];
-    paperBox = [w * 0.15, h * 0.55, w * 0.70, h * 0.22];
-    paperSample = [w * 0.5, h * 0.52];
     textBox = [h * 0.60, h * 0.054];
     ink = '#1b2222';
   } else {
     // Vice: magenta ribbon in the bottom-right corner
     bannerBox = [w * 0.54, h * 0.855, w * 0.42, h * 0.115];
-    paperBox = [w * 0.15, h * 0.55, w * 0.70, h * 0.22];
-    paperSample = [w * 0.5, h * 0.52];
     textBox = [h * 0.60, h * 0.054];
     ink = '#f7f3ea';
   }
 
-  // Repaint banner with sampled color and write correct point value
-  const bannerColor = sampleHex(src, bannerBox[0] + 12, bannerBox[1] + 12);
-  ctx.fillStyle = bannerColor;
-  ctx.fillRect(...bannerBox);
   const pts = `${card.points >= 0 ? '+' : ''}${card.points} pts`;
   drawPoints(ctx, w, h, pts, bannerBox, card.type === 'vice' ? '#1b2222' : '#253b3a');
 
-  // Repaint central text area with sampled paper texture + grain
-  ctx.fillStyle = sampleHex(src, paperSample[0], paperSample[1]);
-  ctx.fillRect(...paperBox);
-  for (let i = 0; i < 600; i++) {
-    ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.025})`;
-    ctx.fillRect(paperBox[0] + Math.random() * paperBox[2], paperBox[1] + Math.random() * paperBox[3], 3, 3);
-  }
   ctx.fillStyle = ink;
   ctx.font = `800 ${Math.round(w * 0.052)}px 'Trebuchet MS', sans-serif`;
   ctx.textAlign = 'center';

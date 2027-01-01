@@ -80,14 +80,12 @@ function makeCheeseBlock() {
 function makeMustache() {
   const g = new THREE.Group();
   const m = mat(0x33241b, { roughness: 0.92 });
-  const hi = mat(0x4a3527, { roughness: 0.9 });
-  // Full central knot made of overlapping strand tubes
-  for (let i = -2; i <= 2; i++) {
-    const knot = new THREE.Mesh(new THREE.TorusGeometry(0.07 + i * 0.005, 0.018, 8, 14), i % 2 ? hi : m);
-    knot.position.set(i * 0.035, -0.01, 0.02);
-    knot.rotation.z = i * 0.18;
-    g.add(knot);
-  }
+  // One clean central knot — no stacked strands that read as a second moustache.
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.10, 14, 10), m);
+  knot.scale.set(1.5, 0.62, 0.7);
+  knot.position.set(0, -0.01, 0.02);
+  knot.castShadow = true;
+  g.add(knot);
   for (const side of [-1, 1]) {
     // Main sweeping handlebar curl
     const curve = new THREE.CatmullRomCurve3([
@@ -100,17 +98,6 @@ function makeMustache() {
     ]);
     const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 26, 0.052, 9, false), m);
     tube.castShadow = true; g.add(tube);
-    // A couple of thinner stray hairs riding above the main curl
-    for (const off of [-0.035, 0.035]) {
-      const strand = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.14, 0.01 + off, 0.05),
-        new THREE.Vector3(side * 0.32, 0.05 + off, 0.07),
-        new THREE.Vector3(side * 0.47, 0.18 + off, 0.04),
-        new THREE.Vector3(side * 0.45, 0.27 + off, 0.01),
-      ]);
-      const st = new THREE.Mesh(new THREE.TubeGeometry(strand, 18, 0.014, 6, false), hi);
-      g.add(st);
-    }
     const tip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), m);
     tip.position.set(side * 0.44, 0.31, 0.0);
     g.add(tip);

@@ -44,7 +44,7 @@ function buildStage(group, kind, level, color, label) {
   const dark = new THREE.Color(color).multiplyScalar(0.62);
   const trim = mat(dark, { roughness: 0.75 });
   const glowTrim = level >= 6 ? mat(0xffe9a8, { emissive: 0xf4cd68, emissiveIntensity: 0.5 }) : trim;
-  const h = 0.6 + level * 0.42;
+  const h = 0.45 + level * 0.22;
   const w = 0.72 + (kind === 2 ? 0.12 : 0);
 
   // plinth + core; silhouette varies by kind
