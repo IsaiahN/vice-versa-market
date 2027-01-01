@@ -68,3 +68,11 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Built the template with `gradlew assembleDebug` (JAVA_HOME=Unity OpenJDK) — produced a 34 MB installable debug APK. Template only, not the game.
 - Blockers: PICO account signed out; emulator needs Hyper-V + reboot; full game port (Box3D physics, canvas textures, DOM HUD, 10 shops) still required per the migration workflow.
 - Wrote `docs/PICO_PORT_STATUS.md` and updated `docs/PICO_SUBMISSION.md`. Draft project remains unsubmitted; no video or game APK claimed.
+
+## Autonomous run — 2027-01-01 (item 3: themed landmark silhouettes)
+- Added `src/landmarks.js`: five named landmark silhouettes per shop (e.g. Delivery Depot / Sample Silo / Produce Arch / Checkout Hut / Price Tower), each with six growth stages — taller core, stacked bands, cone topper at 3, pennant at 5, beacon glow at 6. Themes and names are original and vary across all 10 shops.
+- Fixed two bugs found during smoke testing: `buildStage()` was deleting the display plinth on every rebuild, and the initial `setLevels()` call was skipped because the plinth counted as children; level sentinel now starts at -1.
+- Wired `market.setLandmarkLevels()` and `meta.syncHouses()` so Tycoon File upgrades grow the skyline as well as board houses.
+- Verified in browser with saved levels [6,4,2,0,6]: distinct sizes/colors visible; build passes; no Box3D errors.
+- PICO: unchanged — no APK of the game, no emulator, no video, draft unsubmitted.
+- Next: item 4 (Rush Hour Racers mode), then item 5 (floating reward numbers).

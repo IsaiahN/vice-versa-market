@@ -43,10 +43,11 @@ export function createMeta({ scene, market, game, audio, onTierPick }) {
   document.getElementById('app').appendChild(panel);
 
   function syncHouses() {
-    // Landmark progress now lands on the physical perimeter board tiles.
+    // Landmark progress lands on the board tiles AND grows the five themed skylines.
     state.landmarks.forEach((lvl, i) => {
       for (let k = 0; k < Math.min(lvl, 6); k++) market.boardLoop.houseFor(i, k);
     });
+    market.setLandmarkLevels(state.landmarks);
   }
 
   function renderAlbum() {

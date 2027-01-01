@@ -5,6 +5,7 @@ import { decorateShop } from './props.js';
 import { tableMatTexture } from './signage.js';
 import { createBoardLoop } from './boardLoop.js';
 import { createShopBanner } from './shopBanner.js';
+import { createLandmarks } from './landmarks.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -546,10 +547,16 @@ export function createMarket(scene) {
   newKeys.forEach((key, i) => buildEnvironment(key, tierGroups[4 + i]));
 
   // Economical detail pass: ~18 well-chosen objects + big readable signs per shop.
+  const landmarkSets = [];
   tierGroups.forEach((g, i) => {
     decorateShop(g, i, i + 1);
     createShopBanner(g, i); // consistent board framing over every shop
+    landmarkSets.push(createLandmarks(g, i)); // five growing landmarks per shop
   });
+
+  function setLandmarkLevels(levels) {
+    landmarkSets.forEach(set => set.setLevels(levels));
+  }
 
   // Shared central gameplay island (customizable trim per tier)
   const island = new THREE.Group();
@@ -636,7 +643,7 @@ export function createMarket(scene) {
   }
 
   return {
-    root, island, lamp, boardLoop, setTier, setJobActive, completeProp, resetProps,
+    root, island, lamp, boardLoop, setLandmarkLevels, setTier, setJobActive, completeProp, resetProps,
     get props() { return activeProps(); },
     get tierName() { return TIER_NAMES[currentTier]; },
     get tierSky() { return TIER_SKY[currentTier]; },
