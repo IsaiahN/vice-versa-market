@@ -36,3 +36,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Created public repo https://github.com/IsaiahN/vice-versa-market ; pushed `main` and built site to `gh-pages` via `git subtree push --prefix dist`.
 - Enabled GitHub Pages (already enabled on creation, source gh-pages /). Live playable link: https://isaiahn.github.io/vice-versa-market/ (HTTP 200, JS/WASM/audio/templates verified loading).
 - Vite `base: './'` and Box3D WASM `locateFile` switched to relative paths so the build works on the Pages subpath.
+
+## Autonomous run — 2027-01-01 (item 1: perimeter board loop)
+- Added `src/boardLoop.js`: five physical call-word tile stations (Fortune / Vice / Bad Break / Lifestyle / Wild) on an oval loop around the island, each on a tall pedestal with a type-colored tile top, icon and camera-facing paper label; a traveling golden pawn hops to the active call word; active tile glows; `houseFor()` parks Tycoon Files landmark houses on the tiles.
+- Wired in `market.js` (board persists across tiers), `main.js` (`ui.call` sets active station; animation loop updates marker), and `meta.js` (landmark houses now land on board tiles instead of floating on the table).
+- Smoke-tested in browser: 5 tiles present, no Box3D errors, marker and labels visible. Build passes.
+- Next: item 2 (pink ribbon shop banner), then item 3 (themed landmark silhouettes).

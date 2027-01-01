@@ -3,6 +3,7 @@ import { tileTexture, chalkSign, cerealTexture, labelTexture, woodTexture, awnin
 import { buildEnvironment } from './environments.js';
 import { decorateShop } from './props.js';
 import { tableMatTexture } from './signage.js';
+import { createBoardLoop } from './boardLoop.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -589,6 +590,9 @@ export function createMarket(scene) {
     };
   }));
 
+  // Physical perimeter board loop: five call stations + traveling marker
+  const boardLoop = createBoardLoop(root);
+
   const lamp = new THREE.PointLight(0xfff1d2, 26, 22, 1.6);
   lamp.position.set(0, 5.3, 0); root.add(lamp);
 
@@ -627,7 +631,7 @@ export function createMarket(scene) {
   }
 
   return {
-    root, island, lamp, setTier, setJobActive, completeProp, resetProps,
+    root, island, lamp, boardLoop, setTier, setJobActive, completeProp, resetProps,
     get props() { return activeProps(); },
     get tierName() { return TIER_NAMES[currentTier]; },
     get tierSky() { return TIER_SKY[currentTier]; },

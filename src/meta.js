@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-
 const KEY = 'vv_meta_v1';
 const SETS = [
   ['fortune', 'FORTUNE', 'FORTUNE cards', 15, 0xf4cd68],
@@ -44,21 +42,10 @@ export function createMeta({ scene, market, game, audio, onTierPick }) {
     <div id="meta-body"></div>`;
   document.getElementById('app').appendChild(panel);
 
-  const houses = [];
   function syncHouses() {
-    houses.forEach(h => scene.remove(h)); houses.length = 0;
+    // Landmark progress now lands on the physical perimeter board tiles.
     state.landmarks.forEach((lvl, i) => {
-      for (let k = 0; k < lvl; k++) {
-        if (k >= 6) break;
-        const h = new THREE.Group();
-        h.add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.14),
-          new THREE.MeshStandardMaterial({ color: 0x7fb069 })));
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.09, 4),
-          new THREE.MeshStandardMaterial({ color: 0xd97a6c }));
-        roof.position.y = 0.10; roof.rotation.y = Math.PI / 4; h.add(roof);
-        h.position.set(-1.8 + i * 0.9 + (k % 2) * 0.18, 1.12 + Math.floor(k / 3) * 0.14, -0.9);
-        scene.add(h); houses.push(h);
-      }
+      for (let k = 0; k < Math.min(lvl, 6); k++) market.boardLoop.houseFor(i, k);
     });
   }
 

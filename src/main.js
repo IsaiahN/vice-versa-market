@@ -96,6 +96,7 @@ const ui = {
     document.querySelectorAll('.call-word').forEach(el => {
       el.classList.toggle('active', el.dataset.type === word);
     });
+    market?.boardLoop.setActive(word);
   },
   banner(msg, match) {
     bannerEl.textContent = msg;
@@ -319,6 +320,7 @@ async function boot() {
 
     physics.step(dt);
     vfx.update(dt);
+    market.boardLoop.update(dt, t);
     banker.update(dt, t, game.state.phase !== 'tierEnd');
     game.update(dt, now);
 
