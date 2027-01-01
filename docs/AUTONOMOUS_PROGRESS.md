@@ -62,3 +62,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Captured five gameplay screenshots from the running build into `docs/screenshots/` (market, ice cream, crystals, stadium taco truck, bookstore). Added the market shot as the README hero image plus a four-shot gallery table; committed `8238256` and pushed to GitHub.
 - Created a DevPost **draft** project for Vice Versa (id 1374310) in the PICO Space Program with the description, tags, demo + repo links, track/award selections and all five screenshots in its image gallery. Did **not** press Submit: no installable APK and no PICO-emulator demo video exist, which the rules require. Existing LUMENFALL and Momentum submissions were left untouched.
 - Status of PICO items 13–16 unchanged: no port, APK or video; submission not claimed.
+
+## PICO port feasibility — 2027-01-01
+- Installed PICO CLI 1.0.1 and ran setup (claude-code host, US region). Scaffolded `../Vice Versa PICO` as a PICO Spatial SDK 6.3.4 project and configured it; official `threejs-to-spatial` migration skill is now available there.
+- Built the template with `gradlew assembleDebug` (JAVA_HOME=Unity OpenJDK) — produced a 34 MB installable debug APK. Template only, not the game.
+- Blockers: PICO account signed out; emulator needs Hyper-V + reboot; full game port (Box3D physics, canvas textures, DOM HUD, 10 shops) still required per the migration workflow.
+- Wrote `docs/PICO_PORT_STATUS.md` and updated `docs/PICO_SUBMISSION.md`. Draft project remains unsubmitted; no video or game APK claimed.

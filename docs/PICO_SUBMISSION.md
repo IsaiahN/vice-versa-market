@@ -45,6 +45,11 @@ Deadline: **Feb 1, 2027 @ 12:00 pm PT / 2:00 pm CST** (~32 days from 2027-01-01)
 
 **Testing instructions (template):** Open the PICO emulator, install the attached APK from <APK LINK>, launch "Vice Versa". Mouse/controller input: select a card, then slam the pile when a MATCH appears; click glowing props to complete jobs. Full controls in the in-game "Enter the Market" screen and README.md.
 
+## Port feasibility — 2027-01-01
+See `docs/PICO_PORT_STATUS.md`. PICO CLI + SDK installed, a Spatial SDK project scaffolded at
+`..\Vice Versa PICO`, and a template debug APK built successfully. The actual game is not ported;
+PICO account is signed out and the emulator needs Hyper-V + reboot. Draft remains unsubmitted.
+
 ## DevPost draft created 2027-01-01
 - A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at
   `https://devpost.com/submit-to/31886-build-with-ai-pico-space-program/manage/submissions/1374310-vice-versa-wedge-whim-market`.
