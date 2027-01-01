@@ -152,6 +152,36 @@ export function woodTexture(base = '#c69a62') {
   });
 }
 
+/** Warm cedar plank wall — vertical panels with seams, nails and grain. */
+export function woodPanelTexture(base = '#c99a68') {
+  return get('woodpanel_' + base, 512, 512, (ctx, w, h) => {
+    ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+    const planks = 12, pw = w / planks;
+    for (let i = 0; i < planks; i++) {
+      const shade = 0.92 + ((i * 7) % 5) * 0.035;
+      ctx.fillStyle = `rgba(${Math.round(201 * shade)},${Math.round(154 * shade)},${Math.round(104 * shade)},1)`;
+      ctx.fillRect(i * pw + 2, 0, pw - 4, h);
+      // seam
+      ctx.fillStyle = 'rgba(60,38,20,.45)';
+      ctx.fillRect(i * pw, 0, 2, h);
+      ctx.fillRect(i * pw + pw - 2, 0, 2, h);
+      // grain streaks
+      for (let g = 0; g < 10; g++) {
+        ctx.strokeStyle = `rgba(80,48,22,${0.03 + Math.random() * 0.05})`;
+        ctx.lineWidth = 1 + Math.random() * 2;
+        const x = i * pw + 6 + Math.random() * (pw - 12);
+        ctx.beginPath(); ctx.moveTo(x, 0);
+        ctx.bezierCurveTo(x + 5, h * 0.3, x - 5, h * 0.7, x + 2, h); ctx.stroke();
+      }
+      // nail heads top and bottom
+      ctx.fillStyle = 'rgba(50,34,20,.5)';
+      for (const ny of [12, h - 12]) {
+        ctx.beginPath(); ctx.arc(i * pw + pw / 2, ny, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  });
+}
+
 export function pinstripeTexture(base = '#2d3a4a', stripe = '#6a7686') {
   return get('pin_' + base + stripe, 256, 256, (ctx, w, h) => {
     ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);

@@ -1,17 +1,21 @@
 import * as THREE from 'three';
 import { cheeseRindTexture, pinstripeTexture, labelTexture } from './textures.js';
 
+// Chaotic Neutral 3w2 — charming operator, honest goods, market-price morality.
 const TAUNTS = [
-  'Aged twelve months. Sharper than you.',
-  'A little cheddar goes a long way.',
-  'The wheel always turns... in my favor.',
-  'Careful. That lifestyle has a rind.',
-  'I have 118 lives. How many do you have?',
-  'MATCH! Mind the rind!',
-  'Your hand is looking... pasteurized.',
-  'I never procrastinate. I delegate.',
-  'Step right up to the deli counter of destiny.',
+  'I only charge what the market will bear.',
+  'Aged, not outdated. There is a difference.',
+  'Fine goods, fair price. The price is what I say it is.',
+  'Step right up. I sell quality, not discounts.',
+  'That card is pasteurized. Mine is aged. We are not the same.',
+  'I would never overcharge a friend. We are not friends yet.',
+  'A happy customer pays twice. It is basic arithmetic.',
+  'Mind the rind, and the bottom line.',
+  'I built this counter one honest wedge at a time.',
+  'You look like a negotiator. I love negotiators.',
 ];
+const CLAP_LINES = ['Beautiful play. I applaud the craftsmanship.', 'A sharp mind. I respect that.', 'Well played — almost worth the discount.'];
+const ANGRY_LINES = ['Nobody slam? Then nobody gets a deal.', 'Fine. I will wipe the counter and rebuild my margins.', 'That was a strategic pause. Do not call it hesitation.'];
 
 function mat(color, opts = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness: opts.roughness ?? 0.65, metalness: opts.metalness ?? 0.05, ...opts });
@@ -115,27 +119,36 @@ function makeMustache() {
 }
 
 function makeBrow(side) {
+  // Short, thick, angled eyebrows — no bristles (they read as eyelashes on cheese).
   const g = new THREE.Group();
-  const m = mat(0x33241b, { roughness: 0.95 });
-  const hi = mat(0x5a4433, { roughness: 0.9 });
-  // Arched, slightly irregular brow built from a Catmull-Rom curve
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-side * 0.16, -0.01, 0),
-    new THREE.Vector3(-side * 0.09, 0.045, 0.01),
-    new THREE.Vector3(0, 0.07, 0.015),
-    new THREE.Vector3(side * 0.09, 0.055, 0.01),
-    new THREE.Vector3(side * 0.17, -0.015, 0),
-  ]);
-  const brow = new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.032, 8, false), m);
-  brow.castShadow = true; g.add(brow);
-  // A few short bristle hairs give the brow texture
-  for (let i = -2; i <= 2; i++) {
-    const p = curve.getPoint((i + 2) / 4);
-    const hair = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.002, 0.07, 5), hi);
-    hair.position.set(p.x, p.y + 0.045, p.z);
-    hair.rotation.z = side * (0.25 + i * 0.07);
-    g.add(hair);
+  const m = mat(0x3a2a1f, { roughness: 0.95 });
+  const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.20, 4, 10), m);
+  brow.rotation.z = side * 0.34 - 0.18;
+  brow.castShadow = true;
+  g.add(brow);
+  return g;
+}
+
+function makeTowel() {
+  // Checkered red-and-white cloth the Banker pulls out when a deal goes badly.
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  const sq = 16;
+  for (let y = 0; y < 128; y += sq) {
+    for (let x = 0; x < 128; x += sq) {
+      ctx.fillStyle = ((x / sq + y / sq) % 2) ? '#d9534f' : '#fbf6ea';
+      ctx.fillRect(x, y, sq, sq);
+    }
   }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.Group();
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.34),
+    new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.95 }));
+  cloth.castShadow = true;
+  g.add(cloth);
+  g.visible = false;
   return g;
 }
 
@@ -273,6 +286,18 @@ export function createBanker(scene, pos) {
   mustache.position.set(0, -0.02, 0.05);
   mustache.scale.setScalar(1.22);
   face.add(mustache);
+
+  // Butter-sweat beads: appear only when the Banker is rattled.
+  const sweat = [];
+  for (let i = 0; i < 6; i++) {
+    const drop = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6),
+      mat(0xf4cd68, { roughness: 0.25, emissive: 0xe8a52c, emissiveIntensity: 0.25 }));
+    drop.position.set(-0.62 + (i % 3) * 0.62, 0.14 + Math.floor(i / 3) * 0.28, 0.42);
+    drop.visible = false;
+    drop.userData.phase = i * 0.7;
+    face.add(drop);
+    sweat.push(drop);
+  }
   const mouth = box(0.14, 0.03, 0.03, ink, 0, -0.16, 0.02);
   face.add(mouth);
 
@@ -360,11 +385,16 @@ export function createBanker(scene, pos) {
     rightArm = makeArm(1, um.sleeve, null);
     leftArm.arm.position.set(-0.94, -0.06, 0.12);
     rightArm.arm.position.set(0.94, -0.06, 0.12);
+    const towel = makeTowel();
+    towel.position.set(-0.72, -0.16, 0.18);
+    towel.rotation.x = -0.35;
+    leftArm.arm.add(towel);
     u.add(leftArm.arm, rightArm.arm);
-    arms.push({ leftArm, rightArm });
+    arms.push({ leftArm, rightArm, towel });
   }
 
   let slapT = 0, mustacheT = 0, talkT = 0, lastTaunt = -1, tier = 0;
+  let mood = 'idle', moodT = 0, impatient = false;
   let sayFn = () => {};
 
   function onSay(fn) { sayFn = fn; }
@@ -379,8 +409,25 @@ export function createBanker(scene, pos) {
     sayFn(TAUNTS[idx]);
     talkT = 2.4; mustacheT = 1.4;
   }
-  function slap() { slapT = 0.45; browL.rotation.z = -0.3; browR.rotation.z = 0.3; }
-  function celebrate() { sayFn('MATCH! Mind the rind!'); talkT = 2.0; mustacheT = 1.2; }
+  function slap() { slapT = 0.45; }
+  function setImpatient(v) {
+    impatient = !!v;
+    if (impatient && mood !== 'clap' && mood !== 'angry') { mood = 'impatient'; moodT = 0; }
+  }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function clap() {
+    mood = 'clap'; moodT = 0; impatient = false;
+    sayFn(pick(CLAP_LINES)); talkT = 2.2; mustacheT = 1.4;
+  }
+  function angry() {
+    mood = 'angry'; moodT = 0; impatient = false;
+    sayFn(pick(ANGRY_LINES)); talkT = 2.4;
+  }
+  function celebrate() {
+    mood = 'celebrate'; moodT = 0; impatient = false;
+    sayFn(pick(['MATCH! Mind the rind!', 'Exactly the price I had in mind.', 'A deal beautifully aged.']));
+    talkT = 2.0; mustacheT = 1.2;
+  }
   function reactToCall(type) {
     const excited = type === 'vice' || type === 'action';
     body.scale.setScalar(excited ? 1.05 : 1);
@@ -393,28 +440,79 @@ export function createBanker(scene, pos) {
   }
 
   function update(dt, time, active) {
-    body.position.y = 1.48 + Math.sin(time * 2.0) * 0.035;
-    body.rotation.y = Math.sin(time * 0.7) * 0.06;
-    browL.rotation.z = 0; browR.rotation.z = 0;
+    moodT += dt;
+    // Idle: slow breathing, lazy sway, occasional tilt — never a frozen statue.
+    body.position.y = 1.48 + Math.sin(time * 1.7) * 0.045 + Math.sin(time * 0.45) * 0.02;
+    body.rotation.y = Math.sin(time * 0.55) * 0.10;
+    body.rotation.z = Math.sin(time * 0.38 + 1.2) * 0.045;
+    body.rotation.x = Math.sin(time * 0.31) * 0.02;
+
+    const angryU = mood === 'angry' ? Math.max(0, 1 - moodT / 1.6) : 0;
+    const clapU = mood === 'clap' ? Math.max(0, 1 - moodT / 1.1) : 0;
+    const cheerU = mood === 'celebrate' ? Math.max(0, 1 - moodT / 1.2) : 0;
+
+    // Brows: raised when impatient, lowered when annoyed.
+    const browLift = impatient ? 0.20 : angryU ? -0.24 : 0;
+    browL.rotation.z = -0.18 + browLift + Math.sin(time * 0.9) * 0.02;
+    browR.rotation.z = 0.34 - browLift + Math.sin(time * 0.8 + 1) * 0.02;
+
     for (const a of arms) {
-      a.leftArm.arm.rotation.z = Math.sin(time * 1.4) * 0.08;
-      a.rightArm.arm.rotation.x = Math.sin(time * 1.6) * 0.08;
-      a.rightArm.arm.position.z = 0.12;
+      const L = a.leftArm.arm, R = a.rightArm.arm;
+      // Independent idle rhythms — left fidgets, right gestures.
+      L.rotation.set(Math.sin(time * 0.9) * 0.05, Math.sin(time * 0.6) * 0.06, Math.sin(time * 1.4) * 0.10);
+      R.rotation.set(Math.sin(time * 1.25 + 1) * 0.07, Math.sin(time * 0.8 + 2) * 0.05, Math.sin(time * 1.05 + 0.5) * 0.06);
+      L.position.set(-0.94, -0.06, 0.12);
+      R.position.set(0.94, -0.06, 0.12);
+      a.leftArm.glove.rotation.z = Math.sin(time * 2.1) * 0.12;
+      a.rightArm.glove.rotation.x = Math.sin(time * 1.7 + 1) * 0.10;
+      if (a.towel) a.towel.visible = angryU > 0;
+
+      if (impatient) {
+        // left hand checks an imaginary pocket watch, right hand taps rapidly
+        L.rotation.x -= 0.28; L.rotation.z += Math.sin(time * 7) * 0.12;
+        R.rotation.z -= 0.2; R.rotation.x += Math.sin(time * 9) * 0.08;
+      }
+      if (clapU > 0) {
+        const c = clapU * Math.abs(Math.sin(moodT * 13));
+        L.position.x = -0.94 + 0.46 * clapU; R.position.x = 0.94 - 0.46 * clapU;
+        L.rotation.y += 0.85 * clapU + c * 0.15; R.rotation.y -= 0.85 * clapU + c * 0.15;
+        L.rotation.z += c * 0.25; R.rotation.z -= c * 0.25;
+      }
+      if (cheerU > 0) {
+        R.rotation.x -= 0.9 * cheerU;          // tipping an imaginary hat
+        L.rotation.y += 0.6 * cheerU;          // sweeping the counter
+      }
+      if (angryU > 0) {
+        L.rotation.x -= 1.0 * angryU;          // towel wipe
+        L.position.z += 0.34 * angryU;
+        R.rotation.z -= 0.55 * angryU;         // hand on hip
+      }
     }
+
     const activeArms = arms[tier];
     if (slapT > 0) {
       slapT -= dt;
       const u = Math.max(0, slapT / 0.45);
-      activeArms.rightArm.arm.rotation.x = -1.25 * u;
-      activeArms.rightArm.arm.position.z = 0.12 + (1 - u) * 0.62;
+      activeArms.rightArm.arm.rotation.x -= 1.25 * u;
+      activeArms.rightArm.arm.position.z += (1 - u) * 0.55;
     }
+
+    // Butter sweat only when rattled.
+    sweat.forEach((drop, i) => {
+      drop.visible = impatient || angryU > 0;
+      if (drop.visible) {
+        drop.position.y = 0.14 + Math.floor(i / 3) * 0.28 + Math.sin(time * 3 + drop.userData.phase) * 0.03;
+      }
+    });
+
     if (mustacheT > 0) {
       mustacheT -= dt;
-      mustache.rotation.z = Math.sin(mustacheT * 18) * 0.22 * Math.min(1, mustacheT);
+      mustache.rotation.z = Math.sin(mustacheT * 16) * 0.22 * Math.min(1, mustacheT);
     } else mustache.rotation.z *= 0.9;
 
-    eyes.forEach(e => {
-      e.pupil.position.x = Math.sin(time * 1.2) * 0.02;
+    eyes.forEach((e, i) => {
+      e.pupil.position.x = Math.sin(time * (1.0 + i * 0.2)) * 0.025;
+      e.pupil.position.y = Math.sin(time * 0.8 + i) * 0.012;
       e.pupil.scale.lerp(new THREE.Vector3(1, 1, 1), dt * 4);
     });
     body.scale.lerp(new THREE.Vector3(1, 1, 1), dt * 4);
@@ -422,5 +520,8 @@ export function createBanker(scene, pos) {
     if (active && talkT <= 0 && Math.random() < dt * 0.05) taunt();
   }
 
-  return { root, onSay, setTier, taunt, slap, celebrate, reactToCall, reactionDelay, update };
+  return {
+    root, onSay, setTier, taunt, slap, celebrate, clap, angry, setImpatient,
+    reactToCall, reactionDelay, update,
+  };
 }

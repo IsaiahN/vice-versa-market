@@ -182,9 +182,52 @@ function buildCake(g) {
 }
 
 // ---------------------------------------------------------------- TACO TRUCK
+/** Ballpark shell: outfield wall, tiered bleachers, scoreboard and floodlights. */
+function stadiumShell(g, accent) {
+  // night sky backdrop
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 26),
+    new THREE.MeshBasicMaterial({ color: 0x1c2c46, side: THREE.DoubleSide }));
+  sky.position.set(0, 11, -19); g.add(sky);
+  // outfield wall with a painted accent band
+  g.add(box(40, 2.6, 0.6, mat(0x2f5d4a), 0, 1.3, -13.5));
+  g.add(box(40, 0.45, 0.7, mat(accent), 0, 2.35, -13.4));
+  // tiered bleachers along both sides and behind
+  for (const side of [-1, 1]) {
+    for (let tier = 0; tier < 4; tier++) {
+      const x = side * (7.5 + tier * 1.15);
+      const y = 0.55 + tier * 0.62;
+      g.add(box(1.15, 0.22, 17, mat(tier % 2 ? 0x8b5e3c : 0x9d6b45), x, y, 0));
+      // a few simple spectators
+      for (let k = 0; k < 9; k++) {
+        const fan = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.22, 4, 8),
+          mat([0xf4cd68, 0xd97a6c, 0x3d9ecb, 0xf3e7d0][k % 4]));
+        fan.position.set(x, y + 0.36, -7 + k * 1.7);
+        g.add(fan);
+      }
+    }
+  }
+  for (let tier = 0; tier < 3; tier++) {
+    g.add(box(20, 0.22, 1.1, mat(0x8b5e3c), 0, 0.55 + tier * 0.62, -11.0 - tier * 1.1));
+  }
+  // scoreboard
+  const board = box(5.2, 2.4, 0.3, mat(0x1d2224), 0, 4.6, -13.1);
+  g.add(board);
+  g.add(box(4.6, 0.35, 0.06, mat(accent, { emissive: accent, emissiveIntensity: 0.4 }), 0, 5.1, -12.92, false));
+  for (let i = 0; i < 6; i++) {
+    g.add(box(0.45, 0.45, 0.06, mat(0xf4cd68, { emissive: 0xf4cd68, emissiveIntensity: 0.35 }), -1.7 + i * 0.7, 4.3, -12.92, false));
+  }
+  // floodlight towers
+  for (const x of [-11, 11]) {
+    g.add(cyl(0.12, 0.16, 8, mat(0x5b6468), x, 4, -9));
+    const rig = box(2.4, 0.7, 0.4, mat(0xe8f0ff, { emissive: 0xd8e8ff, emissiveIntensity: 0.7 }), x, 8.1, -9);
+    g.add(rig);
+  }
+}
+
 function buildTacoTruck(g) {
   // Asphalt lot instead of interior walls
   g.add(box(20, 0.2, 22, new THREE.MeshStandardMaterial({ map: tileTexture('#6f7375', '#666a6c', '#585c5e'), roughness: 0.95 }), 0, -0.1, 0, false));
+  stadiumShell(g, 0xd94f3d);
   // Step van body
   const van = mat(0xf2c14e, { roughness: 0.55 });
   g.add(box(6.4, 3.2, 2.6, van, 0, 1.7, -7.6));
@@ -222,6 +265,7 @@ function buildTacoTruck(g) {
 // ---------------------------------------------------------------- JUICE BAR VAN
 function buildJuiceVan(g) {
   g.add(box(20, 0.2, 22, new THREE.MeshStandardMaterial({ map: tileTexture('#dfe8d8', '#d0dcc9', '#b8c6b0'), roughness: 0.9 }), 0, -0.1, 0, false));
+  stadiumShell(g, 0x8fd0b5);
   const van = mat(0x8fd0b5, { roughness: 0.5 });
   g.add(box(6.0, 3.0, 2.5, van, 0, 1.6, -7.6));
   g.add(box(6.2, 0.18, 2.7, mat(0x6bb698), 0, 3.15, -7.6));

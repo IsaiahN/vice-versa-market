@@ -278,6 +278,7 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
         bankerAt: performance.now() + banker.reactionDelay(tier),
         card, actor,
       };
+      banker.setImpatient(true);
       banner(isWild ? 'WILD! SLAM THE PILE!' : 'MATCH! SLAM THE PILE!', true);
       audio.sfx.match();
       audio.play(TIER_TRACKS[(tier + 1) % TIER_TRACKS.length]);
@@ -321,7 +322,8 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     vfx.flash(winner === 'player' ? 'rgba(244,205,104,.32)' : 'rgba(141,77,179,.28)');
     vfx.shakeScreen(winner === 'player' ? 0.07 : 0.045);
     ui.pulse();
-    if (winner === 'player') { banker.taunt(); banner(`YOU WIN THE PILE! +${sum} pts`, true); log(`You won ${gained.length} cards (${sum >= 0 ? '+' : ''}${sum} pts).`); }
+    banker.setImpatient(false);
+    if (winner === 'player') { banker.clap(); banner(`YOU WIN THE PILE! +${sum} pts`, true); log(`You won ${gained.length} cards (${sum >= 0 ? '+' : ''}${sum} pts).`); }
     else { banker.celebrate(); banner(`BANKER WINS THE PILE! ${sum} pts`, true); log(`The Banker won ${gained.length} cards (${sum} pts).`); }
 
     callIndex = (callIndex + 1) % callCycle.length;
@@ -387,6 +389,8 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
       if (now >= slapWindow.bankerAt) { banker.slap(); slam('banker'); return; }
       if (now >= slapWindow.until) {
         const lastActor = slapWindow.actor;
+        banker.setImpatient(false);
+        banker.angry();
         audio.sfx.fail();
         banner('Too slow! Both players draw.');
         log('Nobody slammed — both draw 1.');

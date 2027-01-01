@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { tileTexture, chalkSign, cerealTexture, labelTexture, woodTexture, awningTexture } from './textures.js';
+import { tileTexture, chalkSign, cerealTexture, labelTexture, woodTexture, awningTexture, woodPanelTexture } from './textures.js';
 import { buildEnvironment } from './environments.js';
 import { decorateShop } from './props.js';
 import { tableMatTexture } from './signage.js';
@@ -155,7 +155,8 @@ function stockPantryShelves(parent) {
 function buildGroceryTier(parent, cerealMats) {
   const floorMat = new THREE.MeshStandardMaterial({ map: tileTexture('#f2e6cd', '#dfd0b2'), roughness: 0.8 });
   parent.add(box(20, 0.2, 22, floorMat, 0, -0.1, 0, false));
-  const wall = mat(0xf1e6d2);
+  // Cedar plank wallpaper — the warm wood-panel look of a neighborhood market.
+  const wall = new THREE.MeshStandardMaterial({ map: woodPanelTexture('#c99a68'), roughness: 0.92 });
   parent.add(box(20, 6.2, 0.3, wall, 0, 3.1, -10.8, false));
   parent.add(box(0.3, 6.2, 22, wall, -9.9, 3.1, 0, false));
   parent.add(box(0.3, 6.2, 22, wall, 9.9, 3.1, 0, false));

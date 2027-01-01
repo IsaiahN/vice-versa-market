@@ -49,3 +49,11 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Verified in browser on Market, Ice Cream, and Taco Truck tiers; labels legible, no physics errors. Build passes.
 - Next: item 3 (five themed landmark silhouettes per shop that grow with upgrade levels), then item 4 (Rush Hour Racers mode).
 - PICO: no port/APK/video progress this run; blockers unchanged (no installable PICO build, no emulator demo). Devpost submission not attempted.
+
+## User feedback pass — 2027-01-01 (environment shells + Banker persona)
+- Added `docs/BANKER_PERSONA.md`: Chaotic Neutral / Enneagram 3w2 robber-baron snake-oil salesman — charming, honest goods, market-price morality; voice rules + animation contract.
+- `src/banker.js`: removed eyelash-like brow bristles (short thick angled brows now); hands animate **independently** with idle fidgeting; new moods `clap()` (delighted by player's good play), `angry()` (red/white checkered towel wipe + butter-sweat), `setImpatient()` during slam windows, `celebrate()` on his win; slow idle sway/tilt/breathing; persona-driven taunt/clap/angry dialogue. Hooked in `src/game.js`.
+- Environment shells: `woodPanelTexture()` in `src/textures.js` applied to the grocery store walls (cedar plank look); `stadiumShell()` in `src/environments.js` puts the taco truck and juice van inside a real ballpark (night sky, outfield wall, tiered bleachers with spectators, scoreboard, floodlights).
+- Verified in browser: store wood walls, stadium carts, new brows/hands, persona dialogue. Build passes.
+- Backlog item 3 (themed landmark silhouettes) deferred to next run due to this direct feedback.
+- PICO: no change this run; no APK/video.
