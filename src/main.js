@@ -336,6 +336,7 @@ async function boot() {
     physics.step(dt);
     vfx.update(dt);
     market.boardLoop.update(dt, t);
+    market.update(dt, t);
     banker.update(dt, t, game.state.phase !== 'tierEnd');
     game.update(dt, now);
 

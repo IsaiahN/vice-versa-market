@@ -7,6 +7,7 @@ import { createBoardLoop } from './boardLoop.js';
 import { createShopBanner } from './shopBanner.js';
 import { createLandmarks } from './landmarks.js';
 import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
+import { createRobotShoppers } from './robotShoppers.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -597,10 +598,12 @@ export function createMarket(scene) {
 
   // Economical detail pass: ~18 well-chosen objects + big readable signs per shop.
   const landmarkSets = [];
+  const robotSets = [];
   tierGroups.forEach((g, i) => {
     decorateShop(g, i, i + 1);
     createShopBanner(g, i); // consistent board framing over every shop
     landmarkSets.push(createLandmarks(g, i)); // five growing landmarks per shop
+    robotSets.push(createRobotShoppers(g, i)); // two ambient shoppers per shop
   });
 
   function setLandmarkLevels(levels) {
@@ -693,6 +696,10 @@ export function createMarket(scene) {
 
   return {
     root, island, lamp, boardLoop, setLandmarkLevels, setTier, setJobActive, completeProp, resetProps,
+    update(dt, t) {
+      const active = robotSets[currentTier] || [];
+      for (const bot of active) bot.update(dt, t);
+    },
     get props() { return activeProps(); },
     get tierName() { return TIER_NAMES[currentTier]; },
     get tierSky() { return TIER_SKY[currentTier]; },

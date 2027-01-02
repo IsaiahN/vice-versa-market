@@ -113,3 +113,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Browser smoke test: eight ceiling-kit groups found in the scene, overhead frames legible in Market and Ice Cream, no Box3D/JS errors (only pre-existing favicon 404 and an audio cache warning). Build passes.
 - PICO: CLI signed in and native Spatial SDK port now builds a real-game APK; emulator still blocked by Intel VT-x being off in BIOS, so no emulator run/video. DevPost remains DRAFT — not submitted.
 - Next: item 7 (two ambient robot shoppers per shop), then item 8 (hero machine feedback).
+
+## Autonomous run — 2027-01-02 (item 7: ambient robot shoppers)
+- Added `src/robotShoppers.js`: two original white-glove robot shoppers per shop (20 total), with boxy paper-craft bodies, per-shop palette, glowing emissive face plates, antenna tip light, white gloves, tiny tote, and independent idle bob/sway/head-turn/arm swing driven by a shared clock.
+- `market.js` now creates them for all ten shops and exposes `market.update(dt,t)`; `main.js` calls it each frame so only the active tier animates.
+- Browser smoke test: 20 robots tagged `userData.robotShopper`; faces visible from the default camera after tuning placement to (±3.1, -3.2) with slight inward rotation; idle bob confirmed moving between samples; no Box3D/JS errors (pre-existing favicon 404 only). Build passes.
+- PICO: unchanged this run — CLI signed in, native APK builds, emulator still blocked by BIOS virtualization, DevPost still DRAFT (not submitted).
+- Next: item 8 (hero machine feedback), then item 9 (physics gag).
