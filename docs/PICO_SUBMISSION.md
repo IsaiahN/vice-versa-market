@@ -54,6 +54,7 @@ PICO account is signed out and the emulator needs Hyper-V + reboot. Draft remain
 - A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at
   `https://devpost.com/submit-to/31886-build-with-ai-pico-space-program/manage/submissions/1374310-vice-versa-wedge-whim-market`.
 - Description, tags, demo/GitHub links, track/categories and 5 gameplay screenshots (market, ice cream, crystals, stadium taco truck, bookstore) are attached.
+- Pitch and description use only original wording (third-party game/store names were removed on 2027-01-01).
 - **Status: DRAFT — NOT SUBMITTED.** The installable APK and public PICO-emulator demo video are still missing, so the final Submit step was deliberately not taken.
 
 ## Submission checklist before pressing Submit
