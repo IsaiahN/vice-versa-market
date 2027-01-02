@@ -5,7 +5,7 @@ import * as THREE from 'three';
  * make cause and effect visible. All particles are instanced.
  */
 export function createVFX(scene, camera) {
-  const COIN_MAX = 48, CONFETTI_MAX = 64;
+  const COIN_MAX = 48, CONFETTI_MAX = 64, STEAM_MAX = 28;
   const coinGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.02, 12);
   const coinMat = new THREE.MeshStandardMaterial({ color: 0xf4cd68, metalness: 0.65, roughness: 0.28, emissive: 0x6b4a05, emissiveIntensity: 0.25 });
   const confGeo = new THREE.BoxGeometry(0.09, 0.09, 0.012);
@@ -17,11 +17,15 @@ export function createVFX(scene, camera) {
 
   const coins = new THREE.InstancedMesh(coinGeo, coinMat, COIN_MAX);
   const confetti = new THREE.InstancedMesh(confGeo, confMat, CONFETTI_MAX);
+  // Soft white puffs for the hero-machine "job done" vent.
+  const steam = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xfffaf0, transparent: true, opacity: 0.55, depthWrite: false }), STEAM_MAX);
   coins.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   confetti.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  scene.add(coins, confetti);
+  steam.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  scene.add(coins, confetti, steam);
 
-  const coinP = [], confP = [], cardP = [];
+  const coinP = [], confP = [], cardP = [], steamP = [];
   const dummy = new THREE.Object3D();
   const col = new THREE.Color();
   let shake = 0, shakeDecay = 0;
@@ -51,6 +55,16 @@ export function createVFX(scene, camera) {
         v: new THREE.Vector3((Math.random() - 0.5) * 4, 2.5 + Math.random() * 2, (Math.random() - 0.5) * 2.5),
         life: 0, max: 1.0 + Math.random() * 0.4,
         spin: (Math.random() - 0.5) * 10,
+      });
+    }
+  }
+
+  function spawnSteam(at, n = 12) {
+    for (let i = 0; i < n && steamP.length < STEAM_MAX; i++) {
+      steamP.push({
+        p: at.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.5, Math.random() * 0.08, (Math.random() - 0.5) * 0.3)),
+        v: new THREE.Vector3((Math.random() - 0.5) * 0.35, 0.6 + Math.random() * 0.5, (Math.random() - 0.5) * 0.3),
+        life: 0, max: 1.1 + Math.random() * 0.5,
       });
     }
   }
@@ -183,6 +197,29 @@ export function createVFX(scene, camera) {
     confetti.instanceMatrix.needsUpdate = true;
     if (confetti.instanceColor) confetti.instanceColor.needsUpdate = true;
 
+    // steam puffs rise, swell, then shrink away
+    for (let i = steamP.length - 1; i >= 0; i--) {
+      const p = steamP[i];
+      p.life += dt;
+      p.v.y -= 0.12 * dt;
+      p.p.addScaledVector(p.v, dt);
+      if (p.life >= p.max) steamP.splice(i, 1);
+    }
+    for (let i = 0; i < STEAM_MAX; i++) {
+      if (i < steamP.length) {
+        const p = steamP[i];
+        const u = p.life / p.max;
+        const s = (0.45 + u * 1.5) * (u > 0.72 ? Math.max(0, (1 - u) / 0.28) : 1);
+        dummy.position.copy(p.p);
+        dummy.rotation.set(0, p.life * 0.8, 0);
+        dummy.scale.setScalar(s);
+      } else {
+        dummy.position.set(0, -999, 0); dummy.scale.setScalar(0);
+      }
+      dummy.updateMatrix(); steam.setMatrixAt(i, dummy.matrix);
+    }
+    steam.instanceMatrix.needsUpdate = true;
+
     // reward numbers rise, swell then fade
     for (let i = rewardPops.length - 1; i >= 0; i--) {
       const p = rewardPops[i];
@@ -209,5 +246,5 @@ export function createVFX(scene, camera) {
     }
   }
 
-  return { spawnCoins, spawnCards, spawnConfetti, spawnRewardNumber, flash, shakeScreen, update };
+  return { spawnCoins, spawnCards, spawnConfetti, spawnSteam, spawnRewardNumber, flash, shakeScreen, update };
 }

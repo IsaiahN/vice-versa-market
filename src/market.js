@@ -636,6 +636,29 @@ export function createMarket(scene) {
   fixtures.add(box(1.1, 0.08, 0.65, mat(C.ink), 1.9, 1.08, 0.35));
   fixtures.add(box(0.75, 0.05, 0.45, mat(C.cream), 2.7, 1.08, 0.35));
 
+  // Hero machine — the shop's counter terminal. It pulses and vents steam
+  // when a three-part job is finished, making task payoff visible.
+  const hero = new THREE.Group();
+  hero.position.set(0, 1.0, -1.68);
+  fixtures.add(hero);
+  hero.add(box(1.05, 0.44, 0.38, mat(C.ink), 0, 0.22, 0));
+  hero.add(box(1.15, 0.06, 0.46, mat(C.kraft), 0, 0.46, 0));
+  hero.add(box(0.30, 0.16, 0.30, mat(0x5b6468), 0, 0.55, -0.05)); // vent housing
+  const heroGlowMat = new THREE.MeshStandardMaterial({
+    color: C.yellow, emissive: C.yellow, emissiveIntensity: 0.35, roughness: 0.45,
+  });
+  const heroLampMat = new THREE.MeshStandardMaterial({
+    color: 0xfff3d0, emissive: 0xfff3d0, emissiveIntensity: 0.55, roughness: 0.3,
+  });
+  const heroBand = box(0.92, 0.07, 0.04, heroGlowMat, 0, 0.30, 0.21);
+  hero.add(heroBand);
+  for (const sx of [-0.42, 0.42]) {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), heroLampMat);
+    lamp.position.set(sx, 0.30, 0.22); hero.add(lamp);
+  }
+  const heroVent = new THREE.Vector3(0, 1.58, -1.68);
+  let heroPulse = 0;
+
   // Job props for each tier
   const tierProps = JOB_STATIONS.map((defs) => defs.map((def) => {
     const mesh = makePropMesh(def);
@@ -676,6 +699,13 @@ export function createMarket(scene) {
       p.glow.visible = !!station && p.station === station && !p.done;
       p.mesh.material.emissive?.setHex(p.glow.visible ? 0x5b450d : 0x000000);
     }
+    heroGlowMat.emissive.setHex(station ? 0x3d9ecb : C.yellow);
+    heroGlowMat.color.setHex(station ? 0x3d9ecb : C.yellow);
+  }
+  function celebrateJob() {
+    heroPulse = 1.15;
+    heroGlowMat.emissive.setHex(0x7fb069);
+    heroGlowMat.color.setHex(0x7fb069);
   }
   function completeProp(prop) {
     prop.done = true;
@@ -696,9 +726,25 @@ export function createMarket(scene) {
 
   return {
     root, island, lamp, boardLoop, setLandmarkLevels, setTier, setJobActive, completeProp, resetProps,
+    celebrateJob,
+    heroPos: heroVent,
     update(dt, t) {
       const active = robotSets[currentTier] || [];
       for (const bot of active) bot.update(dt, t);
+      if (heroPulse > 0) {
+        heroPulse = Math.max(0, heroPulse - dt);
+        const u = heroPulse / 1.15;
+        const pulse = 0.35 + Math.abs(Math.sin(t * 14)) * 2.4 * u;
+        heroGlowMat.emissiveIntensity = pulse;
+        heroLampMat.emissiveIntensity = 0.55 + pulse;
+        heroBand.scale.y = 1 + u * 0.7;
+        if (heroPulse === 0) {
+          heroGlowMat.emissive.setHex(C.yellow);
+          heroGlowMat.color.setHex(C.yellow);
+          heroLampMat.emissiveIntensity = 0.55;
+          heroBand.scale.y = 1;
+        }
+      }
     },
     get props() { return activeProps(); },
     get tierName() { return TIER_NAMES[currentTier]; },

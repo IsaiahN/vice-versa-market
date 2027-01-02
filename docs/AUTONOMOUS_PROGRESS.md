@@ -120,3 +120,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Browser smoke test: 20 robots tagged `userData.robotShopper`; faces visible from the default camera after tuning placement to (±3.1, -3.2) with slight inward rotation; idle bob confirmed moving between samples; no Box3D/JS errors (pre-existing favicon 404 only). Build passes.
 - PICO: unchanged this run — CLI signed in, native APK builds, emulator still blocked by BIOS virtualization, DevPost still DRAFT (not submitted).
 - Next: item 8 (hero machine feedback), then item 9 (physics gag).
+
+## Autonomous run — 2027-01-02 (item 8: hero machine feedback)
+- Added a hero counter terminal to the shared island in `market.js`: dark housing, vent, glowing status band and two indicator lamps. `setJobActive()` tints it blue while a job is live; `celebrateJob()` flips it to green and starts a 1.15 s pulse, animated in `market.update()`.
+- `vfx.js` gained `spawnSteam()` — an instanced set of 28 soft white puffs that rise, swell and fade. `game.js` now calls `market.celebrateJob()` + `vfx.spawnSteam(market.heroPos, 14)` when all three job props are done. Fixed an ordering bug where `setJobActive(null)` was overwriting the celebration colour immediately.
+- Browser smoke test: forced a stock job, completed three props, confirmed 14 active steam instances and a green glowing hero band (emissiveIntensity >1.4); puffs visible in the scene. Build passes; no Box3D/JS errors.
+- PICO: unchanged — CLI signed in and native APK builds, emulator still blocked by BIOS virtualization, DevPost DRAFT (not submitted).
+- Next: item 9 (one knock-over physics gag per shop), then item 10 (lighting/outline pass).

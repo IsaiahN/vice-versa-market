@@ -198,10 +198,13 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
       else { bonusSlam++; log('Job complete! +1 Bonus Slam (auto-wins next match).'); }
       banner(job.reward === 'shield' ? 'SHIELD EARNED!' : 'BONUS SLAM EARNED!', true);
       audio.sfx.register();
+      // Clear the active-job tint first so the celebration colour isn't overwritten.
+      market.setJobActive(null);
+      market.celebrateJob();
+      vfx.spawnSteam(market.heroPos, 14);
       vfx.spawnConfetti(new THREE.Vector3(0, 1.4, 0), 24);
       vfx.flash('rgba(127,176,105,.24)');
       ui.pulse();
-      market.setJobActive(null);
       job = null;
     }
     sync();
