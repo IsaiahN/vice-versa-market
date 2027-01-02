@@ -48,7 +48,14 @@ Deadline: **Feb 1, 2027 @ 12:00 pm PT / 2:00 pm CST** (~32 days from 2027-01-01)
 ## Port feasibility — 2027-01-01
 See `docs/PICO_PORT_STATUS.md`. PICO CLI + SDK installed, a Spatial SDK project scaffolded at
 `..\Vice Versa PICO`, and a template debug APK built successfully. The actual game is not ported;
-PICO account is signed out and the emulator needs Hyper-V + reboot. Draft remains unsubmitted.
+draft remains unsubmitted.
+
+### Account / environment update — 2027-01-02
+- Verified DevPost: Vice Versa is still **DRAFT (2/5 steps done)**; LUMENFALL and Momentum are the SUBMITTED entries.
+- PICO CLI is now **SIGNED IN** (browser SSO authorized at 2027-01-02; token valid to 2027-03-03).
+- Hyper-V, HypervisorPlatform and VirtualMachinePlatform are enabled and `hypervisorlaunchtype = Auto`.
+- **Remaining emulator blocker:** `Win32_Processor.VirtualizationFirmwareEnabled = False` — Intel VT-x is disabled in BIOS on this HP EliteDesk 800 G3 SFF. It must be enabled in BIOS Setup (F10 at boot → Advanced/Security → Intel Virtualization Technology / VT-d), then reboot. Windows cannot enable this from software.
+- Rules re-checked: an installable APK + <3 min public YouTube video with PICO/emulator footage are mandatory; a plain WebView may not satisfy the "built with required developer tools" clause, so a native PICO build is still the safe path.
 
 ## DevPost draft created 2027-01-01
 - A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at
