@@ -133,3 +133,7 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Recorded a **0:56 web-prototype demo** (1920×862, 24 fps) and uploaded it **unlisted** to the user's YouTube channel (KaraokeKoder): https://youtu.be/ykgfM6ZgL90. Shows card play/slams, a three-prop job with hero-machine glow + steam, a shop tour, Rush Hour Racers mode and Tycoon Files.
 - This is **web footage and unlisted**, so it does not meet the PICO rules (public YouTube + PICO/emulator footage). Deliberately not attached to the DevPost draft.
 - VT still disabled: `VirtualizationFirmwareEnabled = False`; `pico-cli emulator start` fails with `PROCESS_EXITED`, `ADB status: not_detected`, "Android Emulator hypervisor driver is not installed on this machine". DevPost remains DRAFT — not submitted.
+
+## GitHub Actions Pages sync — 2027-01-02
+- Added `.github/workflows/pages.yml` to this repo: on every push to `main` (and manual dispatch), runs `npm ci`, `npm run build`, then force-pushes `dist/` to `gh-pages`. Set Node 24 and global git bot identity so the fresh `dist/.git` commit works.
+- First attempt failed on missing git identity in `dist/` (`Author identity unknown`); fixed and confirmed Actions run `53328171033` **completed success**. Live Pages serves `index-DC0ZPY6e.js`, matching local `dist/index.html`. Manual `gh-pages` subtree pushes are no longer needed.
