@@ -141,7 +141,7 @@ function makeTowel() {
 
 function makeGlove(side) {
   const g = new THREE.Group();
-  const white = mat(0xfaf6ea, { roughness: 0.7 });
+  const white = mat(0xefe3c6, { roughness: 0.7 });
   const cuff = mat(0x253b3a, { roughness: 0.8 });
   g.add(box(0.28, 0.30, 0.17, white, 0, 0, 0));
   g.add(box(0.30, 0.10, 0.19, cuff, 0, -0.18, 0));
@@ -165,9 +165,48 @@ function makeArm(side, sleeveMat, prop = null) {
   return { arm, glove };
 }
 
+function makeBossUniform() {
+  // Boss attire for Tier 0: pinstripe jacket, cream shirt, long red tie,
+  // lapels, gold tie clip and "BOSS" badge. Sits between the moustache and
+  // the counter so it reads clearly from the default camera.
+  const g = new THREE.Group();
+  const pin = mat(0x2d3a4a, { map: pinstripeTexture(), roughness: 0.75 });
+  const shirt = mat(0xefe3c6, { roughness: 0.85 });
+  const red = mat(0xc0392b, { roughness: 0.5 });
+  const brass = mat(0xc9a349, { metalness: 0.65, roughness: 0.3 });
+
+  // Jacket front across the lower wheel, with a cream shirt V in the middle.
+  g.add(box(1.62, 0.62, 0.10, pin, 0, -0.12, 0.50));
+  const shirtV = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.52, 3), shirt);
+  shirtV.rotation.x = Math.PI; shirtV.position.set(0, 0.04, 0.56); g.add(shirtV);
+  // Angled lapels
+  for (const side of [-1, 1]) {
+    const lapel = box(0.28, 0.46, 0.06, pin, side * 0.28, 0.02, 0.57);
+    lapel.rotation.z = side * 0.32; g.add(lapel);
+    g.add(box(0.20, 0.06, 0.16, brass, side * 0.78, 0.16, 0.24)); // epaulets
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.025, 10), brass);
+    btn.rotation.x = Math.PI / 2; btn.position.set(side * 0.52, -0.20, 0.57); g.add(btn);
+  }
+  // Long red tie: Windsor knot, tapered blade, gold clip
+  g.add(box(0.16, 0.11, 0.07, red, 0, 0.11, 0.60));
+  g.add(box(0.15, 0.20, 0.05, red, 0, -0.02, 0.60));
+  const blade = box(0.22, 0.26, 0.05, red, 0, -0.23, 0.60);
+  g.add(blade);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.155, 0.12, 4), red);
+  tip.rotation.x = Math.PI; tip.rotation.y = Math.PI / 4;
+  tip.position.set(0, -0.42, 0.60); g.add(tip);
+  g.add(box(0.26, 0.035, 0.06, brass, 0, -0.20, 0.63));
+  // Boss badge on the left lapel
+  const badge = box(0.34, 0.15, 0.04,
+    new THREE.MeshStandardMaterial({ map: labelTexture('BOSS', 'THE BARON', '#f4cd68', '#253b3a', 512, 160) }),
+    -0.55, -0.04, 0.59);
+  g.add(badge);
+  return g;
+}
+
 function makeDeliHat() {
   const g = new THREE.Group();
-  const white = mat(0xfbf7ea);
+  const white = mat(0xefe3c6);
   const band = mat(0xd97a6c);
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.40, 0.22, 20), white);
   crown.position.y = 0.11; crown.castShadow = true; g.add(crown);
@@ -310,7 +349,7 @@ export function createBanker(scene, pos) {
   let leftArm, rightArm;
 
   const uniformMats = [
-    { sleeve: mat(0xf3e7d0), vest: mat(0xfbf7ea, { roughness: 0.85 }) },
+    { sleeve: mat(0x2d3a4a, { map: pinstripeTexture() }), vest: mat(0xefe3c6, { roughness: 0.85 }) },
     { sleeve: mat(0x2d3a4a), vest: mat(0xe67e22, { roughness: 0.6 }) },
     { sleeve: mat(0x6b2434, { roughness: 0.6 }), vest: mat(0x2d3a4a, { map: pinstripeTexture() }) },
     { sleeve: mat(0x5e2a78, { roughness: 0.5 }), vest: mat(0xf4cd68, { metalness: 0.4, roughness: 0.35 }) },
@@ -323,20 +362,9 @@ export function createBanker(scene, pos) {
     uniforms.push(u);
     const um = uniformMats[t];
 
-    // Apron / vest over the cheese front (leaves face visible)
     if (t === 0) {
-      // Striped deli apron (kept below the mustache)
-      const apron = box(1.24, 0.64, 0.07, um.vest, 0, -0.56, 0.50);
-      u.add(apron);
-      for (const sx of [-0.46, -0.24, 0.24, 0.46]) {
-        u.add(box(0.06, 0.64, 0.08, mat(0xd97a6c), sx, -0.56, 0.52));
-      }
-      const badge = box(0.32, 0.14, 0.04, new THREE.MeshStandardMaterial({ map: labelTexture('BARON', 'DELI', '#faf6ea', '#d97a6c') }), 0, -0.40, 0.55);
-      u.add(badge);
+      u.add(makeBossUniform());
       const hat = makeDeliHat(); hat.position.set(0.36, 1.06, -0.05); hat.rotation.z = -0.16; u.add(hat);
-      // Red bow tie under mustache
-      u.add(box(0.20, 0.12, 0.06, mat(0xd97a6c), -0.12, -0.12, 0.53));
-      u.add(box(0.20, 0.12, 0.06, mat(0xd97a6c), 0.12, -0.12, 0.53));
     } else if (t === 1) {
       // Hi-vis backroom foreman vest + reflective bands
       u.add(box(1.26, 0.88, 0.07, um.vest, 0, -0.34, 0.50));

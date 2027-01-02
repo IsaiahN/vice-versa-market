@@ -10,6 +10,7 @@ import { createAisleShoppers } from './aisleShoppers.js';
 import { addStoreDetails } from './storeDetails.js';
 import { floorMaterial } from './floorTexture.js';
 import { addGroceryDepartments } from './groceryDepartments.js';
+import { addTableDetails } from './tableDetails.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -626,16 +627,10 @@ export function createMarket(scene) {
     new THREE.MeshBasicMaterial({ color: C.yellow, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.set(0, 1.055, 0.15); island.add(ring);
 
-  // Island station fixtures (generic, recolored by tier)
+  // Detailed, readable counter props around the play area
   const fixtures = new THREE.Group();
   root.add(fixtures);
-  fixtures.add(box(1.5, 0.10, 0.45, mat(C.ink), 0, 1.32, -1.65));
-  fixtures.add(box(0.10, 0.32, 0.10, mat(C.ink), -0.65, 1.16, -1.65));
-  fixtures.add(box(0.10, 0.32, 0.10, mat(C.ink), 0.65, 1.16, -1.65));
-  const bag = box(0.75, 0.85, 0.45, mat(0xc89b6a), -1.85, 1.42, 0.55);
-  bag.material.transparent = true; bag.material.opacity = 0.72; fixtures.add(bag);
-  fixtures.add(box(1.1, 0.08, 0.65, mat(C.ink), 1.9, 1.08, 0.35));
-  fixtures.add(box(0.75, 0.05, 0.45, mat(C.cream), 2.7, 1.08, 0.35));
+  addTableDetails(fixtures);
 
   // Hero machine — the shop's counter terminal. It pulses and vents steam
   // when a three-part job is finished, making task payoff visible.
@@ -657,6 +652,25 @@ export function createMarket(scene) {
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), heroLampMat);
     lamp.position.set(sx, 0.30, 0.22); hero.add(lamp);
   }
+  // Cash-register details: display, key rows, receipt roll and drawer pull.
+  const brassMat = mat(0xc9a349, { metalness: 0.6, roughness: 0.32 });
+  hero.add(box(0.34, 0.22, 0.06, mat(0x1d3431), 0, 0.72, 0.08));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.15),
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: labelTexture('$4.99', 'REGISTER', '#1d3431', '#f4cd68', 512, 160) }));
+  screen.position.set(0, 0.72, 0.12); hero.add(screen);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) {
+    const key = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 8), brassMat);
+    key.rotation.x = Math.PI / 2;
+    key.position.set(-0.24 + c * 0.12, 0.52 - r * 0.09, 0.21);
+    hero.add(key);
+  }
+  hero.add(box(0.72, 0.04, 0.10, brassMat, 0, 0.10, 0.24)); // drawer handle
+  const roll = cyl(0.055, 0.055, 0.28, mat(C.cream), -0.44, 0.56, 0.02, 12);
+  roll.rotation.z = Math.PI / 2; hero.add(roll);
+  const regTag = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.18),
+    new THREE.MeshBasicMaterial({ toneMapped: false, map: chalkSign('CASH REGISTER', C.ink, C.yellow, 512, 144, 46), side: THREE.DoubleSide }));
+  regTag.position.set(0, 0.88, 0.05); hero.add(regTag);
+
   const heroVent = new THREE.Vector3(0, 1.58, -1.68);
   let heroPulse = 0;
 

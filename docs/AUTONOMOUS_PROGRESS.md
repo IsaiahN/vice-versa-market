@@ -181,3 +181,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Fixed two occlusion bugs found in smoke testing (solid gondola back panel and solid cooler case box were hiding the products) by switching to thin spines/back plates.
 - Browser check: shelves now read as dense, aligned stock with stacked cases, cold case visible behind the Banker, zero JS/Box3D errors. 92 instanced meshes keep draw calls low. Build passes to `index-Whhhei34.js` (Actions run `53341205697`).
 - PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
+
+## Boss uniform + detailed table props — 2027-01-02
+- User feedback: "is the cheeseman not clothed? where his uniform and red tie since he is the boss" and "make the table contents more detailed... I have no clue what I'm looking at".
+- `src/banker.js`: added `makeBossUniform()` for Tier 0 — navy pinstripe jacket, cream shirt V, angled lapels, **long red necktie with Windsor knot and gold tie clip**, brass buttons, epaulets and a gold **BOSS / THE BARON** badge, plus matching pinstripe sleeves. Kept the short thick brows, single moustache, independent hands and deli hat; softened gloves/hat from near-white to cream.
+- New `src/tableDetails.js` replaces the anonymous table slabs with recognizable counter props: **cheese cutting board** (round cheddar with a cut wedge, knife, "CHEDDAR $6.99" tag), **sample tray** (cheese cubes on toothpicks, "FREE SAMPLES" flag, napkins), **kraft shopping bag** with rope handles and receipt, **coffee cup** with lid and straw, **brass price scale** with dial and "$3.49 / LB" card, and **ledger pad with pencil**. `market.js` also added a display, brass keys, receipt roll and "CASH REGISTER" label to the hero terminal.
+- Browser check: boss suit and red tie clearly visible; table reads as a stocked market checkout; zero JS/Box3D errors. Build passes to `index-Ybzwnp8Q.js`.
+- PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
