@@ -67,6 +67,47 @@ export function createVFX(scene, camera) {
     }
   }
 
+  // Floating reward number — the High Roller "giant payout" lesson.
+  const numberCache = new Map();
+  const rewardPops = [];
+  function rewardTexture(text, good) {
+    const key = text + (good ? 'g' : 'b');
+    if (numberCache.has(key)) return numberCache.get(key);
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    const ctx = c.getContext('2d');
+    const fill = good ? '#f4cd68' : '#d97a6c';
+    const ink = '#253b3a';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // small ticket label
+    ctx.font = '700 34px "Special Elite", monospace';
+    ctx.fillStyle = '#f6f0e0';
+    ctx.fillText(good ? 'BALANCE +' : 'BALANCE −', 256, 52);
+    // big number with thick outline, like the card art
+    ctx.font = '900 132px "Bowlby One SC", "Trebuchet MS", sans-serif';
+    ctx.lineWidth = 14; ctx.lineJoin = 'round';
+    ctx.strokeStyle = ink; ctx.strokeText(text, 256, 148);
+    ctx.fillStyle = fill; ctx.fillText(text, 256, 148);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.anisotropy = 16;
+    tex.needsUpdate = true;
+    numberCache.set(key, tex);
+    return tex;
+  }
+  function spawnRewardNumber(at, amount, good = true) {
+    const text = `${amount >= 0 ? '+' : '−'}${Math.abs(amount)}`;
+    const mat = new THREE.SpriteMaterial({ map: rewardTexture(text, good), transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+    const sprite = new THREE.Sprite(mat);
+    sprite.scale.set(2.0, 1.0, 1);
+    sprite.position.copy(at).add(new THREE.Vector3(1.6, 1.25, 0.4));
+    sprite.renderOrder = 30;
+    scene.add(sprite);
+    rewardPops.push({ sprite, life: 0, max: 1.6, baseY: sprite.position.y, drift: (Math.random() - 0.5) * 0.5 });
+  }
+
   function flash(color = 'rgba(244,205,104,.32)') {
     flashEl.style.background = color;
     flashEl.style.opacity = '1';
@@ -142,6 +183,24 @@ export function createVFX(scene, camera) {
     confetti.instanceMatrix.needsUpdate = true;
     if (confetti.instanceColor) confetti.instanceColor.needsUpdate = true;
 
+    // reward numbers rise, swell then fade
+    for (let i = rewardPops.length - 1; i >= 0; i--) {
+      const p = rewardPops[i];
+      p.life += dt;
+      const u = p.life / p.max;
+      if (u >= 1) {
+        scene.remove(p.sprite);
+        p.sprite.material.dispose();
+        rewardPops.splice(i, 1);
+        continue;
+      }
+      p.sprite.position.y = p.baseY + u * 0.9;
+      p.sprite.position.x += p.drift * dt;
+      const pop = u < 0.18 ? 0.6 + (u / 0.18) * 0.55 : 1.15 - (u - 0.18) * 0.12;
+      p.sprite.scale.set(2.0 * pop, 1.0 * pop, 1);
+      p.sprite.material.opacity = u > 0.6 ? Math.max(0, (1 - u) / 0.4) : 1;
+    }
+
     if (shake > 0) {
       shake -= dt / shakeDecay * shake;
       if (shake < 0.002) shake = 0;
@@ -150,5 +209,5 @@ export function createVFX(scene, camera) {
     }
   }
 
-  return { spawnCoins, spawnCards, spawnConfetti, flash, shakeScreen, update };
+  return { spawnCoins, spawnCards, spawnConfetti, spawnRewardNumber, flash, shakeScreen, update };
 }

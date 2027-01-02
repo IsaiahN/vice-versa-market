@@ -328,6 +328,7 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     audio.sfx.slap(); audio.sfx.win(); physics.slapPile();
     vfx.spawnCoins(market.pilePos, Math.min(20, 8 + gained.length), winner === 'player' ? 0xf4cd68 : 0xc9a349);
     vfx.spawnCards(market.pilePos, 3);
+    vfx.spawnRewardNumber(market.pilePos, sum, winner === 'player');
     vfx.flash(winner === 'player' ? 'rgba(244,205,104,.32)' : 'rgba(141,77,179,.28)');
     vfx.shakeScreen(winner === 'player' ? 0.07 : 0.045);
     ui.pulse();

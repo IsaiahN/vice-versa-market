@@ -100,3 +100,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Verified in browser: mode toggle, pawns, progress strip, and a win advancing player 0→1 with no errors. Build passes.
 - PICO: unchanged (no game APK/video; draft unsubmitted).
 - Next: item 5 (floating reward numbers), then item 6 (ceiling kit).
+
+## Autonomous run — 2027-01-01 (item 5: floating reward numbers)
+- Added `spawnRewardNumber()` to `src/vfx.js`: a stylized "BALANCE +/−" ticket sprite with a huge outlined amount rises, swells and fades over 1.6 s. Positive payouts are gold, losses salmon. Textures are cached per amount.
+- Wired into `game.js` `winPile()` so every pile win shows its actual point swing. Verified in browser with a +5 win.
+- Build passes; no Box3D errors. PICO unchanged (no game APK/video; draft unsubmitted).
+- Next: item 6 (ceiling tile kit + overhead framing), then item 7 (robot shoppers).
