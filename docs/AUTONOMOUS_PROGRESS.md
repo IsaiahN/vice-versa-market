@@ -137,3 +137,8 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 ## GitHub Actions Pages sync — 2027-01-02
 - Added `.github/workflows/pages.yml` to this repo: on every push to `main` (and manual dispatch), runs `npm ci`, `npm run build`, then force-pushes `dist/` to `gh-pages`. Set Node 24 and global git bot identity so the fresh `dist/.git` commit works.
 - First attempt failed on missing git identity in `dist/` (`Author identity unknown`); fixed and confirmed Actions run `53328171033` **completed success**. Live Pages serves `index-DC0ZPY6e.js`, matching local `dist/index.html`. Manual `gh-pages` subtree pushes are no longer needed.
+
+## Fixed missing card art on GitHub Pages — 2027-01-02
+- User reported no cards on https://isaiahn.github.io/vice-versa-market/. Root cause: `src/cardTextures.js` and `src/audio.js` used root-absolute `/assets/...` URLs, which on a project Pages subpath resolve to `https://isaiahn.github.io/assets/...` (404). Local dev at `/` hid the bug.
+- Switched all 15 template URLs and 6 audio URLs to `` `${import.meta.env.BASE_URL || './'}assets/...` `` (matching `physics.js` wasm path). Build passes; Actions run `53332727589` published `index-CE1P6bah.js`.
+- Verified on the live Pages URL in the browser: all 5 hand cards render with original XCF-derived art, zero console/network errors. Pages CDN took ~1 minute to expire the cached `index.html`.
