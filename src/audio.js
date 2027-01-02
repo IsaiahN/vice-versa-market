@@ -3,12 +3,12 @@
  * All tracks are in assets/audio/ and are public domain (no attribution required).
  */
 const TRACKS = {
-  market: '/assets/audio/market_loop.ogg',
-  upbeat: '/assets/audio/upbeat_loop.ogg',
-  vice: '/assets/audio/vice_tension.ogg',
-  vendor: '/assets/audio/vendor_sting.mp3',
-  march: '/assets/audio/march.mp3',
-  victories: '/assets/audio/victories.mp3',
+  market: `${import.meta.env.BASE_URL || './'}assets/audio/market_loop.ogg`,
+  upbeat: `${import.meta.env.BASE_URL || './'}assets/audio/upbeat_loop.ogg`,
+  vice: `${import.meta.env.BASE_URL || './'}assets/audio/vice_tension.ogg`,
+  vendor: `${import.meta.env.BASE_URL || './'}assets/audio/vendor_sting.mp3`,
+  march: `${import.meta.env.BASE_URL || './'}assets/audio/march.mp3`,
+  victories: `${import.meta.env.BASE_URL || './'}assets/audio/victories.mp3`,
 };
 
 export function createAudio() {
