@@ -133,21 +133,45 @@ export function addCeilingKit(group, tierIndex) {
   ceiling.receiveShadow = true;
   kit.add(ceiling);
 
-  // A few chunky rails give the tile grid physical depth.
-  const rail = mat(0x6f6a60);
-  for (const x of [-6, -2, 2, 6]) kit.add(box(0.07, 0.09, 21, rail, x, 5.72, 0));
-  for (const z of [-8, -3, 2, 7]) kit.add(box(19, 0.09, 0.07, rail, 0, 5.71, z));
+  // Instanced helper keeps the dense ceiling cheap to draw.
+  function instanced(w, h, d, material, spots) {
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(w, h, d), material, spots.length);
+    const dummy = new THREE.Object3D();
+    spots.forEach(([x, y, z], i) => {
+      dummy.position.set(x, y, z); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+    m.receiveShadow = true;
+    kit.add(m);
+    return m;
+  }
 
-  // Fluorescent troffers: bright diffuser under a dark frame.
+  // Dense drop-ceiling T-bar grid — the fine overhead granularity of a real market.
+  const rail = mat(0x6f6a60);
+  const xRails = [], zRails = [];
+  for (let x = -8; x <= 8; x += 2) zRails.push([x, 5.72, 0]);
+  for (let z = -9; z <= 9; z += 2) xRails.push([0, 5.715, z]);
+  instanced(0.035, 0.06, 21, rail, zRails);
+  instanced(19, 0.06, 0.035, rail, xRails);
+
+  // Rows of fluorescent troffers, with a couple of ceiling vents.
   const housing = mat(0x9aa7a8, { metalness: 0.35, roughness: 0.45 });
   const diffuser = new THREE.MeshStandardMaterial({
     color: 0xfff8e2, emissive: 0xfff4d0, emissiveIntensity: 0.75, roughness: 0.5,
   });
-  for (const x of [-5.4, 0, 5.4]) {
-    for (const z of [-7.2, 1.2]) {
-      kit.add(box(2.0, 0.10, 0.72, housing, x, 5.62, z));
-      kit.add(box(1.82, 0.03, 0.56, diffuser, x, 5.55, z));
+  const housings = [], diffs = [];
+  for (const x of [-7, -3.5, 0, 3.5, 7]) {
+    for (const z of [-8, -4.5, -1, 2.5, 6]) {
+      housings.push([x, 5.62, z]);
+      diffs.push([x, 5.56, z]);
     }
+  }
+  instanced(1.5, 0.08, 0.56, housing, housings);
+  instanced(1.36, 0.025, 0.44, diffuser, diffs);
+  const vent = mat(0x555d5e), slat = mat(0x2f393a);
+  for (const [vx, vz] of [[-5.2, -6], [5.2, 0.5]]) {
+    kit.add(box(0.62, 0.03, 0.62, vent, vx, 5.60, vz));
+    for (let i = -2; i <= 2; i++) kit.add(box(0.56, 0.015, 0.03, slat, vx, 5.585, vz + i * 0.11));
   }
 
   overheadFrame(kit, theme, tierIndex);

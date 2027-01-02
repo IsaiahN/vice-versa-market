@@ -7,6 +7,7 @@ import { createBoardLoop } from './boardLoop.js';
 import { createShopBanner } from './shopBanner.js';
 import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
 import { createAisleShoppers } from './aisleShoppers.js';
+import { addStoreDetails } from './storeDetails.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -602,6 +603,7 @@ export function createMarket(scene) {
   const shopperSets = [];
   tierGroups.forEach((g, i) => {
     decorateShop(g, i, i + 1);
+    if (INDOOR_TIERS.includes(i)) addStoreDetails(g, i);
     createShopBanner(g, i); // consistent board framing over every shop
     shopperSets.push(createAisleShoppers(g, i)); // food shoppers patrolling each lane
   });
