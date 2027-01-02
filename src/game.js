@@ -292,6 +292,7 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     const isWild = card.type === 'action';
     const matched = card.type === called || isWild;
     const who = actor === 'player' ? 'You' : 'The Banker';
+    const pts = card.points >= 0 ? `+${card.points}` : `${card.points}`;
     lastPlay = { who: actor, card };
     ui.focusPulse?.();
     lastWhy = matched
