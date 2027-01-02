@@ -150,3 +150,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Added `View: Wide / Table Focus` toggle plus a brief auto zoom-in toward the pile on each play in `main.js`; added an **ON THE TABLE** ticket (last card, type, points, pile total, both balances), a prominent **WHY?** box explaining each point swing, and clearly labelled **YOUR BALANCE / BANKER BALANCE** stats in `index.html` + `game.js`. Fixed an undefined `pts` bug caught during smoke testing.
 - Browser smoke test: 40 food shoppers across 10 shops, 5 tabletop tiles at y=1.11, shopper z positions advancing over time, card play updates ticket and WHY text, no JS/Box3D errors. Build passes; Actions run `53334671643` published `index-XfXz5GBz.js`, and this pass rebuilds to `index-Dlh6oGHe.js`.
 - PICO unchanged: VT still off, emulator cannot start, unlisted web demo https://youtu.be/ykgfM6ZgL90, DevPost DRAFT — not submitted.
+
+## Reference-photo merchandising pass — 2027-01-02
+- User shared retail reference photos and asked to study shelf stocking/placement, wallpaper and its granularity. Translated lessons into original Vice Versa art only (no third-party logos, murals or product names).
+- `src/ceilingKit.js`: replaced 6 troffers / 4 rails with an **instanced dense drop-ceiling grid** (18 T-bars, 25 fluorescent troffers, two slatted vents) so overhead reads like a real market without adding draw calls.
+- New `src/storeDetails.js`: fine diamond-lattice + print-grain **wallpaper** over cedar wainscoting on all eight indoor shops, **instanced cedar plank seams** on the market's lower walls, original hand-painted side-wall **market murals** (rolling hills, cheese-wheel sun, stalls), hanging **aisle direction planks** ("CHEESE →", "PRODUCE ↑", "SCOOPS →", "CONES ↑"…), endcap chalkboard price boards with stacked cardboard cases, and shelf risers so back facings sit higher.
+- Browser smoke test on Market and Ice Cream: denser ceiling and wallpaper visible, aisle signs and murals legible, no JS/Box3D errors. Build passes; Actions published `index-rRopCsVB.js`.
+- PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
