@@ -65,7 +65,8 @@
       font-family:var(--type); font-size:9px; letter-spacing:1.4px; text-transform:uppercase; color:#5b4a38;
     }
     .stat b { display:block; font-family:var(--display); font-size:21px; letter-spacing:0; color:var(--ink); text-shadow:1px 1px 0 rgba(255,255,255,.8); }
-    .stat:last-child b { color:var(--purple); }
+    .stat.you b { color:var(--salmon); }
+    .stat.banker b { color:var(--purple); }
     .stat.pulse { animation:statpulse .5s ease-out; }
     @keyframes statpulse { 0%{transform:scale(1)} 35%{transform:scale(1.2) rotate(-2deg); background:var(--yellow)} 100%{transform:scale(1)} }
 
@@ -134,6 +135,21 @@
       box-shadow:inset 0 0 0 4px var(--ink), 6px 7px 0 rgba(0,0,0,.45);
     }
     #slap small { display:block; font-family:var(--type); font-size:10px; letter-spacing:1.5px; margin-top:4px; opacity:.75; }
+
+    /* ---------- ON-THE-TABLE ticket: what's in play right now ---------- */
+    #table-ticket {
+      position:absolute; left:50%; bottom:362px; transform:translateX(-50%); z-index:6;
+      padding:7px 18px; background:var(--paper-lt); border:3px solid var(--ink); border-radius:2px;
+      box-shadow:4px 4px 0 rgba(0,0,0,.4); font-family:var(--type); font-size:11px; letter-spacing:.4px;
+      white-space:nowrap; text-align:center; pointer-events:none;
+    }
+    #table-ticket .who { color:var(--purple); font-weight:bold; }
+    #table-ticket .who.you { color:var(--salmon); }
+    #table-ticket .card-name { font-family:var(--hand); font-size:16px; }
+    #table-ticket .pile-pts { color:var(--ink); font-weight:bold; }
+    #table-ticket .scores { border-left:2px dashed #b9a98a; margin-left:10px; padding-left:10px; }
+    #table-ticket .scores .you { color:var(--salmon); font-weight:bold; }
+    #table-ticket .scores .bank { color:var(--purple); font-weight:bold; }
     #slap:hover { opacity:.92; }
     #slap:active { transform:translateX(-50%) translate(3px,3px); }
     #slap.hot { opacity:1; background:var(--salmon); color:#fff; animation:pulse .38s infinite alternate; }
@@ -178,7 +194,12 @@
       border:2px solid #b9a98a; box-shadow:5px 6px 0 rgba(0,0,0,.35); font-family:var(--type); font-size:11px;
     }
     #right::before { content:'MARKET CHATTER'; display:block; text-align:center; font-family:var(--display); font-size:14px; letter-spacing:1px; margin-bottom:6px; }
-    #log { max-height:130px; overflow:auto; }
+    #why {
+      background:#fff6df; border:2px solid var(--ink); padding:7px 9px; margin-bottom:8px;
+      font-family:var(--hand); font-size:16px; line-height:1.2; box-shadow:2px 2px 0 rgba(0,0,0,.2);
+    }
+    #why::before { content:'WHY?'; display:block; font-family:var(--type); font-size:9px; letter-spacing:2px; color:var(--purple); margin-bottom:2px; }
+    #log { max-height:110px; overflow:auto; }
     #log div { padding:3px 0; border-bottom:1px dashed #b9a98a; font-size:10px; line-height:1.35; }
 
     /* ---------- HAND: cards with label stickers ---------- */
@@ -278,8 +299,8 @@
         <div class="stat">DECK<b id="stat-deck">108</b></div>
         <div class="stat">PILE<b id="stat-pile">0</b></div>
         <div class="stat">YOUR HAND<b id="stat-hand">5</b></div>
-        <div class="stat">BALANCE<b id="stat-score">0</b></div>
-        <div class="stat">BANKER<b id="stat-banker">0</b></div>
+        <div class="stat you">YOUR BALANCE<b id="stat-score">0</b></div>
+        <div class="stat banker">BANKER BALANCE<b id="stat-banker">0</b></div>
       </div>
     </div>
 
@@ -300,6 +321,7 @@
 
     <div id="banner">Your turn — pick a card to slap down</div>
     <div id="banker-say"></div>
+    <div id="table-ticket" class="panel">ON THE TABLE · Pile empty</div>
     <button id="slap" class="panel">SLAM PILE! <small>(SPACE)</small></button>
 
     <div id="left" class="panel">
@@ -318,12 +340,14 @@
       </div>
       <h3>Sound &amp; Deck</h3>
       <button class="btn" id="music-btn">Music: Off</button>
+      <button class="btn" id="view-btn">View: Wide</button>
       <button class="btn" id="mode-btn">Mode: Hand Race</button>
       <button class="btn" id="deck-btn">Deck: 118</button>
       <div id="job"></div>
     </div>
 
     <div id="right" class="panel">
+      <div id="why">Slap a card that matches the call, then slam the pile before the Banker.</div>
       <div id="log"></div>
     </div>
 

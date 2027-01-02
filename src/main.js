@@ -51,6 +51,8 @@ const bankerSay = $('banker-say');
 const slapBtn = $('slap');
 
 let sayTimer = 0;
+let focusLocked = false;   // manual table-focus view
+let focusPulse = 0;        // brief auto zoom-in on each play
 let game; // assigned in boot(); shared with UI handlers
 let market; // hoisted so the HUD can read the active tier name
 const ui = {
@@ -71,7 +73,23 @@ const ui = {
     } else {
       bar.classList.add('hidden');
     }
+    if (s.tableInfo) ui.table(s.tableInfo);
+    if (s.why) ui.why(s.why);
   },
+  table(info) {
+    const el = $('table-ticket');
+    if (!info.lastPlay) {
+      el.innerHTML = `<span class="pile-pts">ON THE TABLE</span> · Pile empty · <span class="scores">YOU <span class="you">${info.score}</span> · BANKER <span class="bank">${info.bankerScore}</span></span>`;
+      return;
+    }
+    const p = info.lastPlay;
+    const pts = p.card.points >= 0 ? `+${p.card.points}` : `${p.card.points}`;
+    const who = p.who === 'player' ? 'YOU' : 'BANKER';
+    const cls = p.who === 'player' ? 'who you' : 'who';
+    el.innerHTML = `<span class="${cls}">${who}</span> played <span class="card-name">${p.card.text}</span> · ${p.card.type.toUpperCase()} ${pts} pts · <span class="pile-pts">PILE ${info.pile} (${info.pilePoints >= 0 ? '+' : ''}${info.pilePoints})</span><span class="scores">YOU <span class="you">${info.score}</span> · BANKER <span class="bank">${info.bankerScore}</span></span>`;
+  },
+  why(msg) { $('why').textContent = msg; },
+  focusPulse() { focusPulse = 1.25; },
   hand(cards) {
     handEl.innerHTML = '';
     const maxW = Math.min(152, Math.floor((window.innerWidth * 0.94 - (cards.length - 1) * 10) / Math.max(1, cards.length)));
@@ -287,6 +305,11 @@ async function boot() {
     e.target.textContent = `Music: ${on ? 'On' : 'Off'}`;
     if (on) audio.play(['market', 'upbeat', 'market', 'victories', 'march', 'vice', 'march', 'vendor', 'upbeat', 'victories'][game.state.tier]);
   });
+  $('view-btn').addEventListener('click', (e) => {
+    focusLocked = !focusLocked;
+    e.target.textContent = focusLocked ? 'View: Table Focus' : 'View: Wide';
+    e.target.classList.toggle('active', focusLocked);
+  });
   $('mode-btn').addEventListener('click', (e) => {
     const next = game.state.mode === 'racer' ? 'hand' : 'racer';
     game.setMode(next);
@@ -314,6 +337,7 @@ async function boot() {
 
   const clock = new THREE.Clock();
   let t = 0;
+  const camLook = new THREE.Vector3(0, 1.15, -0.8);
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -329,9 +353,21 @@ async function boot() {
     if (keys.KeyS) base.z += dt * 2.0;
     base.x = THREE.MathUtils.clamp(base.x, -3.2, 3.2);
     base.z = THREE.MathUtils.clamp(base.z, 3.0, 6.2);
-    const look = new THREE.Vector3(Math.sin(yaw) * 5, 1.15 + pitch * 3, -0.8);
-    camera.position.lerp(base, dt * 8);
-    camera.lookAt(look);
+
+    // Brief auto zoom toward the pile on every play, plus a manual focus toggle.
+    if (focusPulse > 0) focusPulse = Math.max(0, focusPulse - dt);
+    const pulseAmt = focusPulse > 0 ? Math.sin((1.25 - focusPulse) / 1.25 * Math.PI) * 0.8 : 0;
+    const focusAmt = focusLocked ? 1 : pulseAmt;
+    const focused = new THREE.Vector3(base.x * 0.75, 2.15, 3.35 + (base.z - 5.1) * 0.5);
+    const targetPos = base.lerp(focused, focusAmt);
+    const look = new THREE.Vector3(
+      Math.sin(yaw) * 5 * (1 - focusAmt * 0.65),
+      1.15 + pitch * 3 - focusAmt * 0.12,
+      -0.8 + focusAmt * 0.42,
+    );
+    camera.position.lerp(targetPos, dt * 6);
+    camLook.lerp(look, dt * 6);
+    camera.lookAt(camLook);
 
     physics.step(dt);
     vfx.update(dt);

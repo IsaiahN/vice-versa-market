@@ -42,6 +42,8 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
   let playsSinceJob = 0;
   let tierWinner = null;
   let lastTick = 0;
+  let lastPlay = null;
+  let lastWhy = '';
   let mode = 'hand';
   const race = { player: 0, banker: 0, laps: 3, steps: 15 };
 
@@ -59,6 +61,12 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
       hand: hands.player.length, bankerHand: hands.banker.length,
       score: score.player, bankerScore: score.banker,
       shield, bonusSlam, tier, mode, race: { ...race },
+      tableInfo: {
+        lastPlay, pile: pile.length,
+        pilePoints: pile.reduce((a, c) => a + (c.points || 0), 0),
+        score: score.player, bankerScore: score.banker,
+      },
+      why: lastWhy,
     });
     ui.hand(hands.player);
     ui.call(getCallWord());
@@ -90,6 +98,8 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     bonusSlam = 0;
     playsSinceJob = 0;
     tierWinner = null;
+    lastPlay = null;
+    lastWhy = `Tier ${tier + 1} begins. Call starts with ${getCallWord().toUpperCase()} — slap a matching card.`;
     for (let i = 0; i < 5; i++) {
       hands.player.push(deck.pop());
       hands.banker.push(deck.pop());
@@ -196,6 +206,9 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     if (job.done >= 3) {
       if (job.reward === 'shield') { shield++; log('Job complete! +1 Shield (cancels next penalty draw).'); }
       else { bonusSlam++; log('Job complete! +1 Bonus Slam (auto-wins next match).'); }
+      lastWhy = job.reward === 'shield'
+        ? 'Job complete! +1 Shield — cancels your next penalty draw.'
+        : 'Job complete! +1 Bonus Slam — auto-wins your next match.';
       banner(job.reward === 'shield' ? 'SHIELD EARNED!' : 'BONUS SLAM EARNED!', true);
       audio.sfx.register();
       // Clear the active-job tint first so the celebration colour isn't overwritten.
@@ -279,6 +292,11 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
     const isWild = card.type === 'action';
     const matched = card.type === called || isWild;
     const who = actor === 'player' ? 'You' : 'The Banker';
+    lastPlay = { who: actor, card };
+    ui.focusPulse?.();
+    lastWhy = matched
+      ? `${who} played ${card.type.toUpperCase()} ${pts} — matches ${called.toUpperCase()}! Slam the pile to take ${pile.length} cards.`
+      : `${who} played ${card.type.toUpperCase()} ${pts} — no match for ${called.toUpperCase()}. Call rotates.`;
     log(`${who} slap "${card.text}" (${card.points >= 0 ? '+' : ''}${card.points}) · called ${called.toUpperCase()}`);
 
     if (isWild) resolveAction(card, actor);
@@ -319,6 +337,12 @@ export function createGame({ decks, market, physics, banker, audio, ui, vfx }) {
       if (c.points < 0) negs++;
       discard.push(c);
     }
+    lastPlay = null;
+    const sign = sum >= 0 ? '+' : '';
+    lastWhy = winner === 'player'
+      ? `You won ${gained.length} cards (${sign}${sum} pts) → ${sign}${sum} added to YOUR BALANCE. Banker draws ${gained.length > 4 ? 2 : 1}.`
+      : `Banker won ${gained.length} cards (${sign}${sum} pts) → ${sign}${sum} added to BANKER BALANCE. You draw ${gained.length > 4 ? 2 : 1}.`;
+    if (shield > 0 && loser === 'player') lastWhy += ' Shield blocked the draw!';
     score[winner] += sum;
     negative[winner] += negs;
     wins[winner] += 1;
