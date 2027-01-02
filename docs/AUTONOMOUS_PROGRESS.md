@@ -106,3 +106,10 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Wired into `game.js` `winPile()` so every pile win shows its actual point swing. Verified in browser with a +5 win.
 - Build passes; no Box3D errors. PICO unchanged (no game APK/video; draft unsubmitted).
 - Next: item 6 (ceiling tile kit + overhead framing), then item 7 (robot shoppers).
+
+## Autonomous run — 2027-01-02 (item 6: ceiling tiles + fluorescent panels)
+- Added `src/ceilingKit.js`: a reusable drop-ceiling kit for all eight indoor shops — tiled plane with grid texture and pinholes, four chunky rails, six emissive fluorescent troffers, and one themed overhead ticket frame per shop (FRESH AISLE, RECEIVING, MAIN STREET, LIFE BALANCE, SCOOP LINE, MOON HOURS, FROSTING, LISTEN UP) with original cone/geode/cupcake/book trim.
+- Wired `addCeilingKit()` into `market.js` for tiers 0-6 and 9; the taco truck and juice van keep their open stadium sky. Each kit is a tagged subgroup (`userData.ceilingKit`) for easy verification.
+- Browser smoke test: eight ceiling-kit groups found in the scene, overhead frames legible in Market and Ice Cream, no Box3D/JS errors (only pre-existing favicon 404 and an audio cache warning). Build passes.
+- PICO: CLI signed in and native Spatial SDK port now builds a real-game APK; emulator still blocked by Intel VT-x being off in BIOS, so no emulator run/video. DevPost remains DRAFT — not submitted.
+- Next: item 7 (two ambient robot shoppers per shop), then item 8 (hero machine feedback).

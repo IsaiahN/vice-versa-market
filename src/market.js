@@ -6,6 +6,7 @@ import { tableMatTexture } from './signage.js';
 import { createBoardLoop } from './boardLoop.js';
 import { createShopBanner } from './shopBanner.js';
 import { createLandmarks } from './landmarks.js';
+import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -590,6 +591,9 @@ export function createMarket(scene) {
   buildLifeTier(tierGroups[3]);
   const newKeys = ['ice', 'crystal', 'cake', 'taco', 'juice', 'books'];
   newKeys.forEach((key, i) => buildEnvironment(key, tierGroups[4 + i]));
+  // Drop ceilings + fluorescent troffers for the eight indoor shops; the two
+  // food carts keep their open stadium sky.
+  INDOOR_TIERS.forEach(i => addCeilingKit(tierGroups[i], i));
 
   // Economical detail pass: ~18 well-chosen objects + big readable signs per shop.
   const landmarkSets = [];
