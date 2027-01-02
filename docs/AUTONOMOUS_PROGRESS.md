@@ -170,3 +170,14 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - New `src/floorTexture.js` loads it via `BASE_URL` with RepeatWrapping (5×5), anisotropy 16 and warm tint; wired into `market.js` (grocery) and `environments.js` `shell()` (indoor shops). Outdoor taco/juice lots keep their asphalt tile texture.
 - Browser check: real stone grain and grout visible on the floor, no 404s or JS/Box3D errors. Build passes to `index-D5ltkGE9.js`.
 - PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
+
+## Grocery department zoning + uniform stacking — 2027-01-02
+- User feedback on the retail reference photos: variety in product shapes *plus* uniformity in stacking/placement; grocery zoning should show refrigerated produce/cheese/dairy, bakery breads on the walls, and center aisles of snacks/pantry.
+- New `src/groceryDepartments.js` replaces the market's two shelf stockers with instanced, strict-grid merchandising:
+  - **12 original SKUs** across shapes (cereal/cracker/cookie boxes, chip bags, cans, jars, juice cartons, tall snack tins), colour-blocked in four-block runs, three identical facings across, two depth rows with back riser, flush front edges and aligned top lines; uniform two-high case stacks on bottom shelves and uniform endcap case blocks.
+  - **Refrigerated wall** (three glass-door bays): FRESH PRODUCE crates, CHEESE WHEEL blocks, MILK & YOGURT rows, with cool LED strips.
+  - **Bakery wall**: four cedar shelves of uniform bread loaves and standing baguettes with a "BAKERY · BAKED THIS MORNING" chalk sign.
+  - Aisle headers now read "AISLE 1 · SNACKS & CEREAL" and "AISLE 2 · PANTRY & JARS".
+- Fixed two occlusion bugs found in smoke testing (solid gondola back panel and solid cooler case box were hiding the products) by switching to thin spines/back plates.
+- Browser check: shelves now read as dense, aligned stock with stacked cases, cold case visible behind the Banker, zero JS/Box3D errors. 92 instanced meshes keep draw calls low. Build passes to `index-DwYO0wfK.js`.
+- PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.

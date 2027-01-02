@@ -9,6 +9,7 @@ import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
 import { createAisleShoppers } from './aisleShoppers.js';
 import { addStoreDetails } from './storeDetails.js';
 import { floorMaterial } from './floorTexture.js';
+import { addGroceryDepartments } from './groceryDepartments.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -214,8 +215,7 @@ function buildGroceryTier(parent, cerealMats) {
   parent.add(signPlane('SAMPLE THE CHEESE', 2.5, 0.52, C.yellow, C.ink, -4.5, 3.6, -10.57));
   parent.add(signPlane('NO BAD DECISIONS', 2.5, 0.52, C.salmon, '#f7e8c8', 4.5, 3.6, -10.57));
 
-  stockCerealShelves(parent, cerealMats);
-  stockPantryShelves(parent);
+  addGroceryDepartments(parent, cerealMats);
 
   // Produce bins (front left/right near back)
   const produce = [
