@@ -5,9 +5,8 @@ import { decorateShop } from './props.js';
 import { tableMatTexture } from './signage.js';
 import { createBoardLoop } from './boardLoop.js';
 import { createShopBanner } from './shopBanner.js';
-import { createLandmarks } from './landmarks.js';
 import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
-import { createRobotShoppers } from './robotShoppers.js';
+import { createAisleShoppers } from './aisleShoppers.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -597,18 +596,17 @@ export function createMarket(scene) {
   INDOOR_TIERS.forEach(i => addCeilingKit(tierGroups[i], i));
 
   // Economical detail pass: ~18 well-chosen objects + big readable signs per shop.
-  const landmarkSets = [];
-  const robotSets = [];
+  // Tall landmark towers were retired per user feedback — they obscured the
+  // table and their purpose was unclear. Tycoon File upgrades now only leave
+  // tiny houses on the tabletop board loop.
+  const shopperSets = [];
   tierGroups.forEach((g, i) => {
     decorateShop(g, i, i + 1);
     createShopBanner(g, i); // consistent board framing over every shop
-    landmarkSets.push(createLandmarks(g, i)); // five growing landmarks per shop
-    robotSets.push(createRobotShoppers(g, i)); // two ambient shoppers per shop
+    shopperSets.push(createAisleShoppers(g, i)); // food shoppers patrolling each lane
   });
 
-  function setLandmarkLevels(levels) {
-    landmarkSets.forEach(set => set.setLevels(levels));
-  }
+  function setLandmarkLevels() { /* retired; houses on the tabletop board handle upgrades */ }
 
   // Shared central gameplay island (customizable trim per tier)
   const island = new THREE.Group();
@@ -729,8 +727,7 @@ export function createMarket(scene) {
     celebrateJob,
     heroPos: heroVent,
     update(dt, t) {
-      const active = robotSets[currentTier] || [];
-      for (const bot of active) bot.update(dt, t);
+      shopperSets[currentTier]?.update(dt, t);
       if (heroPulse > 0) {
         heroPulse = Math.max(0, heroPulse - dt);
         const u = heroPulse / 1.15;
