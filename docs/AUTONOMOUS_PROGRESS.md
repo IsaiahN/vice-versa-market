@@ -179,5 +179,5 @@ Rules: each run picks one backlog item from the automation prompt, implements it
   - **Bakery wall**: four cedar shelves of uniform bread loaves and standing baguettes with a "BAKERY · BAKED THIS MORNING" chalk sign.
   - Aisle headers now read "AISLE 1 · SNACKS & CEREAL" and "AISLE 2 · PANTRY & JARS".
 - Fixed two occlusion bugs found in smoke testing (solid gondola back panel and solid cooler case box were hiding the products) by switching to thin spines/back plates.
-- Browser check: shelves now read as dense, aligned stock with stacked cases, cold case visible behind the Banker, zero JS/Box3D errors. 92 instanced meshes keep draw calls low. Build passes to `index-DwYO0wfK.js`.
+- Browser check: shelves now read as dense, aligned stock with stacked cases, cold case visible behind the Banker, zero JS/Box3D errors. 92 instanced meshes keep draw calls low. Build passes to `index-Whhhei34.js` (Actions run `53341205697`).
 - PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
