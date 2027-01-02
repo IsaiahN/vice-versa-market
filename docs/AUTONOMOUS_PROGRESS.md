@@ -127,3 +127,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - Browser smoke test: forced a stock job, completed three props, confirmed 14 active steam instances and a green glowing hero band (emissiveIntensity >1.4); puffs visible in the scene. Build passes; no Box3D/JS errors.
 - PICO: unchanged — CLI signed in and native APK builds, emulator still blocked by BIOS virtualization, DevPost DRAFT (not submitted).
 - Next: item 9 (one knock-over physics gag per shop), then item 10 (lighting/outline pass).
+
+## GitHub Pages + demo video — 2027-01-02
+- Verified GitHub Pages serves the current production bundle: live `index-DC0ZPY6e.js` matches `dist/index.html` at https://isaiahn.github.io/vice-versa-market/ (repo `IsaiahN/vice-versa-market`, `gh-pages` branch).
+- Recorded a **0:56 web-prototype demo** (1920×862, 24 fps) and uploaded it **unlisted** to the user's YouTube channel (KaraokeKoder): https://youtu.be/ykgfM6ZgL90. Shows card play/slams, a three-prop job with hero-machine glow + steam, a shop tour, Rush Hour Racers mode and Tycoon Files.
+- This is **web footage and unlisted**, so it does not meet the PICO rules (public YouTube + PICO/emulator footage). Deliberately not attached to the DevPost draft.
+- VT still disabled: `VirtualizationFirmwareEnabled = False`; `pico-cli emulator start` fails with `PROCESS_EXITED`, `ADB status: not_detected`, "Android Emulator hypervisor driver is not installed on this machine". DevPost remains DRAFT — not submitted.

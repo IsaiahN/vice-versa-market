@@ -58,6 +58,11 @@ draft remains unsubmitted.
 - Rules re-checked: an installable APK + <3 min public YouTube video with PICO/emulator footage are mandatory; a plain WebView may not satisfy the "built with required developer tools" clause, so a native PICO build is still the safe path.
 - Native PICO Spatial SDK port implemented 2027-01-02: playable core hand-race loop, procedurally drawn original card/sign textures, 3D table + shelves + Cheese-Wheel Banker. Real-game debug APK builds from `..\Vice Versa PICO` into `app\build\outputs\apk\debug\app-debug.apk` (34 MB). Not yet emulator-tested, so no APK link or video has been added to DevPost.
 
+### Video recorded 2027-01-02 (WEB PROTOTYPE ONLY)
+- **Unlisted YouTube video:** https://youtu.be/ykgfM6ZgL90 — "Vice Versa — Wedge & Whim Market | Web Prototype Demo" (0:56, 1920×862, 24 fps, uploaded to KaraokeKoder). Shows gameplay, job completion with hero-machine glow/steam, a shop tour, Rush Hour Racers mode and Tycoon Files.
+- **This does NOT satisfy the PICO submission video requirement.** The rules require footage running on the PICO Platform or official PICO emulator, and a **publicly visible** YouTube video. It is unlisted and contains browser footage only; it was deliberately not added to the DevPost draft.
+- Emulator check 2027-01-02: `pico-cli emulator start` exits with `PROCESS_EXITED` / `ADB status: not_detected`; log says `x86_64 emulation currently requires hardware acceleration! CPU acceleration status: Android Emulator hypervisor driver is not installed on this machine`, and `Win32_Processor.VirtualizationFirmwareEnabled = False`. BIOS VT-x/VT-d still needs to be enabled before a real emulator demo can be recorded.
+
 ## DevPost draft created 2027-01-01
 - A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at
   `https://devpost.com/submit-to/31886-build-with-ai-pico-space-program/manage/submissions/1374310-vice-versa-wedge-whim-market`.

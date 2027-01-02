@@ -19,6 +19,7 @@
 - PICO CLI **signed in** after browser SSO authorization (`auth status`: Signed in, token valid to 2027-03-03).
 - Hyper-V, HypervisorPlatform and VirtualMachinePlatform are enabled; `bcdedit hypervisorlaunchtype = Auto`.
 - Emulator still blocked: `Win32_Processor.VirtualizationFirmwareEnabled = False` (Intel VT-x off in BIOS on the HP EliteDesk 800 G3 SFF). User must enable Intel Virtualization Technology / VT-d in BIOS Setup (F10 at boot) and reboot. Windows cannot set firmware virtualization.
+- `pico-cli emulator start` attempted 2027-01-02: exits `PROCESS_EXITED`, `ADB status: not_detected`, log: `x86_64 emulation currently requires hardware acceleration! CPU acceleration status: Android Emulator hypervisor driver is not installed on this machine`.
 
 ## Hard blockers remaining
 1. ~~PICO account signed out~~ — resolved 2027-01-02.
