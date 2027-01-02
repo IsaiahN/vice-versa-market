@@ -162,5 +162,5 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - User feedback: "color white in general is just too hard to distinguish against borders and other objects, use it very sparingly."
 - Replaced near-white fills across 14 source files with warm mid-tones: wallpaper bases, ceiling tiles and troffers, shells/counters, floor, cartons, gloves, milk label, banker cloth, steam and confetti base. Sign ink shifted from `#fffdf0`/`#fff` to warm cream `#f7e8c8`, retaining contrast on dark backgrounds.
 - `src/main.js`: exposure 0.94 → 0.78, `scene.environmentIntensity = 0.35`, hemisphere 0.45 and sun 0.95 in warm gold; `market.js` point lamp 24 → 14. This also delivers the warm mid-tone half of backlog item 10.
-- Browser check on Market and Ice Cream: objects now separate clearly from floors, walls and borders; cheese wheel reads rich orange, dark teal trim pops, no washed-out white expanses. Zero JS/Box3D errors. Build passes to `index-BmXLuJLe.js`.
+- Browser check on Market and Ice Cream: objects now separate clearly from floors, walls and borders; cheese wheel reads rich orange, dark teal trim pops, no washed-out white expanses. Zero JS/Box3D errors. Build passes to `index-Byt_eD51.js` (Actions run `53337446225`).
 - PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
