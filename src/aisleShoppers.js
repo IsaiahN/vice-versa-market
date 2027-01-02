@@ -34,7 +34,7 @@ const CAST = [
     { kind: 'cone', color: 0xd8a35e, accent: 0xf4a6bd },
     { kind: 'cup', color: 0x9ad9c8, accent: 0xf4cd68 },
     { kind: 'fruit', color: 0xf4a6bd, accent: 0x7fb069 },
-    { kind: 'carton', color: 0xfff2f5, accent: 0xf4a6bd },
+    { kind: 'carton', color: 0xe8c9d4, accent: 0xf4a6bd },
   ],
   [ // Crystals
     { kind: 'gem', color: 0x9b6dc3, accent: 0xf4cd68 },
@@ -44,7 +44,7 @@ const CAST = [
   ],
   [ // Cake
     { kind: 'cupcake', color: 0xe38fa5, accent: 0xf4cd68 },
-    { kind: 'carton', color: 0xfff5f2, accent: 0xe38fa5 },
+    { kind: 'carton', color: 0xe9c8ce, accent: 0xe38fa5 },
     { kind: 'fruit', color: 0xd94f5c, accent: 0x7fb069 },
     { kind: 'cup', color: 0xf4e3b0, accent: 0xd97a6c },
   ],
@@ -184,7 +184,7 @@ function makeShopper(spec) {
 
   walk.add(makeBody(spec.kind, spec.color, spec.accent));
   // friendly blocky eyes on the +Z front
-  const white = mat(0xfffaf0);
+  const white = mat(0xf0e3c8);
   const dark = mat(0x253b3a);
   for (const x of [-0.045, 0.045]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 6), white);

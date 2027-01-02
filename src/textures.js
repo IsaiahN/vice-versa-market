@@ -95,7 +95,7 @@ export function cerealTexture(brand, subtitle, bg, accent, motif = 'stars') {
     ctx.fillStyle = '#f3e7d0'; ctx.fillRect(0, 100, w, 12); ctx.fillRect(0, h - 40, w, 12);
     // motif
     ctx.save();
-    ctx.fillStyle = '#fff6df'; ctx.strokeStyle = '#253b3a'; ctx.lineWidth = 5;
+    ctx.fillStyle = '#ead9b8'; ctx.strokeStyle = '#253b3a'; ctx.lineWidth = 5;
     for (let i = 0; i < 11; i++) {
       const x = 60 + Math.random() * (w - 120);
       const y = 160 + Math.random() * (h - 260);
@@ -117,7 +117,7 @@ export function cerealTexture(brand, subtitle, bg, accent, motif = 'stars') {
     ctx.restore();
     // brand title
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#fffdf0'; ctx.strokeStyle = '#253b3a'; ctx.lineWidth = 8;
+    ctx.fillStyle = '#f7e8c8'; ctx.strokeStyle = '#253b3a'; ctx.lineWidth = 8;
     let fs = 74; ctx.font = `900 ${fs}px "Trebuchet MS", sans-serif`;
     while (ctx.measureText(brand).width > w - 40 && fs > 30) { fs -= 3; ctx.font = `900 ${fs}px "Trebuchet MS", sans-serif`; }
     ctx.strokeText(brand, w / 2, 78); ctx.fillText(brand, w / 2, 78);
@@ -136,7 +136,7 @@ export function labelTexture(title, sub, bg = '#f3e7d0', band = '#2f7d79') {
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = band; ctx.fillRect(0, 0, w, 54); ctx.fillRect(0, h - 34, w, 34);
     ctx.strokeStyle = '#253b3a'; ctx.lineWidth = 7; ctx.strokeRect(5, 5, w - 10, h - 10);
-    ctx.fillStyle = '#fffdf0'; ctx.textAlign = 'center'; ctx.font = '900 28px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = '#f7e8c8'; ctx.textAlign = 'center'; ctx.font = '900 28px "Trebuchet MS", sans-serif';
     ctx.fillText(title, w / 2, 38);
     ctx.fillStyle = '#253b3a'; ctx.font = '800 26px "Trebuchet MS", sans-serif';
     ctx.fillText(sub, w / 2, h * 0.58);

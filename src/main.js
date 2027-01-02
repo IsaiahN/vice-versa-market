@@ -18,12 +18,13 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.94;
+renderer.toneMappingExposure = 0.78;
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
 scene.background = new THREE.Color(0x1d2c2c);
 scene.fog = new THREE.Fog(0x1d2c2c, 14, 30);
 
@@ -31,9 +32,9 @@ const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerH
 camera.position.set(0, 2.65, 5.1);
 camera.lookAt(0, 1.15, -0.8);
 
-const hemi = new THREE.HemisphereLight(0xfff3dc, 0x6b7d79, 0.85);
+const hemi = new THREE.HemisphereLight(0xf0d2a0, 0x4f5f5c, 0.45);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffe9c2, 1.25);
+const sun = new THREE.DirectionalLight(0xffd9a0, 0.95);
 sun.position.set(5, 9, 6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);

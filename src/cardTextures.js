@@ -90,7 +90,7 @@ function drawPoints(ctx, w, h, text, boxSpec, ink = '#253b3a') {
   ctx.lineWidth = w * 0.010;
   ctx.strokeStyle = ink;
   ctx.strokeText(text, bx + bw / 2, by + bh / 2);
-  ctx.fillStyle = '#fffdf0';
+  ctx.fillStyle = '#f7e8c8';
   ctx.fillText(text, bx + bw / 2, by + bh / 2);
   ctx.restore();
 }

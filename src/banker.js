@@ -124,7 +124,7 @@ function makeTowel() {
   const sq = 16;
   for (let y = 0; y < 128; y += sq) {
     for (let x = 0; x < 128; x += sq) {
-      ctx.fillStyle = ((x / sq + y / sq) % 2) ? '#d9534f' : '#fbf6ea';
+      ctx.fillStyle = ((x / sq + y / sq) % 2) ? '#d9534f' : '#ead9b8';
       ctx.fillRect(x, y, sq, sq);
     }
   }

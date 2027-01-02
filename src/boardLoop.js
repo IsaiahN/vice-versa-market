@@ -10,10 +10,10 @@ import { paperCardTexture } from './signage.js';
 
 const TYPES = [
   { key: 'fortune',   label: 'FORTUNE',   color: 0xf4cd68, ink: '#253b3a', accent: '#d97a6c' },
-  { key: 'vice',      label: 'VICE',      color: 0x8d4db3, ink: '#fffdf0', accent: '#f4cd68' },
+  { key: 'vice',      label: 'VICE',      color: 0x8d4db3, ink: '#f7e8c8', accent: '#f4cd68' },
   { key: 'badbreak',  label: 'BAD BREAK', color: 0xc9c2c4, ink: '#253b3a', accent: '#3d9ecb' },
-  { key: 'lifestyle', label: 'LIFESTYLE', color: 0xd97a6c, ink: '#fffdf0', accent: '#f4cd68' },
-  { key: 'action',    label: 'WILD',      color: 0x3d9ecb, ink: '#fffdf0', accent: '#f4cd68' },
+  { key: 'lifestyle', label: 'LIFESTYLE', color: 0xd97a6c, ink: '#f7e8c8', accent: '#f4cd68' },
+  { key: 'action',    label: 'WILD',      color: 0x3d9ecb, ink: '#f7e8c8', accent: '#f4cd68' },
 ];
 
 const TABLE_Y = 1.07;
@@ -71,10 +71,10 @@ export function createBoardLoop(parent) {
     tile.add(label);
 
     const icon = i === 0
-      ? new THREE.Mesh(new THREE.OctahedronGeometry(0.045), mat(0xfff6df, { emissive: 0xf4cd68, emissiveIntensity: 0.2 }))
+      ? new THREE.Mesh(new THREE.OctahedronGeometry(0.045), mat(0xe8d8b8, { emissive: 0xf4cd68, emissiveIntensity: 0.2 }))
       : i === 4
-        ? new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.015, 8, 14), mat(0xfff6df))
-        : new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), mat(0xfff6df));
+        ? new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.015, 8, 14), mat(0xe8d8b8))
+        : new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 0), mat(0xe8d8b8));
     icon.position.set(0, 0.065, 0.09);
     icon.castShadow = true;
     tile.add(icon);

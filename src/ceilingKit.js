@@ -6,14 +6,14 @@ import { chalkSign } from './textures.js';
 export const INDOOR_TIERS = [0, 1, 2, 3, 4, 5, 6, 9];
 
 const THEMES = [
-  { bg: '#2f7d79', fg: '#f4cd68', label: 'FRESH AISLE', accent: 0xf4cd68, tile: '#efe9da', grid: '#c9bda4' }, // market
-  { bg: '#3d4a52', fg: '#f4cd68', label: 'RECEIVING', accent: 0x9aa7a8, tile: '#d5d8d4', grid: '#a5aaa4' }, // backroom
-  { bg: '#253b3a', fg: '#f4cd68', label: 'MAIN STREET', accent: 0xd97a6c, tile: '#e8ded0', grid: '#bdae96' }, // town
-  { bg: '#5a3d68', fg: '#ffe9a8', label: 'LIFE BALANCE', accent: 0xe8c98a, tile: '#ece2e6', grid: '#c4b0bd' }, // life
-  { bg: '#f4a6bd', fg: '#253b3a', label: 'SCOOP LINE', accent: 0x9ad9c8, tile: '#fff3f5', grid: '#e9cdd7' }, // ice cream
-  { bg: '#8d4db3', fg: '#f4cd68', label: 'MOON HOURS', accent: 0xf4cd68, tile: '#e9e0f0', grid: '#c4b3d3' }, // crystals
-  { bg: '#e38fa5', fg: '#fffaf2', label: 'FROSTING', accent: 0xf4cd68, tile: '#fff1f2', grid: '#e8cfd5' }, // cake
-  { bg: '#9b6b4a', fg: '#fffaf2', label: 'LISTEN UP', accent: 0x3d9ecb, tile: '#eee0c8', grid: '#c8b497' }, // books
+  { bg: '#2f7d79', fg: '#f4cd68', label: 'FRESH AISLE', accent: 0xf4cd68, tile: '#ddd0b6', grid: '#ab9a7e' }, // market
+  { bg: '#3d4a52', fg: '#f4cd68', label: 'RECEIVING', accent: 0x9aa7a8, tile: '#c8cecc', grid: '#98a29f' }, // backroom
+  { bg: '#253b3a', fg: '#f4cd68', label: 'MAIN STREET', accent: 0xd97a6c, tile: '#dfd0b4', grid: '#b5a184' }, // town
+  { bg: '#5a3d68', fg: '#ffe9a8', label: 'LIFE BALANCE', accent: 0xe8c98a, tile: '#d6c4d2', grid: '#ae97ab' }, // life
+  { bg: '#f4a6bd', fg: '#253b3a', label: 'SCOOP LINE', accent: 0x9ad9c8, tile: '#e6cbd6', grid: '#c6a4b4' }, // ice cream
+  { bg: '#8d4db3', fg: '#f4cd68', label: 'MOON HOURS', accent: 0xf4cd68, tile: '#cec2dc', grid: '#a694bb' }, // crystals
+  { bg: '#e38fa5', fg: '#f7e8c8', label: 'FROSTING', accent: 0xf4cd68, tile: '#e8cdd5', grid: '#c5a5b1' }, // cake
+  { bg: '#9b6b4a', fg: '#f7e8c8', label: 'LISTEN UP', accent: 0x3d9ecb, tile: '#d6c3a2', grid: '#ad9774' }, // books
 ];
 
 function mat(color, opts = {}) {
@@ -155,9 +155,9 @@ export function addCeilingKit(group, tierIndex) {
   instanced(19, 0.06, 0.035, rail, xRails);
 
   // Rows of fluorescent troffers, with a couple of ceiling vents.
-  const housing = mat(0x9aa7a8, { metalness: 0.35, roughness: 0.45 });
+  const housing = mat(0x7c888a, { metalness: 0.35, roughness: 0.45 });
   const diffuser = new THREE.MeshStandardMaterial({
-    color: 0xfff8e2, emissive: 0xfff4d0, emissiveIntensity: 0.75, roughness: 0.5,
+    color: 0xf3df9e, emissive: 0xe8c768, emissiveIntensity: 0.55, roughness: 0.5,
   });
   const housings = [], diffs = [];
   for (const x of [-7, -3.5, 0, 3.5, 7]) {

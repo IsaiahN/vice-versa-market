@@ -9,7 +9,7 @@ export function createVFX(scene, camera) {
   const coinGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.02, 12);
   const coinMat = new THREE.MeshStandardMaterial({ color: 0xf4cd68, metalness: 0.65, roughness: 0.28, emissive: 0x6b4a05, emissiveIntensity: 0.25 });
   const confGeo = new THREE.BoxGeometry(0.09, 0.09, 0.012);
-  const confMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
+  const confMat = new THREE.MeshStandardMaterial({ color: 0xe8dfc8, roughness: 0.7 });
   const cards = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.32, 0.012),
     new THREE.MeshStandardMaterial({ color: 0xf3e7d0, roughness: 0.6 }), 16);
   cards.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -19,7 +19,7 @@ export function createVFX(scene, camera) {
   const confetti = new THREE.InstancedMesh(confGeo, confMat, CONFETTI_MAX);
   // Soft white puffs for the hero-machine "job done" vent.
   const steam = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6),
-    new THREE.MeshBasicMaterial({ color: 0xfffaf0, transparent: true, opacity: 0.55, depthWrite: false }), STEAM_MAX);
+    new THREE.MeshBasicMaterial({ color: 0xe8dfc8, transparent: true, opacity: 0.48, depthWrite: false }), STEAM_MAX);
   coins.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   confetti.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   steam.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

@@ -135,7 +135,7 @@ function stockCerealShelves(parent, cerealMats) {
       parent.add(box(sz.w, sz.h, 0.3, cerealMats[brand],
         sx - 0.34 + (k % 2) * 0.6, syForEndcap(k, sz.h), ez));
     }
-    parent.add(signPlane('SALE!', 1.2, 0.4, C.salmon, '#fff', sx, 3.4, ez + 0.2, 0));
+    parent.add(signPlane('SALE!', 1.2, 0.4, C.salmon, '#f7e8c8', sx, 3.4, ez + 0.2, 0));
   }
   // Overhead aisle signs
   parent.add(signPlane('AISLE 1 · BREAKFAST & CEREAL', 3.2, 0.56, C.ink, C.yellow, -6.7, 4.25, -1.2, Math.PI / 2));
@@ -149,7 +149,7 @@ function stockPantryShelves(parent) {
   const jarMats = ['#e8a52c', '#8d4db3', '#d97a6c'].map((c, i) =>
     new THREE.MeshStandardMaterial({ map: labelTexture(['JAM', 'PICKLES', 'HONEY'][i], 'SMALL BATCH', '#f6f0e0', c), roughness: 0.35 }));
   const breadMat = mat(0xd7a05a);
-  const milkMat = new THREE.MeshStandardMaterial({ map: labelTexture('MILK', 'FRESH', '#fbf7ea', '#3d9ecb') });
+  const milkMat = new THREE.MeshStandardMaterial({ map: labelTexture('MILK', 'FRESH', '#e6dcc4', '#3d9ecb') });
 
   for (const sx of [5.6, 7.9]) {
     parent.add(makeShelf(sx, -1.2, 3, 13.5, frame, plank));
@@ -201,7 +201,7 @@ function stockPantryShelves(parent) {
 }
 
 function buildGroceryTier(parent, cerealMats) {
-  const floorMat = new THREE.MeshStandardMaterial({ map: tileTexture('#f2e6cd', '#dfd0b2'), roughness: 0.8 });
+  const floorMat = new THREE.MeshStandardMaterial({ map: tileTexture('#dfd0b4', '#c8b493'), roughness: 0.8 });
   parent.add(box(20, 0.2, 22, floorMat, 0, -0.1, 0, false));
   // Cedar plank wallpaper — the warm wood-panel look of a neighborhood market.
   const wall = new THREE.MeshStandardMaterial({ map: woodPanelTexture('#c99a68'), roughness: 0.92 });
@@ -211,7 +211,7 @@ function buildGroceryTier(parent, cerealMats) {
   parent.add(box(20, 0.28, 0.34, mat(C.teal), 0, 2.3, -10.6));
   parent.add(signPlane('WEDGE & WHIM · FRESH DAILY', 7.4, 1.25, C.ink, C.cream, 0, 5.35, -10.58));
   parent.add(signPlane('SAMPLE THE CHEESE', 2.5, 0.52, C.yellow, C.ink, -4.5, 3.6, -10.57));
-  parent.add(signPlane('NO BAD DECISIONS', 2.5, 0.52, C.salmon, '#fff', 4.5, 3.6, -10.57));
+  parent.add(signPlane('NO BAD DECISIONS', 2.5, 0.52, C.salmon, '#f7e8c8', 4.5, 3.6, -10.57));
 
   stockCerealShelves(parent, cerealMats);
   stockPantryShelves(parent);
@@ -249,7 +249,7 @@ function buildGroceryTier(parent, cerealMats) {
   parent.add(box(2.6, 0.10, 0.85, mat(0x4a5555, { roughness: 0.5 }), 6.2, 0.92, -9.0)); // conveyor
   parent.add(box(0.9, 0.55, 0.6, mat(0xc9a349, { metalness: 0.6, roughness: 0.3 }), 7.1, 1.25, -9.0)); // register
   parent.add(box(0.6, 0.22, 0.04, mat(0x19372e, { emissive: 0x2f7d79, emissiveIntensity: 0.5 }), 7.1, 1.42, -8.68));
-  parent.add(signPlane('CHECKOUT · NO CHEATING', 2.5, 0.48, C.salmon, '#fff', 6.2, 3.5, -10.56));
+  parent.add(signPlane('CHECKOUT · NO CHEATING', 2.5, 0.48, C.salmon, '#f7e8c8', 6.2, 3.5, -10.56));
 
   // Shopping carts
   for (const [cx, cz, rot] of [[4.2, 3.4, -0.4], [-4.5, 5.0, 0.3]]) {
@@ -281,7 +281,7 @@ function buildBackroomTier(parent) {
   parent.add(box(0.3, 6.2, 22, wall, 9.9, 3.1, 0, false));
   parent.add(signPlane('THE BACKROOM · MIDNIGHT RESTOCK', 7.4, 1.25, C.ink, C.salmon, 0, 5.35, -10.58));
   parent.add(signPlane('EMPLOYEES ONLY', 2.4, 0.55, C.yellow, C.ink, -4.6, 3.6, -10.57));
-  parent.add(signPlane('SCAN EVERYTHING', 2.4, 0.55, C.salmon, '#fff', 4.6, 3.6, -10.57));
+  parent.add(signPlane('SCAN EVERYTHING', 2.4, 0.55, C.salmon, '#f7e8c8', 4.6, 3.6, -10.57));
 
   // Industrial metal racks with cardboard boxes & pallets
   const metal = mat(0x69767a, { metalness: 0.4, roughness: 0.55 });
@@ -648,7 +648,7 @@ export function createMarket(scene) {
     color: C.yellow, emissive: C.yellow, emissiveIntensity: 0.35, roughness: 0.45,
   });
   const heroLampMat = new THREE.MeshStandardMaterial({
-    color: 0xfff3d0, emissive: 0xfff3d0, emissiveIntensity: 0.55, roughness: 0.3,
+    color: 0xf4cd68, emissive: 0xe0a83c, emissiveIntensity: 0.55, roughness: 0.3,
   });
   const heroBand = box(0.92, 0.07, 0.04, heroGlowMat, 0, 0.30, 0.21);
   hero.add(heroBand);
@@ -680,7 +680,7 @@ export function createMarket(scene) {
   // Physical perimeter board loop: five call stations + traveling marker
   const boardLoop = createBoardLoop(root);
 
-  const lamp = new THREE.PointLight(0xfff1d2, 26, 22, 1.6);
+  const lamp = new THREE.PointLight(0xf6dca8, 14, 22, 1.6);
   lamp.position.set(0, 5.3, 0); root.add(lamp);
 
   let currentTier = 0;
@@ -690,7 +690,7 @@ export function createMarket(scene) {
     currentTier = Math.max(0, Math.min(9, t));
     tierGroups.forEach((g, i) => { g.visible = i === currentTier; });
     islandTrim.material.color.setHex([C.teal, 0xd97a6c, 0x3d9ecb, 0x8d4db3, 0xf4a6bd, 0x9b6dc3, 0xe38fa5, 0xf2c14e, 0x8fd0b5, 0x9b6b4a][currentTier]);
-    lamp.color.setHex([0xfff1d2, 0xd9e6ee, 0xffe6c4, 0xffe0f2, 0xffe3ea, 0xd0b8e8, 0xffdce6, 0xffe0b0, 0xd8f0e2, 0xffe3c0][currentTier]);
+    lamp.color.setHex([0xf6dca8, 0xc8d8e0, 0xf0d2a0, 0xe4c8dc, 0xe8ccd2, 0xc0a8d8, 0xe8c8d0, 0xecc896, 0xc6dcc8, 0xe8cca0][currentTier]);
     resetProps();
   }
 

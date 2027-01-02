@@ -106,7 +106,7 @@ export function decorateShop(group, tierIndex, seed = 1) {
   // BACK LAYER — 3 big signs, eye level. Job Simulator: signs tell the story.
   if (!outdoor) jokes.forEach((text, i) => {
     sign(group, text, i === 1 ? accent : (i === 0 ? INK : '#f6f0e0'),
-      i === 0 ? '#f4cd68' : (i === 1 ? '#fffdf0' : INK),
+      i === 0 ? '#f4cd68' : (i === 1 ? '#f7e8c8' : INK),
       -5.6 + i * 5.6, 4.24, -10.52, 3.3, 0.52);
   });
   // One large price board — the "DISCOUNT! 25% OFF" equivalent.
@@ -141,7 +141,7 @@ export function decorateShop(group, tierIndex, seed = 1) {
     cupCols.push([0xf6f0e0, 0xf4cd68, 0x3d9ecb, 0xd97a6c][i % 4]);
   }
   addInstanced(group, new THREE.CylinderGeometry(0.5, 0.5, 1, 12),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), cups, cupCols);
+    new THREE.MeshStandardMaterial({ color: 0xe8dfc8, roughness: 0.5 }), cups, cupCols);
 
   const tickets = [], ticketCols = [];
   for (let i = 0; i < 5; i++) {
@@ -149,7 +149,7 @@ export function decorateShop(group, tierIndex, seed = 1) {
     ticketCols.push(i % 2 ? 0xf6f0e0 : 0xf4cd68);
   }
   addInstanced(group, new THREE.BoxGeometry(0.34, 0.014, 0.5),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), tickets, ticketCols);
+    new THREE.MeshStandardMaterial({ color: 0xe8dfc8, roughness: 0.9 }), tickets, ticketCols);
 
   // FLOOR — 4 crates, pushed to the edges (keeps the play path clear).
   const crates = [], crateCols = [];
@@ -159,7 +159,7 @@ export function decorateShop(group, tierIndex, seed = 1) {
     crateCols.push([0xc89b6a, 0xb88756, 0xd9a86c, 0xc89b6a][i]);
   }
   addInstanced(group, new THREE.BoxGeometry(1, 1, 1),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), crates, crateCols);
+    new THREE.MeshStandardMaterial({ color: 0xe8dfc8, roughness: 0.95 }), crates, crateCols);
 
   // IN-WORLD TASK BOARD — always tells you what to do next.
   sign(group, 'ORDER UP!', INK, '#f4cd68', 3.1, 2.15, -4.55, 1.3, 0.44);

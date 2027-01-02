@@ -58,7 +58,7 @@ function stringLights(g, color = 0xf4cd68) {
 
 // ---------------------------------------------------------------- ICE CREAM
 function buildIceCream(g) {
-  shell(g, tileTexture('#fbe9ef', '#f6dbe4', '#e8bccd'), 0xfff2f3, 'SCOOP & SMILE · ICE CREAM', 0xf4a6bd);
+  shell(g, tileTexture('#e7c4d2', '#d9b0c1', '#c494a9'), 0xf0d8e0, 'SCOOP & SMILE · ICE CREAM', 0xf4a6bd);
   g.add(sign('SAMPLE THE SCOOPS', 2.6, 0.5, 0xf4a6bd, '#253b3a', -4.6, 3.6, -10.57));
   g.add(sign('WAFFLE CONES!', 2.6, 0.5, 0x9ad9c8, '#253b3a', 4.6, 3.6, -10.57));
   // Curved ombré dipping counter built from stacked gradient sections
@@ -66,7 +66,7 @@ function buildIceCream(g) {
   for (let i = 0; i < 5; i++) {
     g.add(box(0.92, 0.95, 1.5, mat(shades[i], { roughness: 0.55 }), -2.1 + i * 1.05, 0.48, -6.3));
   }
-  g.add(box(5.3, 0.12, 1.65, mat(0xfffaf2, { roughness: 0.4 }), 0, 1.02, -6.3));
+  g.add(box(5.3, 0.12, 1.65, mat(0xe8d4b8, { roughness: 0.4 }), 0, 1.02, -6.3));
   // Freezer well with scoop pans
   const scoopColors = [0xf9e7a6, 0xf6b0c4, 0xb6e0c9, 0xd7b3e8, 0xf3c68a, 0xe8e3d8];
   for (let i = 0; i < 6; i++) {
@@ -96,7 +96,7 @@ function buildIceCream(g) {
   // Round café tables
   for (const [tx, tz] of [[-4.2, 3.2], [4.4, 4.0], [-5.0, -2.5]]) {
     g.add(cyl(0.06, 0.06, 0.78, mat(0xf4a6bd), tx, 0.39, tz));
-    g.add(cyl(0.62, 0.62, 0.08, mat(0xfffaf2, { roughness: 0.4 }), tx, 0.80, tz, 20));
+    g.add(cyl(0.62, 0.62, 0.08, mat(0xe8d4b8, { roughness: 0.4 }), tx, 0.80, tz, 20));
   }
   // Pastel mural stripe + globes
   g.add(box(14, 0.5, 0.06, mat(0xf4cd68), 0, 3.3, -10.55, false));
@@ -106,7 +106,7 @@ function buildIceCream(g) {
 // ---------------------------------------------------------------- CRYSTAL SHOP
 function buildCrystal(g) {
   shell(g, tileTexture('#d9cde4', '#c7b6d8', '#a997bd'), 0xe8dcef, 'MOON & MANTLE · CRYSTALS & REIKI', 0x8d4db3, 6.6);
-  g.add(sign('AMETHYST · ROSE QUARTZ · CITRINE', 3.0, 0.5, 0x8d4db3, '#fff', -4.4, 3.6, -10.57, 46));
+  g.add(sign('AMETHYST · ROSE QUARTZ · CITRINE', 3.0, 0.5, 0x8d4db3, '#f7e8c8', -4.4, 3.6, -10.57, 46));
   g.add(sign('REIKI SESSIONS', 2.4, 0.5, 0xf4cd68, '#253b3a', 4.4, 3.6, -10.57, 56));
   // Hexagonal-ish shelves on perimeter
   const crystalColors = [0x9b6dc3, 0xe7a7c4, 0xf4d38a, 0x7fd1c4, 0x93b7e2, 0xd9d2e6];
@@ -152,7 +152,7 @@ function buildCrystal(g) {
 
 // ---------------------------------------------------------------- CAKE BOUTIQUE
 function buildCake(g) {
-  shell(g, tileTexture('#f6e3e9', '#ecd2dc', '#dcb8c6'), 0xfff5f2, 'SWEET PEACH · CAKES & PASTRIES', 0xe38fa5);
+  shell(g, tileTexture('#e6c6d2', '#d8b4c2', '#c29ca9'), 0xf0dce2, 'SWEET PEACH · CAKES & PASTRIES', 0xe38fa5);
   // Arched alcove
   const arch = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.22, 10, 32, Math.PI), mat(0xf3c9d4));
   arch.position.set(0, 2.6, -10.4); g.add(arch);
@@ -162,7 +162,7 @@ function buildCake(g) {
   const cakeColors = [0xf6d6e0, 0xf4e3b0, 0xd6e8d0, 0xe5d2ee];
   for (let i = 0; i < 4; i++) {
     const cx = -1.8 + i * 1.2;
-    g.add(cyl(0.38, 0.42, 0.22, mat(0xffffff), cx, 1.06, -6.4, 18));
+    g.add(cyl(0.38, 0.42, 0.22, mat(0xe6d6b8), cx, 1.06, -6.4, 18));
     g.add(cyl(0.32, 0.36, 0.20, mat(cakeColors[i]), cx, 1.25, -6.4, 18));
     g.add(cyl(0.20, 0.24, 0.18, mat(cakeColors[i]), cx, 1.44, -6.4, 18));
     // topping cherry
@@ -177,7 +177,7 @@ function buildCake(g) {
   g.add(cyl(0.5, 0.5, 0.08, mat(0xf4cd68, { metalness: 0.4 }), 3.0, 1.0, -5.0, 20));
   // Window seating & neon-ish sign
   g.add(box(3.4, 0.12, 0.7, mat(woodTexture('#c69a62')), 4.2, 0.92, 2.6));
-  g.add(sign('SWEET PEACH', 3.2, 0.6, 0xe38fa5, '#fff', 0, 4.5, -10.5, 76));
+  g.add(sign('SWEET PEACH', 3.2, 0.6, 0xe38fa5, '#f7e8c8', 0, 4.5, -10.5, 76));
   globePendants(g, 0xffd9a0, [[-3, -4], [3, -4]]);
 }
 
@@ -272,7 +272,7 @@ function buildJuiceVan(g) {
   g.add(box(4.0, 1.5, 0.1, mat(0x1d2c2c), 0, 2.05, -6.32, false));
   const awn = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.1, 1.2), new THREE.MeshStandardMaterial({ map: awningTexture('#f2a65a', '#f7f1df') }));
   awn.position.set(0, 2.9, -5.6); awn.rotation.x = 0.3; g.add(awn);
-  g.add(sign('SQUEEZE · BLEND · SMILE', 4.2, 0.65, 0x2f7d79, '#fff', 0, 3.9, -6.2, 54));
+  g.add(sign('SQUEEZE · BLEND · SMILE', 4.2, 0.65, 0x2f7d79, '#f7e8c8', 0, 3.9, -6.2, 54));
   // Blenders on counter
   g.add(box(4.4, 0.12, 0.65, mat(woodTexture('#c69a62')), 0, 1.25, -5.9));
   for (let i = 0; i < 3; i++) {
@@ -299,8 +299,8 @@ function buildJuiceVan(g) {
 // ---------------------------------------------------------------- BOOKSTORE
 function buildBookstore(g) {
   shell(g, tileTexture('#d8c3a5', '#c9b291', '#a68d6e'), 0xe9dcc6, 'THE READING NOOK · BOOKS & RECORDS', 0x9b6b4a);
-  g.add(sign('STAFF PICKS · USED & NEW', 3.0, 0.5, 0x9b6b4a, '#fff', -4.4, 3.6, -10.57, 48));
-  g.add(sign('LISTENING CORNER', 2.6, 0.5, 0x3d9ecb, '#fff', 4.4, 3.6, -10.57, 54));
+  g.add(sign('STAFF PICKS · USED & NEW', 3.0, 0.5, 0x9b6b4a, '#f7e8c8', -4.4, 3.6, -10.57, 48));
+  g.add(sign('LISTENING CORNER', 2.6, 0.5, 0x3d9ecb, '#f7e8c8', 4.4, 3.6, -10.57, 54));
   const bookColors = [0xc46b5a, 0x5d8a76, 0xd1a24a, 0x6b7fa8, 0x9b6b9a, 0xb5a187];
   for (const sx of [-6.2, -8.2, 6.2, 8.2]) {
     shelfRow(g, sx, -1.0, 4, 13, '#8b6547', (grp, x, y, z, len, lv) => {

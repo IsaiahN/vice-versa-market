@@ -162,7 +162,7 @@ export function paperCardTexture(text, opts = {}) {
 
 /** Pink ribbon banner with notched ends, hand lettering, transparent surround. */
 export function ribbonTexture(text, opts = {}) {
-  const { bg = '#d97a6c', ink = '#fffdf0', accent = '#f4cd68', w = 1024, h = 256 } = opts;
+  const { bg = '#d97a6c', ink = '#f7e8c8', accent = '#f4cd68', w = 1024, h = 256 } = opts;
   return makeTex(`ribbon_${text}_${bg}`, w, h, (ctx) => {
     ctx.clearRect(0, 0, w, h);
     const notch = 34;

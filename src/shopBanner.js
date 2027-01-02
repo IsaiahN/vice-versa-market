@@ -35,7 +35,7 @@ export function createShopBanner(parent, index) {
   group.rotation.z = index % 2 ? 0.012 : -0.012;
   parent.add(group);
 
-  const tex = ribbonTexture(text, { bg: accent, ink: '#fffdf0', accent: '#f4cd68' });
+  const tex = ribbonTexture(text, { bg: accent, ink: '#f7e8c8', accent: '#f4cd68' });
   const banner = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 1.30),
     new THREE.MeshBasicMaterial({ toneMapped: false, map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
   banner.castShadow = false;

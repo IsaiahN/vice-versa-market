@@ -9,14 +9,14 @@ import { chalkSign } from './textures.js';
  */
 
 const WALLPAPER = [
-  ['#f2e6cc', '#d9c6a2'], // market
-  ['#dde2e0', '#bdc7c3'], // backroom
-  ['#f3e5cd', '#dcc7a4'], // town
-  ['#eadbe6', '#cdb8cc'], // life
-  ['#fbe9ef', '#e9c8d5'], // ice cream
-  ['#e8dcef', '#c8b4d4'], // crystals
-  ['#fff1f2', '#e8ced6'], // cake
-  ['#eee0c8', '#cfb895'], // books
+  ['#e3cfa6', '#c4a87a'], // market
+  ['#bcc6c4', '#94a2a0'], // backroom
+  ['#e0c49c', '#bc9b72'], // town
+  ['#cfb6cc', '#ab8fa8'], // life
+  ['#e7bfd0', '#cc9bb0'], // ice cream
+  ['#c6b3d8', '#9d87b6'], // crystals
+  ['#e8c0cb', '#c99aa8'], // cake
+  ['#d7bc96', '#b3956c'], // books
 ];
 
 const AISLE_SIGNS = [
@@ -74,7 +74,7 @@ function muralTexture() {
   c.width = 1024; c.height = 320;
   const ctx = c.getContext('2d');
   const sky = ctx.createLinearGradient(0, 0, 0, 220);
-  sky.addColorStop(0, '#9ccbd6'); sky.addColorStop(1, '#f6e9c8');
+  sky.addColorStop(0, '#9ccbd6'); sky.addColorStop(1, '#e7cda0');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, 1024, 320);
   // cheese-wheel sun with original holes
   ctx.fillStyle = '#f4cd68';
@@ -99,7 +99,7 @@ function muralTexture() {
     const x = 60 + i * 160;
     ctx.fillStyle = ['#d97a6c', '#f4cd68', '#3d9ecb', '#8d4db3', '#7fb069', '#e38fa5'][i];
     ctx.fillRect(x, 255, 110, 22);
-    ctx.fillStyle = '#f6f0e0';
+    ctx.fillStyle = '#e8d8b8';
     for (let k = 0; k < 4; k++) ctx.fillRect(x + 8 + k * 26, 250, 18, 5);
   }
   // hand-painted leaves and stars
