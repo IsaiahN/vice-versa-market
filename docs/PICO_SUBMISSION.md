@@ -56,6 +56,7 @@ draft remains unsubmitted.
 - Hyper-V, HypervisorPlatform and VirtualMachinePlatform are enabled and `hypervisorlaunchtype = Auto`.
 - **Remaining emulator blocker:** `Win32_Processor.VirtualizationFirmwareEnabled = False` — Intel VT-x is disabled in BIOS on this HP EliteDesk 800 G3 SFF. It must be enabled in BIOS Setup (F10 at boot → Advanced/Security → Intel Virtualization Technology / VT-d), then reboot. Windows cannot enable this from software.
 - Rules re-checked: an installable APK + <3 min public YouTube video with PICO/emulator footage are mandatory; a plain WebView may not satisfy the "built with required developer tools" clause, so a native PICO build is still the safe path.
+- Native PICO Spatial SDK port implemented 2027-01-02: playable core hand-race loop, procedurally drawn original card/sign textures, 3D table + shelves + Cheese-Wheel Banker. Real-game debug APK builds from `..\Vice Versa PICO` into `app\build\outputs\apk\debug\app-debug.apk` (34 MB). Not yet emulator-tested, so no APK link or video has been added to DevPost.
 
 ## DevPost draft created 2027-01-01
 - A **draft** project now exists: "Vice Versa — Wedge & Whim Market", id `1374310`, at

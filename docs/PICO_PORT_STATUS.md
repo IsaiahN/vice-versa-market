@@ -23,7 +23,12 @@
 ## Hard blockers remaining
 1. ~~PICO account signed out~~ — resolved 2027-01-02.
 2. **Emulator cannot run** until firmware virtualization is enabled in BIOS + reboot. No emulator install/launch/screenshot evidence yet.
-3. **The actual game is not ported.** The official `threejs-to-spatial` skill describes a gated, lossy migration with required inventory/mapping/contract/verification artifacts. The web build's core systems need native rebuilds:
+3. **Native port in progress (2027-01-02):** a playable PICO Spatial SDK implementation now exists in `..\Vice Versa PICO\app\src\main\java\com\isaiahnwu\viceversa\content\`:
+   - `ViceVersaGame.kt` — original 100-card deck, rotating call cycle, play/slam/banker turns, pile scoring, tiers and four shop palettes.
+   - `HomePage.kt` — SpatialUI controls plus a 3D table scene: 5 textured hand cards, centre pile, call banner, stocked shelves, shop wall colours and an original Cheese-Wheel Banker. Card/sign textures are drawn at runtime to `Bitmap`s and uploaded as `TextureResource`s, matching the paper/ticket look of the web HUD.
+   - `gradlew assembleDebug` succeeds; the rebuilt **real-game debug APK** is at `app\build\outputs\apk\debug\app-debug.apk` (~34 MB). App label updated.
+   - It has **not yet been run in the emulator** (see blocker 2), so the on-headset look and interaction are unverified. The web build remains the richer, fully-featured version.
+   - The official `threejs-to-spatial` skill describes a gated, lossy migration with required inventory/mapping/contract/verification artifacts; the full web build's systems would still need rebuilds if we port every feature:
    - Box3D WASM rigid bodies + custom solver → native physics or a native deterministic approximation
    - Canvas-generated card/sign textures → runtime materials / pre-existing source assets (procedural content must stay code-owned)
    - DOM/HUD overlay and meta panel → SpatialUI under PicoTheme
@@ -37,5 +42,5 @@
 4. Build signed release APK, install in PICO emulator, capture demo footage, upload to YouTube.
 5. Return to the DevPost draft (id 1374310), add APK link + video, and submit.
 
-## Honest current claim
-Toolchain proven and a template APK built. **No game port, no emulator run, no PICO demo video, no submission.** Nothing has been claimed as submitted.
+## Honest current claim (2027-01-02)
+Toolchain proven and a **real playable native APK now builds** (core hand-race loop, original card art, 3D store scene, Banker). Still unverified on device/emulator because firmware virtualization is off. **No emulator run, no PICO demo video, no submission.** Nothing has been claimed as submitted.
