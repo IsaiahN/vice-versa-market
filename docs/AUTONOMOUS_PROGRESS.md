@@ -164,3 +164,9 @@ Rules: each run picks one backlog item from the automation prompt, implements it
 - `src/main.js`: exposure 0.94 → 0.78, `scene.environmentIntensity = 0.35`, hemisphere 0.45 and sun 0.95 in warm gold; `market.js` point lamp 24 → 14. This also delivers the warm mid-tone half of backlog item 10.
 - Browser check on Market and Ice Cream: objects now separate clearly from floors, walls and borders; cheese wheel reads rich orange, dark teal trim pops, no washed-out white expanses. Zero JS/Box3D errors. Build passes to `index-Byt_eD51.js` (Actions run `53337446225`).
 - PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.
+
+## Unsplash stone floor texture — 2027-01-02
+- User asked for a better textured ground/floor tile and OK'd free Unsplash textures. Used Martin Woortman's "Stone tile pattern in earth tones" (https://unsplash.com/photos/fjIwE1i6YXQ, Unsplash License): cropped an exact 4×4 grout-aligned block, warm-graded (oatmeal/terracotta/brown, no bright white), saved `public/assets/textures/floor_stone.jpg` (322 KB) with `docs/ASSET_CREDITS.md`.
+- New `src/floorTexture.js` loads it via `BASE_URL` with RepeatWrapping (5×5), anisotropy 16 and warm tint; wired into `market.js` (grocery) and `environments.js` `shell()` (indoor shops). Outdoor taco/juice lots keep their asphalt tile texture.
+- Browser check: real stone grain and grout visible on the floor, no 404s or JS/Box3D errors. Build passes to `index-D5ltkGE9.js`.
+- PICO unchanged: VT still off, unlisted web demo only, DevPost DRAFT — not submitted.

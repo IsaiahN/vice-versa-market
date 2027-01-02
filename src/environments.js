@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { chalkSign, tileTexture, woodTexture, awningTexture, labelTexture } from './textures.js';
+import { floorMaterial } from './floorTexture.js';
 
 function mat(color, opts = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness: opts.roughness ?? 0.8, metalness: opts.metalness ?? 0.04, ...opts });
@@ -21,7 +22,7 @@ function sign(text, w, h, bg, fg, x, y, z, font = 70) {
   return m;
 }
 function shell(g, floorTex, wallColor, backText, accent, wallH = 6.2) {
-  g.add(box(20, 0.2, 22, new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.85 }), 0, -0.1, 0, false));
+  g.add(box(20, 0.2, 22, floorMaterial(0xf0dcc4, 0.8), 0, -0.1, 0, false));
   const wm = mat(wallColor);
   g.add(box(20, wallH, 0.3, wm, 0, wallH / 2, -10.8, false));
   g.add(box(0.3, wallH, 22, wm, -9.9, wallH / 2, 0, false));
@@ -58,7 +59,7 @@ function stringLights(g, color = 0xf4cd68) {
 
 // ---------------------------------------------------------------- ICE CREAM
 function buildIceCream(g) {
-  shell(g, tileTexture('#e7c4d2', '#d9b0c1', '#c494a9'), 0xf0d8e0, 'SCOOP & SMILE · ICE CREAM', 0xf4a6bd);
+  shell(g, null, 0xf0d8e0, 'SCOOP & SMILE · ICE CREAM', 0xf4a6bd);
   g.add(sign('SAMPLE THE SCOOPS', 2.6, 0.5, 0xf4a6bd, '#253b3a', -4.6, 3.6, -10.57));
   g.add(sign('WAFFLE CONES!', 2.6, 0.5, 0x9ad9c8, '#253b3a', 4.6, 3.6, -10.57));
   // Curved ombré dipping counter built from stacked gradient sections
@@ -105,7 +106,7 @@ function buildIceCream(g) {
 
 // ---------------------------------------------------------------- CRYSTAL SHOP
 function buildCrystal(g) {
-  shell(g, tileTexture('#d9cde4', '#c7b6d8', '#a997bd'), 0xe8dcef, 'MOON & MANTLE · CRYSTALS & REIKI', 0x8d4db3, 6.6);
+  shell(g, null, 0xe8dcef, 'MOON & MANTLE · CRYSTALS & REIKI', 0x8d4db3, 6.6);
   g.add(sign('AMETHYST · ROSE QUARTZ · CITRINE', 3.0, 0.5, 0x8d4db3, '#f7e8c8', -4.4, 3.6, -10.57, 46));
   g.add(sign('REIKI SESSIONS', 2.4, 0.5, 0xf4cd68, '#253b3a', 4.4, 3.6, -10.57, 56));
   // Hexagonal-ish shelves on perimeter
@@ -152,7 +153,7 @@ function buildCrystal(g) {
 
 // ---------------------------------------------------------------- CAKE BOUTIQUE
 function buildCake(g) {
-  shell(g, tileTexture('#e6c6d2', '#d8b4c2', '#c29ca9'), 0xf0dce2, 'SWEET PEACH · CAKES & PASTRIES', 0xe38fa5);
+  shell(g, null, 0xf0dce2, 'SWEET PEACH · CAKES & PASTRIES', 0xe38fa5);
   // Arched alcove
   const arch = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.22, 10, 32, Math.PI), mat(0xf3c9d4));
   arch.position.set(0, 2.6, -10.4); g.add(arch);
@@ -298,7 +299,7 @@ function buildJuiceVan(g) {
 
 // ---------------------------------------------------------------- BOOKSTORE
 function buildBookstore(g) {
-  shell(g, tileTexture('#d8c3a5', '#c9b291', '#a68d6e'), 0xe9dcc6, 'THE READING NOOK · BOOKS & RECORDS', 0x9b6b4a);
+  shell(g, null, 0xe9dcc6, 'THE READING NOOK · BOOKS & RECORDS', 0x9b6b4a);
   g.add(sign('STAFF PICKS · USED & NEW', 3.0, 0.5, 0x9b6b4a, '#f7e8c8', -4.4, 3.6, -10.57, 48));
   g.add(sign('LISTENING CORNER', 2.6, 0.5, 0x3d9ecb, '#f7e8c8', 4.4, 3.6, -10.57, 54));
   const bookColors = [0xc46b5a, 0x5d8a76, 0xd1a24a, 0x6b7fa8, 0x9b6b9a, 0xb5a187];

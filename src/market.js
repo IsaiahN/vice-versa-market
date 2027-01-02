@@ -8,6 +8,7 @@ import { createShopBanner } from './shopBanner.js';
 import { addCeilingKit, INDOOR_TIERS } from './ceilingKit.js';
 import { createAisleShoppers } from './aisleShoppers.js';
 import { addStoreDetails } from './storeDetails.js';
+import { floorMaterial } from './floorTexture.js';
 
 const C = {
   ink: 0x253b3a, cream: 0xf3e7d0, kraft: 0xd9a86c, yellow: 0xf4cd68,
@@ -201,7 +202,7 @@ function stockPantryShelves(parent) {
 }
 
 function buildGroceryTier(parent, cerealMats) {
-  const floorMat = new THREE.MeshStandardMaterial({ map: tileTexture('#dfd0b4', '#c8b493'), roughness: 0.8 });
+  const floorMat = floorMaterial(0xf2e0c8, 0.78);
   parent.add(box(20, 0.2, 22, floorMat, 0, -0.1, 0, false));
   // Cedar plank wallpaper — the warm wood-panel look of a neighborhood market.
   const wall = new THREE.MeshStandardMaterial({ map: woodPanelTexture('#c99a68'), roughness: 0.92 });
